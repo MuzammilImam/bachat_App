@@ -1,0 +1,14 @@
+{
+  "app_name": "Bachat App",
+  "welcome": "Welcome",
+  "galla_cash": "Galla Drawer Cash",
+  "daily_sales": "Today's Sales",
+  "udhaar_receivable": "Total Udhaar Receivable",
+  "expenses": "Daily Expenses",
+  "start_audit": "Start Evening Audit",
+  "record_udhaar": "Record New Udhaar",
+  "record_expense": "Record Petty Expense",
+  "karobar_switcher": "Switch Karobar",
+  "all_businesses": "All Businesses Portfolio",
+  "close_shop": "Close Shop & Complete Audit"
+}
