@@ -45,5 +45,13 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Used to speak business names and menu item titles directly into text fields.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Used for hands-free voice typing of shop and menu item names.</string>
 </dict>
 </plist>

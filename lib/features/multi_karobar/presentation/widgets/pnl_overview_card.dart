@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/localization/app_language_provider.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/localization/bilingual_translator.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 import '../karobar_provider.dart';
 import '../../../chai_hotel/presentation/chai_hotel_provider.dart';
 
-/// Sara's Modular Metric Card: Displays the active shop's isolated Daily P&L (Dynamic Live SQLite)
+/// Displays active shop's live isolated Daily P&L metrics from SQLite
 class PnlOverviewCard extends StatelessWidget {
   final KarobarProvider? provider;
 
@@ -43,9 +44,7 @@ class PnlOverviewCard extends StatelessWidget {
     final marginPercent = sales > 0 ? (netProfit / sales * 100).toStringAsFixed(1) : '0.0';
 
     return Card(
-      elevation: 1,
-      color: AppColors.surfaceCard,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -56,11 +55,11 @@ class PnlOverviewCard extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      const Icon(Icons.account_balance_wallet_rounded, color: AppColors.emeraldPrimary, size: 20),
+                      Icon(Icons.account_balance_wallet_rounded, color: AppColors.primary, size: 20),
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          langProvider.isUrdu ? 'آج کا حساب و گلہ' : 'Today\'s Cash & P&L',
+                          AppStrings.todayPnlTitle(lang),
                           style: AppFonts.title(context, weight: FontWeight.bold),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -69,21 +68,32 @@ class PnlOverviewCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: AppColors.emeraldContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    activeBiz?.name.split('(').first.trim() ?? (langProvider.isUrdu ? 'دکان' : 'Shop'),
-                    style: AppFonts.body(context, color: AppColors.emeraldPrimary),
+                Flexible(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      activeBiz != null
+                          ? BilingualTranslator.localize(
+                              activeBiz.name.split('(').first.trim(),
+                              isUrdu: langProvider.isUrdu,
+                            )
+                          : AppStrings.selectShop(lang),
+                      style: AppFonts.body(context, color: AppColors.primary).copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            // Metric 2x2 Grid
             Row(
               children: [
                 Expanded(
@@ -91,7 +101,6 @@ class PnlOverviewCard extends StatelessWidget {
                     title: AppStrings.todaySales(lang),
                     amount: sales,
                     color: AppColors.textPrimary,
-                    icon: Icons.trending_up_rounded,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -100,8 +109,7 @@ class PnlOverviewCard extends StatelessWidget {
                     title: AppStrings.netProfit(lang),
                     amount: netProfit,
                     badge: '$marginPercent%',
-                    color: netProfit >= 0 ? AppColors.jamaGreen : AppColors.udhaarRed,
-                    icon: Icons.savings_rounded,
+                    color: netProfit >= 0 ? AppColors.positive : AppColors.negative,
                   ),
                 ),
               ],
@@ -113,8 +121,7 @@ class PnlOverviewCard extends StatelessWidget {
                   child: _MetricTile(
                     title: AppStrings.cashInDrawer(lang),
                     amount: galla,
-                    color: AppColors.emeraldPrimary,
-                    icon: Icons.point_of_sale_rounded,
+                    color: AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -122,8 +129,7 @@ class PnlOverviewCard extends StatelessWidget {
                   child: _MetricTile(
                     title: AppStrings.totalExpenses(lang),
                     amount: expenses,
-                    color: AppColors.udhaarRed,
-                    icon: Icons.receipt_long_rounded,
+                    color: AppColors.negative,
                   ),
                 ),
               ],
@@ -140,14 +146,12 @@ class _MetricTile extends StatelessWidget {
   final double amount;
   final String? badge;
   final Color color;
-  final IconData icon;
 
   const _MetricTile({
     required this.title,
     required this.amount,
     this.badge,
     required this.color,
-    required this.icon,
   });
 
   @override
@@ -155,9 +159,9 @@ class _MetricTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceBase,
+        color: AppColors.surfaceBackground,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: AppColors.surfaceBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +171,7 @@ class _MetricTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: AppFonts.body(context, color: AppColors.textSecondary),
+                  style: AppFonts.body(context, color: AppColors.textSecondary).copyWith(fontSize: 12),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -176,12 +180,12 @@ class _MetricTile extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: AppColors.jamaGreen.withAlpha(30),
+                    color: AppColors.positiveLight,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     badge!,
-                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.jamaGreen),
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.positive),
                   ),
                 ),
               ],

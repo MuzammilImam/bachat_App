@@ -24,7 +24,15 @@ class KarobarProvider extends ChangeNotifier {
   Map<String, double> _consolidatedPnl = {};
   Map<String, double> get consolidatedPnl => _consolidatedPnl;
 
-  // Branch-vs-Branch Comparison
+  // Live Branch Summaries across all active businesses
+  List<Map<String, dynamic>> _liveBranchSummaries = [];
+  List<Map<String, dynamic>> get liveBranchSummaries => _liveBranchSummaries;
+
+  // Active Shop Live Daily Dual-Track Snapshot
+  Map<String, double> _activeLivePnl = {};
+  Map<String, double> get activeLivePnl => _activeLivePnl;
+
+  // Branch-vs-Branch Comparison (Legacy Daily Close Snapshots)
   List<DailyPnlEntry> _branchComparisons = [];
   List<DailyPnlEntry> get branchComparisons => _branchComparisons;
 
@@ -34,6 +42,7 @@ class KarobarProvider extends ChangeNotifier {
 
   StreamSubscription<List<BusinessEntry>>? _businessesSub;
   StreamSubscription<DailyPnlEntry?>? _pnlSub;
+  bool _isDisposed = false;
 
   KarobarProvider({required this.database}) {
     _init();
@@ -78,16 +87,49 @@ class KarobarProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_isDisposed) return;
+    _isDisposed = true;
     _businessesSub?.cancel();
     _pnlSub?.cancel();
     super.dispose();
   }
 
-  /// Refreshes cross-shop consolidated reports and branch benchmarks
+  /// Refreshes cross-shop consolidated live reports and branch benchmarks
   Future<void> _refreshConsolidatedData(String dateStr) async {
-    _consolidatedPnl = await database.getConsolidatedPortfolioPnl(dateStr);
+    final live = await database.getLivePortfolioMetrics();
+    if (_isDisposed) return;
+    _consolidatedPnl = {
+      'totalSales': (live['totalSales'] as double?) ?? 0.0,
+      'totalGrossProfit': (live['totalGrossProfit'] as double?) ?? 0.0,
+      'totalExpenses': (live['totalExpenses'] as double?) ?? 0.0,
+      'totalNetProfit': (live['totalNetProfit'] as double?) ?? 0.0,
+      'totalRealizedCash': (live['totalRealizedCash'] as double?) ?? 0.0,
+    };
+    _liveBranchSummaries =
+        (live['branches'] as List<Map<String, dynamic>>?) ?? [];
+    if (_activeBusiness != null) {
+      final activeRow = _liveBranchSummaries
+          .where((m) => (m['business'] as BusinessEntry).id == _activeBusiness!.id)
+          .firstOrNull;
+      if (activeRow != null) {
+        _activeLivePnl = {
+          'bookedRevenue': (activeRow['sales'] as double?) ?? 0.0,
+          'bookedGrossProfit': (activeRow['grossProfit'] as double?) ?? 0.0,
+          'totalOpEx': (activeRow['expenses'] as double?) ?? 0.0,
+          'bookedNetProfit': (activeRow['netProfit'] as double?) ?? 0.0,
+          'realizedCashProfit': (activeRow['realizedCashProfit'] as double?) ?? 0.0,
+        };
+      }
+    }
     _branchComparisons = await database.getBranchComparison(dateStr);
+    if (_isDisposed) return;
     notifyListeners();
+  }
+
+  /// Public refresh trigger for Portfolio Dashboard pull-to-refresh or navigation
+  Future<void> refreshLivePortfolio() async {
+    final todayStr = DateTime.now().toIso8601String().substring(0, 10);
+    await _refreshConsolidatedData(todayStr);
   }
 
   /// Create a brand new shop dynamically in the owner's portfolio
@@ -96,6 +138,7 @@ class KarobarProvider extends ChangeNotifier {
     required String businessType,
     String? address,
     String? phone,
+    bool selectAfterCreate = true,
   }) async {
     final business = await database.createNewBusiness(
       name: name,
@@ -103,7 +146,9 @@ class KarobarProvider extends ChangeNotifier {
       address: address,
       phone: phone,
     );
-    selectBusiness(business);
+    if (selectAfterCreate) {
+      selectBusiness(business);
+    }
     return business;
   }
 

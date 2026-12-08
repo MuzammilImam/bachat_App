@@ -1,10 +1,15 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'core/adaptive/adaptive_navigation.dart';
 import 'core/database/app_database.dart';
 import 'core/localization/app_language_provider.dart';
+import 'core/localization/app_strings.dart';
 import 'core/theme/app_colors.dart';
+import 'core/theme/app_theme_provider.dart';
 import 'features/multi_karobar/presentation/karobar_provider.dart';
+import 'features/multi_karobar/presentation/screens/general_karobar_screen.dart';
 import 'features/chai_hotel/presentation/chai_hotel_provider.dart';
 import 'features/chai_hotel/presentation/screens/chai_hotel_screen.dart';
 import 'features/onboarding/presentation/splash_screen.dart';
@@ -20,6 +25,9 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(
+          create: (_) => AppThemeProvider(),
+        ),
         ChangeNotifierProvider(
           create: (_) => AppLanguageProvider(),
         ),
@@ -41,9 +49,10 @@ class BachatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final langProvider = context.watch<AppLanguageProvider>();
+    context.watch<AppThemeProvider>();
 
     return MaterialApp(
-      title: langProvider.isUrdu ? 'بچت ایپ' : 'Bachat App',
+      title: AppStrings.appTitle(langProvider.currentLanguage),
       debugShowCheckedModeBanner: false,
       locale: langProvider.locale,
       supportedLocales: const [
@@ -58,16 +67,51 @@ class BachatApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: AppColors.surfaceBackground,
+        cupertinoOverrideTheme: CupertinoThemeData(
+          primaryColor: AppColors.primary,
+          scaffoldBackgroundColor: AppColors.surfaceBackground,
+        ),
         colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.calmGreen,
-          primary: AppColors.calmGreen,
+          seedColor: AppColors.primary,
+          primary: AppColors.primary,
+          secondary: AppColors.primaryVibrant,
           surface: AppColors.surfaceCard,
         ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.calmGreen,
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+          ),
+        ),
+        appBarTheme: AppBarTheme(
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           elevation: 0,
           centerTitle: false,
+        ),
+        cardTheme: CardThemeData(
+          color: AppColors.surfaceCard,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: AppColors.surfaceBorder),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: AppColors.surfaceBackground,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppColors.surfaceBorder),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppColors.surfaceBorder),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: AppColors.primary, width: 1.8),
+          ),
         ),
       ),
       home: const AppEntryRouter(),
@@ -91,7 +135,6 @@ class _AppEntryRouterState extends State<AppEntryRouter> {
     final langProvider = context.watch<AppLanguageProvider>();
     final karobarProvider = context.watch<KarobarProvider>();
 
-    // 1. Initial Splash Screen
     if (!_splashCompleted) {
       return SplashScreen(
         onFinish: () {
@@ -100,17 +143,15 @@ class _AppEntryRouterState extends State<AppEntryRouter> {
       );
     }
 
-    // 2. Wait until database & language preferences are ready
     if (!langProvider.isInitialized || karobarProvider.isLoading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: AppColors.surfaceBackground,
         body: Center(
-          child: CircularProgressIndicator(color: AppColors.calmGreen),
+          child: AdaptiveProgressIndicator(color: AppColors.primary, size: 28),
         ),
       );
     }
 
-    // 3. First launch: User selects preferred language (Urdu vs English)
     if (!langProvider.isLanguageSelected) {
       return LanguageSelectionScreen(
         onLanguageSelected: () {
@@ -119,16 +160,19 @@ class _AppEntryRouterState extends State<AppEntryRouter> {
       );
     }
 
-    // 4. Portfolio Setup: User sets up their business portfolio (1, 2, 3+ shops)
     if (karobarProvider.portfolioBusinesses.isEmpty) {
       return ShopSetupScreen(
+        onBackToLanguage: () => langProvider.reopenLanguageSelection(),
         onShopCreated: () {
           setState(() {});
         },
       );
     }
 
-    // 5. Active Shop Screen (Chai Hotel / Active Shop Hub)
-    return const ChaiHotelScreen();
+    final activeType = (karobarProvider.activeBusiness?.businessType ?? '').toUpperCase();
+    if (activeType.contains('CHAI')) {
+      return const ChaiHotelScreen();
+    }
+    return const GeneralKarobarScreen();
   }
 }

@@ -1,25 +1,73 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/database/app_database.dart';
+import '../../../../core/adaptive/adaptive_icons.dart';
+import '../../../../core/adaptive/adaptive_navigation.dart';
+import '../../../../core/adaptive/adaptive_platform.dart';
 import '../../../../core/localization/app_language_provider.dart';
 import '../../../../core/localization/app_strings.dart';
+import '../../../../core/services/voice_input_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 import '../../multi_karobar/presentation/karobar_provider.dart';
 
-/// Dynamic, Interactive Multi-Karobar Portfolio Setup Wizard
-/// Designed by Sara: Clean, intuitive, non-hectic onboarding inquiring:
-/// 1. Business Category
-/// 2. Number of Shops (1, 2, 3+)
-/// 3. Same-Type Branches vs Different Businesses
-/// 4. Shop Name & Location
+class _DraftShopConfig {
+  String category;
+  bool sameContactAsFirst = false;
+  final TextEditingController nameCtrl;
+  final TextEditingController phoneCtrl;
+  final TextEditingController addressCtrl;
+
+  _DraftShopConfig({String initialCategory = 'CHAI_HOTEL'})
+      : category = initialCategory,
+        nameCtrl = TextEditingController(),
+        phoneCtrl = TextEditingController(),
+        addressCtrl = TextEditingController();
+
+  void dispose() {
+    nameCtrl.dispose();
+    phoneCtrl.dispose();
+    addressCtrl.dispose();
+  }
+}
+
+class _CategoryMeta {
+  final String code;
+  final IconData icon;
+  final Color color;
+
+  const _CategoryMeta(this.code, this.icon, this.color);
+
+  String label(AppLanguage lang) {
+    switch (code) {
+      case 'CHAI_HOTEL':
+        return AppStrings.catChaiHotel(lang);
+      case 'GROCERY_PANSARI':
+        return AppStrings.catGrocery(lang);
+      case 'BOOKSHOP_UNIFORM':
+        return AppStrings.catBookshop(lang);
+      case 'TANDOOR_ROTI':
+        return AppStrings.catTandoor(lang);
+      default:
+        return AppStrings.catCustom(lang);
+    }
+  }
+}
+
+/// Strict Dynamic Multi-Karobar Setup Wizard:
+/// 1) Number of Karobar (1..10)
+/// 2) If > 1: Same Category vs Different Categories
+/// 3) Category selection + Zero-Prefill Shop Details for ALL N shops
 class ShopSetupScreen extends StatefulWidget {
   final bool isAdditionalShop;
   final VoidCallback? onShopCreated;
+  final VoidCallback? onBackToLanguage;
 
   const ShopSetupScreen({
     super.key,
     this.isAdditionalShop = false,
     this.onShopCreated,
+    this.onBackToLanguage,
   });
 
   @override
@@ -27,81 +75,77 @@ class ShopSetupScreen extends StatefulWidget {
 }
 
 class _ShopSetupScreenState extends State<ShopSetupScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _phoneController = TextEditingController();
-  final _addressController = TextEditingController();
+  static const List<_CategoryMeta> _categories = [
+    _CategoryMeta('CHAI_HOTEL', Icons.coffee_rounded, Color(0xFFD97706)),
+    _CategoryMeta('GROCERY_PANSARI', Icons.shopping_basket_rounded, Color(0xFF0D9488)),
+    _CategoryMeta('BOOKSHOP_UNIFORM', Icons.menu_book_rounded, Color(0xFF0F62FE)),
+    _CategoryMeta('TANDOOR_ROTI', Icons.bakery_dining_rounded, Color(0xFFE11D48)),
+    _CategoryMeta('CUSTOM_GENERAL', Icons.storefront_rounded, Color(0xFF7C3AED)),
+  ];
 
-  int _currentStep = 1;
-  String _selectedCategory = 'CHAI_HOTEL';
-  int _shopCount = 1; // 1, 2, 3
-  bool _isSameCategoryBranch = true;
+  final _formKey = GlobalKey<FormState>();
+  final List<_DraftShopConfig> _drafts = [_DraftShopConfig()];
+
+  int _currentStep = 1; // 1: Count, 2: Same vs Different, 3: Categories & Shop Details
+  int _shopCount = 1;
+  bool _isSameCategoryForAll = true;
+  String _sharedCategory = 'CHAI_HOTEL';
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    _updateDefaultName('CHAI_HOTEL');
+    if (widget.isAdditionalShop) {
+      _currentStep = 3;
+      _shopCount = 1;
+    }
+    _syncDraftList();
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    _addressController.dispose();
+    for (final d in _drafts) {
+      d.dispose();
+    }
     super.dispose();
   }
 
-  void _updateDefaultName(String category) {
-    final lang = context.read<AppLanguageProvider>().currentLanguage;
-    final isUrdu = lang == AppLanguage.urdu;
-    switch (category) {
-      case 'CHAI_HOTEL':
-        _nameController.text = isUrdu ? 'المدینہ چائے ہوٹل' : 'Al-Madina Chai Hotel';
-        break;
-      case 'GROCERY_PANSARI':
-        _nameController.text = isUrdu ? 'خان کریانہ و پنساری سٹور' : 'Khan Grocery & Pansari';
-        break;
-      case 'BOOKSHOP_UNIFORM':
-        _nameController.text = isUrdu ? 'قومی بک ڈپو و اسٹیشنری' : 'National Book Depot';
-        break;
-      case 'TANDOOR_ROTI':
-        _nameController.text = isUrdu ? 'مدینہ تندور و نان بائی' : 'Madina Tandoor';
-        break;
-      default:
-        _nameController.text = isUrdu ? 'میرا کاروبار' : 'My Business';
+  void _syncDraftList() {
+    while (_drafts.length < _shopCount) {
+      _drafts.add(_DraftShopConfig(initialCategory: _sharedCategory));
+    }
+    while (_drafts.length > _shopCount) {
+      final removed = _drafts.removeLast();
+      removed.dispose();
     }
   }
 
+  void _setShopCount(int count) {
+    final clamped = count.clamp(1, 10);
+    setState(() {
+      _shopCount = clamped;
+      _syncDraftList();
+    });
+  }
+
   void _nextStep() {
+    AdaptivePlatform.tapFeedback(context);
     if (_currentStep == 1) {
-      if (widget.isAdditionalShop) {
-        // Additional shop setup goes directly to name entry
-        setState(() => _currentStep = 4);
-      } else {
-        setState(() => _currentStep = 2);
-      }
+      setState(() => _currentStep = _shopCount > 1 ? 2 : 3);
     } else if (_currentStep == 2) {
-      if (_shopCount == 1) {
-        // If single shop, skip relationship step and go to name
-        setState(() => _currentStep = 4);
-      } else {
-        setState(() => _currentStep = 3);
+      if (_isSameCategoryForAll) {
+        for (final d in _drafts) {
+          d.category = _sharedCategory;
+        }
       }
-    } else if (_currentStep == 3) {
-      setState(() => _currentStep = 4);
+      setState(() => _currentStep = 3);
     }
   }
 
   void _previousStep() {
-    if (_currentStep == 4) {
-      if (widget.isAdditionalShop || _shopCount == 1) {
-        setState(() => _currentStep = 1);
-      } else {
-        setState(() => _currentStep = 3);
-      }
-    } else if (_currentStep == 3) {
-      setState(() => _currentStep = 2);
+    AdaptivePlatform.tapFeedback(context);
+    if (_currentStep == 3) {
+      setState(() => _currentStep = _shopCount > 1 ? 2 : 1);
     } else if (_currentStep == 2) {
       setState(() => _currentStep = 1);
     }
@@ -112,46 +156,40 @@ class _ShopSetupScreenState extends State<ShopSetupScreen> {
     if (!isValid) return;
 
     setState(() => _isLoading = true);
-
     try {
       final karobarProvider = context.read<KarobarProvider>();
-      final lang = context.read<AppLanguageProvider>().currentLanguage;
-      final isUrdu = lang == AppLanguage.urdu;
+      final firstCreatedIdBefore = karobarProvider.portfolioBusinesses.isEmpty;
+      BusinessEntry? firstCreated;
+      BusinessEntry? lastCreated;
 
-      // 1. Create primary shop
-      final primaryShop = await karobarProvider.createNewShop(
-        name: _nameController.text.trim(),
-        businessType: _selectedCategory,
-        phone: _phoneController.text.trim().isNotEmpty
-            ? _phoneController.text.trim()
-            : null,
-        address: _addressController.text.trim().isNotEmpty
-            ? _addressController.text.trim()
-            : null,
-      );
+      for (int i = 0; i < _shopCount; i++) {
+        final draft = _drafts[i];
+        final category = (widget.isAdditionalShop || _shopCount == 1 || _isSameCategoryForAll)
+            ? _sharedCategory
+            : draft.category;
 
-      // Pre-seed starter catalog for Chai Hotel
-      if (_selectedCategory == 'CHAI_HOTEL') {
-        await karobarProvider.database.seedStarterChaiMenu(primaryShop.id);
+        final phoneVal = (i > 0 && draft.sameContactAsFirst)
+            ? _drafts[0].phoneCtrl.text.trim()
+            : draft.phoneCtrl.text.trim();
+        final addrVal = (i > 0 && draft.sameContactAsFirst)
+            ? _drafts[0].addressCtrl.text.trim()
+            : draft.addressCtrl.text.trim();
+
+        final created = await karobarProvider.createNewShop(
+          name: draft.nameCtrl.text.trim(),
+          businessType: category,
+          phone: phoneVal.isNotEmpty ? phoneVal : null,
+          address: addrVal.isNotEmpty ? addrVal : null,
+          selectAfterCreate: false,
+        );
+        firstCreated ??= created;
+        lastCreated = created;
       }
 
-      // 2. If user declared multiple shops (2 or 3+), automatically create secondary branch!
-      if (!widget.isAdditionalShop && _shopCount >= 2) {
-        final branch2Name = _isSameCategoryBranch
-            ? '${_nameController.text.trim()} (${isUrdu ? 'برانچ 2' : 'Branch 2'})'
-            : (isUrdu ? 'دوسری دکان' : 'Second Shop');
-
-        final branch2Type = _isSameCategoryBranch ? _selectedCategory : 'GROCERY_PANSARI';
-
-        final branch2 = await karobarProvider.createNewShop(
-          name: branch2Name,
-          businessType: branch2Type,
-          address: isUrdu ? 'شاخ نمبر 2' : 'Branch #2',
-        );
-
-        if (_isSameCategoryBranch && branch2Type == 'CHAI_HOTEL') {
-          await karobarProvider.database.seedStarterChaiMenu(branch2.id);
-        }
+      if (!widget.isAdditionalShop && firstCreatedIdBefore && firstCreated != null) {
+        karobarProvider.selectBusiness(firstCreated);
+      } else if (lastCreated != null) {
+        karobarProvider.selectBusiness(lastCreated);
       }
 
       if (mounted) {
@@ -161,14 +199,10 @@ class _ShopSetupScreenState extends State<ShopSetupScreen> {
           Navigator.of(context).pop();
         }
       }
-    } catch (e, stack) {
-      debugPrint('[ShopSetup] Error in submit: $e\n$stack');
+    } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: AppColors.udhaarRed,
-          ),
+          SnackBar(content: Text('$e'), backgroundColor: AppColors.negative),
         );
       }
     } finally {
@@ -180,52 +214,59 @@ class _ShopSetupScreenState extends State<ShopSetupScreen> {
   Widget build(BuildContext context) {
     final langProvider = context.watch<AppLanguageProvider>();
     final lang = langProvider.currentLanguage;
+    final totalSteps = _shopCount > 1 ? 3 : 2;
+    final displayStep = _shopCount == 1 && _currentStep == 3 ? 2 : _currentStep;
 
-    return Scaffold(
+    return PopScope(
+      canPop: widget.isAdditionalShop || (_currentStep == 1 && widget.onBackToLanguage == null),
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (_currentStep > 1) {
+          _previousStep();
+        } else if (widget.onBackToLanguage != null) {
+          widget.onBackToLanguage!();
+        }
+      },
+      child: Scaffold(
       backgroundColor: AppColors.surfaceBackground,
       appBar: AppBar(
         title: Text(
-          widget.isAdditionalShop
-              ? AppStrings.addNewShop(lang)
-              : AppStrings.setupShopTitle(lang),
-          style: AppFonts.headline(context).copyWith(
-            fontSize: 20,
-            color: Colors.white,
-          ),
+          widget.isAdditionalShop ? AppStrings.addNewShop(lang) : AppStrings.setupShopTitle(lang),
+          style: AppFonts.headline(context, color: Colors.white).copyWith(fontSize: 20),
         ),
-        backgroundColor: AppColors.calmGreen,
+        backgroundColor: AppColors.primary,
         leading: widget.isAdditionalShop
             ? IconButton(
-                icon: const Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: () => Navigator.of(context).pop(),
               )
             : (_currentStep > 1
                 ? IconButton(
-                    icon: const Icon(Icons.arrow_back),
+                    icon: const Icon(Icons.arrow_back_rounded),
                     onPressed: _previousStep,
                   )
-                : null),
+                : (widget.onBackToLanguage != null
+                    ? IconButton(
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        onPressed: widget.onBackToLanguage,
+                      )
+                    : null)),
         actions: [
-          // 1-Tap Language Switcher pill in header
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
               onTap: () => langProvider.toggleLanguage(),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white.withAlpha(40),
+                  color: Colors.white.withAlpha(35),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: Colors.white.withAlpha(80)),
                 ),
                 child: Text(
                   langProvider.isUrdu ? 'EN' : 'اردو',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
             ),
@@ -233,461 +274,490 @@ class _ShopSetupScreenState extends State<ShopSetupScreen> {
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Step Progress Bar
+        child: AdaptiveContentContainer(
+          child: Column(
+            children: [
             if (!widget.isAdditionalShop)
               _StepProgressBar(
-                currentStep: _currentStep,
-                totalSteps: _shopCount == 1 ? 2 : 4,
+                displayStep: displayStep,
+                totalSteps: totalSteps,
               ),
-
-            // Step Content
             Expanded(
               child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+                physics: AdaptivePlatform.scrollPhysics(context),
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (_currentStep == 1) _buildStep1Category(lang),
-                      if (_currentStep == 2) _buildStep2ShopCount(lang),
-                      if (_currentStep == 3) _buildStep3Relationship(lang),
-                      if (_currentStep == 4) _buildStep4ShopDetails(lang),
+                      if (_currentStep == 1) _buildStep1ShopCount(lang),
+                      if (_currentStep == 2) _buildStep2SameOrDifferent(lang),
+                      if (_currentStep == 3) _buildStep3CategoriesAndDetails(lang),
                     ],
                   ),
                 ),
               ),
             ),
-
-            // Bottom Navigation Buttons
             _buildBottomBar(lang),
           ],
         ),
+        ),
+      ),
       ),
     );
   }
 
-  // --- Step 1: Karobar Type ---
-  Widget _buildStep1Category(AppLanguage lang) {
+  Widget _buildStep1ShopCount(AppLanguage lang) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          AppStrings.step1Title(lang),
-          style: AppFonts.headline(context).copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
+          AppStrings.howManyKarobar(lang),
+          style: AppFonts.headline(context).copyWith(fontSize: 22),
         ),
         const SizedBox(height: 6),
         Text(
-          AppStrings.step1Subtitle(lang),
-          style: AppFonts.body(context, color: AppColors.textSecondary),
+          AppStrings.howManyKarobarSub(lang),
+          style: AppFonts.body(context, color: AppColors.textSecondary).copyWith(fontSize: 14),
         ),
         const SizedBox(height: 20),
-
-        _CategoryTile(
-          icon: Icons.coffee_rounded,
-          iconColor: AppColors.warmAmber,
-          title: AppStrings.catChaiHotel(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'چائے، ناشتہ، پراٹھا، بیرونی روٹی اور دودھ کا کھاتہ'
-              : 'Tea, breakfast, outsourced roti & milk ledger',
-          isSelected: _selectedCategory == 'CHAI_HOTEL',
-          onTap: () {
-            setState(() => _selectedCategory = 'CHAI_HOTEL');
-            _updateDefaultName('CHAI_HOTEL');
-          },
-        ),
-        const SizedBox(height: 12),
-
-        _CategoryTile(
-          icon: Icons.storefront_rounded,
-          iconColor: AppColors.calmGreen,
-          title: AppStrings.catGrocery(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'دالیں، گھی، چینی، صابن، ہول سیل اور پرچون'
-              : 'Grains, oil, sugar, household retail & wholesale',
-          isSelected: _selectedCategory == 'GROCERY_PANSARI',
-          onTap: () {
-            setState(() => _selectedCategory = 'GROCERY_PANSARI');
-            _updateDefaultName('GROCERY_PANSARI');
-          },
-        ),
-        const SizedBox(height: 12),
-
-        _CategoryTile(
-          icon: Icons.menu_book_rounded,
-          iconColor: const Color(0xFF2563EB),
-          title: AppStrings.catBookshop(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'کورس بکس، کاپیاں، اسٹیشنری، اسکول یونیفارم'
-              : 'School books, notebooks, stationery & uniforms',
-          isSelected: _selectedCategory == 'BOOKSHOP_UNIFORM',
-          onTap: () {
-            setState(() => _selectedCategory = 'BOOKSHOP_UNIFORM');
-            _updateDefaultName('BOOKSHOP_UNIFORM');
-          },
-        ),
-        const SizedBox(height: 12),
-
-        _CategoryTile(
-          icon: Icons.bakery_dining_rounded,
-          iconColor: const Color(0xFFB45309),
-          title: AppStrings.catTandoor(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'سادہ روٹی، خمیری نان، آٹا بوریاں اور گیس سلنڈر'
-              : 'Rotis, naans, flour sacks and gas accounting',
-          isSelected: _selectedCategory == 'TANDOOR_ROTI',
-          onTap: () {
-            setState(() => _selectedCategory = 'TANDOOR_ROTI');
-            _updateDefaultName('TANDOOR_ROTI');
-          },
-        ),
-        const SizedBox(height: 12),
-
-        _CategoryTile(
-          icon: Icons.business_center_rounded,
-          iconColor: AppColors.textSecondary,
-          title: AppStrings.catCustom(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'کسی بھی قسم کا ذاتی کاروبار یا دکان'
-              : 'Any general or custom retail establishment',
-          isSelected: _selectedCategory == 'CUSTOM_GENERAL',
-          onTap: () {
-            setState(() => _selectedCategory = 'CUSTOM_GENERAL');
-            _updateDefaultName('CUSTOM_GENERAL');
-          },
-        ),
-      ],
-    );
-  }
-
-  // --- Step 2: How many Karobar do they have? ---
-  Widget _buildStep2ShopCount(AppLanguage lang) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          AppStrings.step2Title(lang),
-          style: AppFonts.headline(context).copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          AppStrings.step2Subtitle(lang),
-          style: AppFonts.body(context, color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 24),
-
-        _ChoiceCard(
-          icon: Icons.store_rounded,
-          title: AppStrings.oneShop(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'صرف ایک ہی دکان یا ہوٹل کا حساب رکھنا ہے'
-              : 'Managing single counter or standalone shop',
-          isSelected: _shopCount == 1,
-          onTap: () => setState(() => _shopCount = 1),
-        ),
-        const SizedBox(height: 14),
-
-        _ChoiceCard(
-          icon: Icons.domain_rounded,
-          title: AppStrings.twoShops(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'دو مختلف دکانیں یا ایک ہی کاروبار کی 2 شاخیں'
-              : 'Two separate shops or two branches of same business',
-          isSelected: _shopCount == 2,
-          onTap: () => setState(() => _shopCount = 2),
-        ),
-        const SizedBox(height: 14),
-
-        _ChoiceCard(
-          icon: Icons.apartment_rounded,
-          title: AppStrings.multipleShops(lang),
-          subtitle: lang == AppLanguage.urdu
-              ? 'پورٹ فولیو: 3 یا زیادہ دکانیں اور مشترکہ مینیجمنٹ'
-              : 'Portfolio: 3 or more shops with unified switching',
-          isSelected: _shopCount == 3,
-          onTap: () => setState(() => _shopCount = 3),
-        ),
-      ],
-    );
-  }
-
-  // --- Step 3: Same category branches vs different businesses ---
-  Widget _buildStep3Relationship(AppLanguage lang) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          AppStrings.step3Title(lang),
-          style: AppFonts.headline(context).copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          AppStrings.step3Subtitle(lang),
-          style: AppFonts.body(context, color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 24),
-
-        _ChoiceCard(
-          icon: Icons.copy_rounded,
-          title: AppStrings.sameCategoryBranches(lang),
-          subtitle: AppStrings.sameCategoryDesc(lang),
-          isSelected: _isSameCategoryBranch,
-          onTap: () => setState(() => _isSameCategoryBranch = true),
-        ),
-        const SizedBox(height: 14),
-
-        _ChoiceCard(
-          icon: Icons.category_rounded,
-          title: AppStrings.differentBusinesses(lang),
-          subtitle: AppStrings.differentBusinessesDesc(lang),
-          isSelected: !_isSameCategoryBranch,
-          onTap: () => setState(() => _isSameCategoryBranch = false),
-        ),
-      ],
-    );
-  }
-
-  // --- Step 4: Shop Name & Details ---
-  Widget _buildStep4ShopDetails(AppLanguage lang) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          AppStrings.step4Title(lang),
-          style: AppFonts.headline(context).copyWith(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          lang == AppLanguage.urdu
-              ? 'اپنی پہلی دکان کا نام اور معلومات درج کریں'
-              : 'Enter name and details for your primary shop',
-          style: AppFonts.body(context, color: AppColors.textSecondary),
-        ),
-        const SizedBox(height: 24),
-
-        // Shop Name Input
-        Text(
-          AppStrings.shopNameLabel(lang),
-          style: AppFonts.urduBody(fontSize: 15, weight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: _nameController,
-          style: AppFonts.urduBody(fontSize: 16),
-          decoration: InputDecoration(
-            hintText: AppStrings.shopNameHint(lang),
-            filled: true,
-            fillColor: AppColors.surfaceCard,
-            prefixIcon: const Icon(Icons.store, color: AppColors.calmGreen),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.calmGreen, width: 2),
-            ),
-          ),
-          validator: (val) {
-            if (val == null || val.trim().isEmpty) {
-              return lang == AppLanguage.urdu
-                  ? 'برائے مہربانی دکان کا نام درج کریں'
-                  : 'Please enter shop name';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-
-        // Phone Number Input
-        Text(
-          AppStrings.phoneLabel(lang),
-          style: AppFonts.urduBody(fontSize: 15, weight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: _phoneController,
-          keyboardType: TextInputType.phone,
-          style: AppFonts.urduBody(fontSize: 16),
-          decoration: InputDecoration(
-            hintText: '0300-1234567',
-            filled: true,
-            fillColor: AppColors.surfaceCard,
-            prefixIcon: const Icon(Icons.phone, color: AppColors.calmGreen),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.calmGreen, width: 2),
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-
-        // Address Input
-        Text(
-          AppStrings.addressLabel(lang),
-          style: AppFonts.urduBody(fontSize: 15, weight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: _addressController,
-          style: AppFonts.urduBody(fontSize: 16),
-          decoration: InputDecoration(
-            hintText: lang == AppLanguage.urdu
-                ? 'مین بازار، گلی نمبر 3'
-                : 'Main Bazaar, Gali #3',
-            filled: true,
-            fillColor: AppColors.surfaceCard,
-            prefixIcon: const Icon(Icons.location_on, color: AppColors.calmGreen),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.surfaceBorder),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.calmGreen, width: 2),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // --- Bottom Action Bar ---
-  Widget _buildBottomBar(AppLanguage lang) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
-        border: const Border(top: BorderSide(color: AppColors.surfaceBorder)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(5),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          if (_currentStep > 1)
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.textSecondary,
-                side: const BorderSide(color: AppColors.surfaceBorder),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              ),
-              onPressed: _previousStep,
-              child: Text(
-                AppStrings.backBtn(lang),
-                style: AppFonts.urduBody(fontSize: 16, weight: FontWeight.w600),
-              ),
-            ),
-          if (_currentStep > 1) const SizedBox(width: 12),
-          Expanded(
-            child: SizedBox(
-              height: 52,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.calmGreen,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 2,
-                ),
-                onPressed: _isLoading
-                    ? null
-                    : (_currentStep == 4 ? _submit : _nextStep),
-                child: _isLoading
-                    ? const SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2.5,
+        Row(
+          children: [1, 2, 3].map((count) {
+            final isSelected = _shopCount == count;
+            return Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: InkWell(
+                  onTap: () => _setShopCount(count),
+                  borderRadius: BorderRadius.circular(16),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 160),
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    decoration: BoxDecoration(
+                      color: isSelected ? AppColors.primaryLight : AppColors.surfaceCard,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: isSelected ? AppColors.primary : AppColors.surfaceBorder,
+                        width: isSelected ? 2 : 1,
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          '$count',
+                          style: TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                          ),
                         ),
-                      )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            _currentStep == 4
-                                ? AppStrings.createShopBtn(lang)
-                                : AppStrings.nextStepBtn(lang),
-                            style: AppFonts.urduBody(
-                              fontSize: 16,
-                              color: Colors.white,
-                              weight: FontWeight.bold,
+                        const SizedBox(height: 4),
+                        Text(
+                          AppStrings.shopCountPill(lang, count),
+                          style: AppFonts.body(
+                            context,
+                            color: isSelected ? AppColors.primaryDark : AppColors.textSecondary,
+                          ).copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 18),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceCard,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.surfaceBorder),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  AppStrings.totalShopsCount(lang, _shopCount),
+                  style: AppFonts.title(context, weight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: _shopCount > 1 ? () => _setShopCount(_shopCount - 1) : null,
+                    icon: const Icon(Icons.remove_rounded),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      '$_shopCount',
+                      style: AppFonts.headline(context).copyWith(fontSize: 20, color: AppColors.primary),
+                    ),
+                  ),
+                  IconButton.filled(
+                    style: IconButton.styleFrom(backgroundColor: AppColors.primary),
+                    onPressed: _shopCount < 10 ? () => _setShopCount(_shopCount + 1) : null,
+                    icon: const Icon(Icons.add_rounded, color: Colors.white),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStep2SameOrDifferent(AppLanguage lang) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          AppStrings.sameOrDifferentTitle(lang),
+          style: AppFonts.headline(context).copyWith(fontSize: 22),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          AppStrings.sameOrDifferentSub(lang),
+          style: AppFonts.body(context, color: AppColors.textSecondary).copyWith(fontSize: 14),
+        ),
+        const SizedBox(height: 20),
+        _SelectionTileCard(
+          icon: Icons.account_tree_rounded,
+          title: AppStrings.sameCategoryTitle(lang),
+          subtitle: AppStrings.sameCategorySub(lang),
+          isSelected: _isSameCategoryForAll,
+          onTap: () => setState(() => _isSameCategoryForAll = true),
+        ),
+        const SizedBox(height: 12),
+        _SelectionTileCard(
+          icon: Icons.grid_view_rounded,
+          title: AppStrings.differentCategoryTitle(lang),
+          subtitle: AppStrings.differentCategorySub(lang),
+          isSelected: !_isSameCategoryForAll,
+          onTap: () => setState(() => _isSameCategoryForAll = false),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStep3CategoriesAndDetails(AppLanguage lang) {
+    final singleOrShared = widget.isAdditionalShop || _shopCount == 1 || _isSameCategoryForAll;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (singleOrShared) ...[
+          Text(
+            _shopCount > 1 && !widget.isAdditionalShop
+                ? AppStrings.pickSharedCategoryTitle(lang)
+                : AppStrings.chooseShopCategoryHint(lang),
+            style: AppFonts.headline(context).copyWith(fontSize: 20),
+          ),
+          const SizedBox(height: 12),
+          _buildCategorySelector(
+            lang: lang,
+            selectedCode: _sharedCategory,
+            onSelected: (code) {
+              setState(() {
+                _sharedCategory = code;
+                for (final d in _drafts) {
+                  d.category = code;
+                }
+              });
+            },
+          ),
+          const SizedBox(height: 20),
+        ],
+        ...List.generate(_shopCount, (index) {
+          final draft = _drafts[index];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceCard,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: AppColors.surfaceBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          widget.isAdditionalShop
+                              ? AppStrings.addNewShop(lang)
+                              : AppStrings.shopCardHeader(lang, index + 1, _shopCount),
+                          style: AppFonts.title(context, color: AppColors.primary, weight: FontWeight.bold),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (!singleOrShared) ...[
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryLight,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              _categories.firstWhere((c) => c.code == draft.category).label(lang),
+                              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.primary),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            _currentStep == 4
-                                ? Icons.check_circle_rounded
-                                : Icons.arrow_forward_rounded,
-                            size: 20,
-                          ),
-                        ],
+                        ),
+                      ],
+                    ],
+                  ),
+                  if (!singleOrShared) ...[
+                    const SizedBox(height: 10),
+                    _buildCategorySelector(
+                      lang: lang,
+                      selectedCode: draft.category,
+                      compact: true,
+                      onSelected: (code) => setState(() => draft.category = code),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
+                  TextFormField(
+                    key: Key('shop_name_input_$index'),
+                    controller: draft.nameCtrl,
+                    decoration: InputDecoration(
+                      labelText: '${AppStrings.enterShopNameHint(lang, index + 1)} *',
+                      hintText: AppStrings.shopNameHint(lang),
+                      prefixIcon: Icon(AdaptiveIcons.shop(context), color: AppColors.primary),
+                      suffixIcon: VoiceMicSuffixButton(
+                        controller: draft.nameCtrl,
+                        prompt: AppStrings.enterShopNameHint(lang, index + 1),
                       ),
+                    ),
+                    validator: (v) {
+                      if (v == null || v.trim().isEmpty) {
+                        return AppStrings.shopNameRequired(lang);
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  if (index > 0) ...[
+                    Material(
+                      color: draft.sameContactAsFirst ? AppColors.primaryLight : AppColors.surfaceBackground,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: draft.sameContactAsFirst ? AppColors.primary : AppColors.surfaceBorder,
+                        ),
+                      ),
+                      child: CheckboxListTile(
+                        dense: true,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                        activeColor: AppColors.primary,
+                        value: draft.sameContactAsFirst,
+                        onChanged: (checked) {
+                          setState(() {
+                            draft.sameContactAsFirst = checked ?? false;
+                            if (draft.sameContactAsFirst) {
+                              draft.phoneCtrl.text = _drafts[0].phoneCtrl.text;
+                              draft.addressCtrl.text = _drafts[0].addressCtrl.text;
+                            }
+                          });
+                        },
+                        title: Text(
+                          AppStrings.sameAsAboveContact(lang),
+                          style: AppFonts.body(
+                            context,
+                            color: draft.sameContactAsFirst ? AppColors.primaryDark : AppColors.textPrimary,
+                          ).copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  if (index == 0 || !draft.sameContactAsFirst)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: draft.phoneCtrl,
+                            keyboardType: TextInputType.phone,
+                            maxLength: 11,
+                            inputFormatters: const [
+                              PakistanPhoneInputFormatter(),
+                            ],
+                            validator: (val) {
+                              final trimmed = val?.trim() ?? '';
+                              if (trimmed.isEmpty) return null;
+                              if (!AppStrings.isValidPakistanPhone(trimmed)) {
+                                return AppStrings.invalidPakistanPhoneMsg(lang);
+                              }
+                              return null;
+                            },
+                            decoration: InputDecoration(
+                              counterText: '',
+                              labelText: AppStrings.phoneLabel(lang),
+                              hintText: '03001234567',
+                              helperText: AppStrings.pakistanPhoneFormatHelper(lang),
+                              helperMaxLines: 2,
+                              prefixIcon: Icon(Icons.phone_rounded, color: AppColors.primary, size: 19),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextFormField(
+                            controller: draft.addressCtrl,
+                            decoration: InputDecoration(
+                              labelText: AppStrings.addressLabel(lang),
+                              hintText: AppStrings.addressHint(lang),
+                              prefixIcon: Icon(Icons.location_on_rounded, color: AppColors.primary, size: 19),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    Row(
+                      children: [
+                        Icon(AdaptiveIcons.check(context), size: 16, color: AppColors.primary),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            AppStrings.copiedFromFirstShop(lang),
+                            style: AppFonts.body(context, color: AppColors.primary)
+                                .copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
               ),
             ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildCategorySelector({
+    required AppLanguage lang,
+    required String selectedCode,
+    required ValueChanged<String> onSelected,
+    bool compact = false,
+  }) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: _categories.map((cat) {
+        final isSelected = cat.code == selectedCode;
+        return ChoiceChip(
+          avatar: Icon(cat.icon, size: 17, color: isSelected ? Colors.white : cat.color),
+          label: Text(
+            cat.label(lang),
+            style: AppFonts.body(
+              context,
+              color: isSelected ? Colors.white : AppColors.textPrimary,
+            ).copyWith(
+              fontSize: compact ? 12 : 13,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+            ),
           ),
-        ],
+          selected: isSelected,
+          selectedColor: AppColors.primary,
+          backgroundColor: AppColors.surfaceCard,
+          side: BorderSide(color: isSelected ? AppColors.primary : AppColors.surfaceBorder),
+          onSelected: (_) => onSelected(cat.code),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _buildBottomBar(AppLanguage lang) {
+    final isFinalStep = _currentStep == 3 || widget.isAdditionalShop;
+    final buttonText = isFinalStep
+        ? (widget.isAdditionalShop || _shopCount == 1
+            ? AppStrings.createShopBtn(lang)
+            : AppStrings.setupAllShopsBtn(lang, _shopCount))
+        : AppStrings.continueBtn(lang);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceCard,
+        border: Border(top: BorderSide(color: AppColors.surfaceBorder)),
+      ),
+      child: SizedBox(
+        width: double.infinity,
+        height: 52,
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          onPressed: _isLoading ? null : (isFinalStep ? _submit : _nextStep),
+          child: _isLoading
+              ? const AdaptiveProgressIndicator(color: Colors.white, size: 22)
+              : Text(
+                  buttonText,
+                  style: AppFonts.title(context, color: Colors.white, weight: FontWeight.bold),
+                ),
+        ),
       ),
     );
   }
 }
 
-// Visual category tile component
-class _CategoryTile extends StatelessWidget {
+class _StepProgressBar extends StatelessWidget {
+  final int displayStep;
+  final int totalSteps;
+
+  const _StepProgressBar({required this.displayStep, required this.totalSteps});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+      child: Row(
+        children: List.generate(totalSteps, (index) {
+          final isDoneOrActive = index < displayStep;
+          return Expanded(
+            child: Container(
+              height: 5,
+              margin: EdgeInsets.only(right: index < totalSteps - 1 ? 6 : 0),
+              decoration: BoxDecoration(
+                color: isDoneOrActive ? AppColors.primary : AppColors.surfaceBorder,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _SelectionTileCard extends StatelessWidget {
   final IconData icon;
-  final Color iconColor;
   final String title;
   final String subtitle;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _CategoryTile({
+  const _SelectionTileCard({
     required this.icon,
-    required this.iconColor,
     required this.title,
     required this.subtitle,
     required this.isSelected,
@@ -698,28 +768,23 @@ class _CategoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 160),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.calmGreenLight : AppColors.surfaceCard,
-          borderRadius: BorderRadius.circular(14),
+          color: isSelected ? AppColors.primaryLight : AppColors.surfaceCard,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.calmGreen : AppColors.surfaceBorder,
+            color: isSelected ? AppColors.primary : AppColors.surfaceBorder,
             width: isSelected ? 2 : 1,
           ),
         ),
         child: Row(
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: iconColor.withAlpha(25),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(icon, color: iconColor, size: 26),
+            CircleAvatar(
+              backgroundColor: isSelected ? AppColors.primary : AppColors.surfaceMuted,
+              child: Icon(icon, color: isSelected ? Colors.white : AppColors.textSecondary),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -728,143 +793,23 @@ class _CategoryTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppFonts.urduBody(
-                      fontSize: 16,
+                    style: AppFonts.title(
+                      context,
+                      color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
                       weight: FontWeight.bold,
-                      color: isSelected ? AppColors.calmGreenDark : AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: AppFonts.urduBody(
-                      fontSize: 12,
-                      color: isSelected ? AppColors.calmGreen : AppColors.textSecondary,
-                    ),
+                    style: AppFonts.body(context, color: AppColors.textSecondary).copyWith(fontSize: 13),
                   ),
                 ],
               ),
             ),
-            Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: isSelected ? AppColors.calmGreen : AppColors.textDisabled,
-            ),
+            if (isSelected) Icon(AdaptiveIcons.check(context), color: AppColors.primary),
           ],
         ),
-      ),
-    );
-  }
-}
-
-// Choice card for steps 2 & 3
-class _ChoiceCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _ChoiceCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.calmGreenLight : AppColors.surfaceCard,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: isSelected ? AppColors.calmGreen : AppColors.surfaceBorder,
-            width: isSelected ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              size: 32,
-              color: isSelected ? AppColors.calmGreen : AppColors.textSecondary,
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: AppFonts.urduBody(
-                      fontSize: 16,
-                      weight: FontWeight.bold,
-                      color: isSelected ? AppColors.calmGreenDark : AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    subtitle,
-                    style: AppFonts.urduBody(
-                      fontSize: 12,
-                      color: isSelected ? AppColors.calmGreen : AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
-              color: isSelected ? AppColors.calmGreen : AppColors.textDisabled,
-              size: 24,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// Visual Step indicator
-class _StepProgressBar extends StatelessWidget {
-  final int currentStep;
-  final int totalSteps;
-
-  const _StepProgressBar({
-    required this.currentStep,
-    required this.totalSteps,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      color: AppColors.surfaceCard,
-      child: Row(
-        children: List.generate(totalSteps, (index) {
-          final step = index + 1;
-          final isCompleted = step < currentStep;
-          final isCurrent = step == currentStep;
-
-          return Expanded(
-            child: Container(
-              height: 4,
-              margin: EdgeInsets.only(right: index < totalSteps - 1 ? 6 : 0),
-              decoration: BoxDecoration(
-                color: isCompleted || isCurrent
-                    ? AppColors.calmGreen
-                    : AppColors.surfaceBorder,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          );
-        }),
       ),
     );
   }

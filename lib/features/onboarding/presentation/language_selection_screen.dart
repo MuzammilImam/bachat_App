@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/adaptive/adaptive_platform.dart';
 import '../../../../core/localization/app_language_provider.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 
-/// Clean, Peaceful Language Selection Onboarding Screen
-/// Designed by Sara for 100% clarity and zero confusion.
+/// Clean, High-Contrast Language Selection Onboarding Screen
 class LanguageSelectionScreen extends StatefulWidget {
   final VoidCallback onLanguageSelected;
+  final VoidCallback? onBack;
 
   const LanguageSelectionScreen({
     super.key,
     required this.onLanguageSelected,
+    this.onBack,
   });
 
   @override
@@ -25,52 +27,63 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   @override
   void initState() {
     super.initState();
-    final langProvider = context.read<AppLanguageProvider>();
-    _selectedLang = langProvider.currentLanguage;
+    _selectedLang = context.read<AppLanguageProvider>().currentLanguage;
   }
 
   void _chooseLanguage(AppLanguage lang) {
-    setState(() => _selectedLang = lang);
-    context.read<AppLanguageProvider>().setLanguage(lang);
+    setState(() {
+      _selectedLang = lang;
+      AppFonts.isUrdu = lang == AppLanguage.urdu;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final canGoBack = widget.onBack != null || Navigator.canPop(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceBackground,
+      appBar: canGoBack
+          ? AppBar(
+              backgroundColor: Colors.transparent,
+              foregroundColor: AppColors.textPrimary,
+              elevation: 0,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: widget.onBack ?? () => Navigator.of(context).pop(),
+              ),
+            )
+          : null,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+        child: AdaptiveContentContainer(
+          maxWidth: 540,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-
-              // App Logo / Welcome Icon
               Center(
                 child: Container(
-                  width: 90,
-                  height: 90,
+                  width: 84,
+                  height: 84,
                   decoration: BoxDecoration(
-                    color: AppColors.calmGreenLight,
-                    shape: BoxShape.circle,
+                    color: AppColors.primaryLight,
+                    borderRadius: BorderRadius.circular(24),
                     border: Border.all(
-                      color: AppColors.calmGreen.withAlpha(50),
-                      width: 2,
+                      color: AppColors.primary.withAlpha(45),
+                      width: 1.5,
                     ),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.translate_rounded,
-                      size: 46,
-                      color: AppColors.calmGreen,
+                      size: 42,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: 24),
-
-              // Title
               Text(
                 AppStrings.selectLanguage(_selectedLang),
                 textAlign: TextAlign.center,
@@ -81,49 +94,40 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-
-              // Subtitle
               Text(
                 AppStrings.languageSubtitle(_selectedLang),
                 textAlign: TextAlign.center,
                 style: AppFonts.body(context, color: AppColors.textSecondary).copyWith(
-                  fontSize: 15,
+                  fontSize: 14,
                   height: 1.4,
                 ),
               ),
-              const SizedBox(height: 36),
-
-              // Option 1: Urdu Card
+              const SizedBox(height: 32),
               _LanguageOptionCard(
-                flag: '🇵🇰',
+                badge: 'UR',
                 title: AppStrings.urduTitle(_selectedLang),
                 subtitle: AppStrings.urduSubtitle(_selectedLang),
                 isSelected: _selectedLang == AppLanguage.urdu,
                 onTap: () => _chooseLanguage(AppLanguage.urdu),
               ),
-              const SizedBox(height: 16),
-
-              // Option 2: English Card
+              const SizedBox(height: 14),
               _LanguageOptionCard(
-                flag: '🇬🇧',
+                badge: 'EN',
                 title: AppStrings.englishTitle(_selectedLang),
                 subtitle: AppStrings.englishSubtitle(_selectedLang),
                 isSelected: _selectedLang == AppLanguage.english,
                 onTap: () => _chooseLanguage(AppLanguage.english),
               ),
-
               const Spacer(flex: 2),
-
-              // Big Continue Button (Min 56dp height)
               SizedBox(
-                height: 56,
+                height: 54,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.calmGreen,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
-                    elevation: 2,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                   onPressed: () {
@@ -135,21 +139,24 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                     children: [
                       Text(
                         AppStrings.continueBtn(_selectedLang),
-                        style: AppFonts.urduBody(
-                          fontSize: 18,
+                        style: AppFonts.body(
+                          context,
                           color: Colors.white,
-                          weight: FontWeight.bold,
+                        ).copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.arrow_forward_rounded, size: 22),
+                      const Icon(Icons.arrow_forward_rounded, size: 20),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
             ],
           ),
+        ),
         ),
       ),
     );
@@ -157,14 +164,14 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
 }
 
 class _LanguageOptionCard extends StatelessWidget {
-  final String flag;
+  final String badge;
   final String title;
   final String subtitle;
   final bool isSelected;
   final VoidCallback onTap;
 
   const _LanguageOptionCard({
-    required this.flag,
+    required this.badge,
     required this.title,
     required this.subtitle,
     required this.isSelected,
@@ -177,26 +184,36 @@ class _LanguageOptionCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.calmGreenLight : AppColors.surfaceCard,
+          color: isSelected ? AppColors.primaryLight : AppColors.surfaceCard,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.calmGreen : AppColors.surfaceBorder,
+            color: isSelected ? AppColors.primary : AppColors.surfaceBorder,
             width: isSelected ? 2 : 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha(isSelected ? 10 : 4),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: Row(
           children: [
-            Text(flag, style: const TextStyle(fontSize: 32)),
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.primary : AppColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Center(
+                child: Text(
+                  badge,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: isSelected ? Colors.white : AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -205,41 +222,26 @@ class _LanguageOptionCard extends StatelessWidget {
                   Text(
                     title,
                     style: AppFonts.urduBody(
-                      fontSize: 18,
+                      fontSize: 17,
                       weight: FontWeight.bold,
-                      color: isSelected
-                          ? AppColors.calmGreenDark
-                          : AppColors.textPrimary,
+                      color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   Text(
                     subtitle,
                     style: AppFonts.urduBody(
                       fontSize: 13,
-                      color: isSelected
-                          ? AppColors.calmGreen
-                          : AppColors.textSecondary,
+                      color: isSelected ? AppColors.primary : AppColors.textSecondary,
                     ),
                   ),
                 ],
               ),
             ),
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isSelected ? AppColors.calmGreen : Colors.transparent,
-                border: Border.all(
-                  color: isSelected ? AppColors.calmGreen : AppColors.textDisabled,
-                  width: 2,
-                ),
-              ),
-              child: isSelected
-                  ? const Icon(Icons.check, size: 16, color: Colors.white)
-                  : null,
+            Icon(
+              isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+              color: isSelected ? AppColors.primary : AppColors.textDisabled,
+              size: 24,
             ),
           ],
         ),

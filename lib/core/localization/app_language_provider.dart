@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../typography/app_fonts.dart';
 
 /// Supported application languages
 enum AppLanguage {
@@ -43,15 +44,18 @@ class AppLanguageProvider extends ChangeNotifier {
         if (savedLang == 'en') {
           _currentLanguage = AppLanguage.english;
           _locale = const Locale('en');
+          AppFonts.isUrdu = false;
         } else {
           _currentLanguage = AppLanguage.urdu;
           _locale = const Locale('ur');
+          AppFonts.isUrdu = true;
         }
       } else {
         _isLanguageSelected = false;
         // Default to Urdu for initial presentation until user chooses
         _currentLanguage = AppLanguage.urdu;
         _locale = const Locale('ur');
+        AppFonts.isUrdu = true;
       }
     } catch (_) {
       _isLanguageSelected = false;
@@ -67,6 +71,7 @@ class AppLanguageProvider extends ChangeNotifier {
     _locale = language == AppLanguage.english
         ? const Locale('en')
         : const Locale('ur');
+    AppFonts.isUrdu = language == AppLanguage.urdu;
     _isLanguageSelected = true;
     notifyListeners();
 
@@ -83,5 +88,11 @@ class AppLanguageProvider extends ChangeNotifier {
     } else {
       await setLanguage(AppLanguage.urdu);
     }
+  }
+
+  /// Allows navigating back from onboarding step 1 to change language selection
+  void reopenLanguageSelection() {
+    _isLanguageSelected = false;
+    notifyListeners();
   }
 }
