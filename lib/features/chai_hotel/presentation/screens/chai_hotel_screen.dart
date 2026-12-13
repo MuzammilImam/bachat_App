@@ -16,6 +16,7 @@ import 'package:bachat_app/core/karobar/karobar_provider.dart';
 import 'package:bachat_app/core/widgets/karobar_header_bar.dart';
 import 'package:bachat_app/core/widgets/pnl_overview_card.dart';
 import '../chai_hotel_provider.dart';
+import '../chai_hotel_strings.dart';
 import '../widgets/daily_ingredients_card.dart';
 import '../widgets/milk_ledger_card.dart';
 import '../widgets/outsourced_roti_banner.dart';
@@ -369,10 +370,51 @@ class _ChaiHotelScreenState extends State<ChaiHotelScreen> {
       if (_orderListFilter == 'table') return !b.tableOrToken.toLowerCase().startsWith('takeaway');
       return true;
     }).toList();
+    final lowStockMats = provider.lowStockMaterials;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (lowStockMats.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: InkWell(
+              key: const Key('counter_low_stock_banner'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => setState(() => _selectedTabIndex = 3),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.warmAmberLight,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.warmAmber),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.warning_amber_rounded, color: AppColors.warmAmber, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        ChaiHotelStrings.lowStockCounterWarning(
+                          lang,
+                          lowStockMats
+                              .take(3)
+                              .map((m) => lang == AppLanguage.urdu ? m.urduName : m.name)
+                              .join(', '),
+                        ),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         if (!provider.hasConfiguredTotalTables)
           Container(
             margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),

@@ -8,6 +8,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/localization/app_language_provider.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/localization/bilingual_translator.dart';
+import '../domain/inflation_analyzer.dart';
 
 /// Editable draft line item for updating an existing order (add / +/- qty / remove)
 class EditableOrderLine {
@@ -533,6 +534,19 @@ class ChaiHotelProvider extends ChangeNotifier {
     return map;
   }
 
+  /// Computes 15d / 30d / 90d historical price delta for a material (§5.5).
+  MaterialInflationWindow inflationWindowFor(RawMaterialEntry mat) =>
+      InflationAnalyzer.computeWindow(material: mat, entriesDesc: _priceHistory);
+
+  /// Computes Weighted Food Cost Inflation Index & beverage margin erosion alert (§5.5).
+  ChaiInflationReport analyzeInflation({required bool isUrdu}) =>
+      InflationAnalyzer.analyze(
+        materials: _rawMaterials,
+        priceHistoryDesc: _priceHistory,
+        menuItems: _menuItems,
+        isUrdu: isUrdu,
+      );
+
   /// Product Margin Leaderboard & Average Ticket (§10.4)
   List<ProductMarginStat> get productLeaderboard {
     final Map<String, List<HotelCustomerBillItemEntry>> grouped = {};
@@ -925,26 +939,11 @@ class ChaiHotelProvider extends ChangeNotifier {
 
     double grossTotal = 0.0;
     double totalCost = 0.0;
-    int outsourcedRotiCount = 0;
-    double outsourcedUnitRate = 0.0;
-    String? rotiVendorName;
-    String? rotiItemName;
 
     final cartList = _cart.values.toList();
     for (final cartItem in cartList) {
       grossTotal += cartItem.lineTotal;
       totalCost += cartItem.lineCost;
-
-      if (cartItem.menuItem.itemType == 'outsourced_vendor' || cartItem.menuItem.category == 'outsourced_vendor') {
-        outsourcedRotiCount += cartItem.quantity;
-        outsourcedUnitRate = cartItem.menuItem.vendorCostPrice > 0
-            ? cartItem.menuItem.vendorCostPrice
-            : cartItem.menuItem.salePrice;
-        rotiVendorName = cartItem.menuItem.vendorName?.trim().isNotEmpty == true
-            ? cartItem.menuItem.vendorName
-            : defaultVendorLabel;
-        rotiItemName = cartItem.menuItem.name;
-      }
     }
 
     final grossProfit = grossTotal - totalCost;
@@ -986,26 +985,61 @@ class ChaiHotelProvider extends ChangeNotifier {
       );
     }
 
-    if (outsourcedRotiCount > 0) {
-      await _db.into(_db.outsourcedRotiLedger).insert(
-        OutsourcedRotiLedgerCompanion.insert(
-          id: uuid.v4(),
-          businessId: _businessId!,
-          vendorId: Value('vendor_${(rotiVendorName ?? defaultVendorLabel).toLowerCase()}'),
-          vendorName: rotiVendorName ?? defaultVendorLabel,
-          itemName: Value(rotiItemName ?? 'Tandoori Roti'),
-          date: DateTime.now(),
-          tokensFetched: outsourcedRotiCount,
-          unitRate: outsourcedUnitRate,
-          totalPayable: outsourcedRotiCount * outsourcedUnitRate,
-          isPaid: const Value(false),
-        ),
-      );
-    }
+    await _recordOutsourcedBatches(cartList, defaultVendorLabel: defaultVendorLabel);
 
     _cart.clear();
     _targetOrder = null;
     notifyListeners();
+  }
+
+  /// Groups outsourced items by (vendorName, itemName, unitRate) so multiple external
+  /// vendor items in a single bill log accurate independent payables instead of overwriting.
+  Future<void> _recordOutsourcedBatches(
+    List<OrderCartItem> cartList, {
+    required String defaultVendorLabel,
+  }) async {
+    if (_businessId == null) return;
+    final grouped = <String, ({String vendor, String item, double rate, int count})>{};
+    for (final cartItem in cartList) {
+      if (cartItem.menuItem.itemType != 'outsourced_vendor' &&
+          cartItem.menuItem.category != 'outsourced_vendor') {
+        continue;
+      }
+      final unitRate = cartItem.menuItem.vendorCostPrice > 0
+          ? cartItem.menuItem.vendorCostPrice
+          : cartItem.menuItem.salePrice;
+      final vendorName = cartItem.menuItem.vendorName?.trim().isNotEmpty == true
+          ? cartItem.menuItem.vendorName!.trim()
+          : defaultVendorLabel;
+      final itemName = cartItem.menuItem.name;
+      final key = '${vendorName.toLowerCase()}|${itemName.toLowerCase()}|${unitRate.toStringAsFixed(2)}';
+      final prev = grouped[key];
+      grouped[key] = (
+        vendor: vendorName,
+        item: itemName,
+        rate: unitRate,
+        count: (prev?.count ?? 0) + cartItem.quantity,
+      );
+    }
+    if (grouped.isEmpty) return;
+    const uuid = Uuid();
+    final now = DateTime.now();
+    for (final entry in grouped.values) {
+      await _db.into(_db.outsourcedRotiLedger).insert(
+        OutsourcedRotiLedgerCompanion.insert(
+          id: uuid.v4(),
+          businessId: _businessId!,
+          vendorId: Value('vendor_${entry.vendor.toLowerCase()}'),
+          vendorName: entry.vendor,
+          itemName: Value(entry.item),
+          date: now,
+          tokensFetched: entry.count,
+          unitRate: entry.rate,
+          totalPayable: entry.count * entry.rate,
+          isPaid: const Value(false),
+        ),
+      );
+    }
   }
 
   /// Append current cart as a new round to an existing open Table/Charpai tab, or create one
@@ -1028,10 +1062,6 @@ class ChaiHotelProvider extends ChangeNotifier {
     const uuid = Uuid();
     double addedAmount = 0.0;
     double addedCost = 0.0;
-    int outsourcedRotiCount = 0;
-    double outsourcedUnitRate = 0.0;
-    String? rotiVendorName;
-    String? rotiItemName;
 
     final cartList = _cart.values.toList();
     final lineCompanions = <HotelCustomerBillItemsCompanion>[];
@@ -1053,17 +1083,6 @@ class ChaiHotelProvider extends ChangeNotifier {
           lineProfit: cartItem.lineProfit,
         ),
       );
-
-      if (cartItem.menuItem.itemType == 'outsourced_vendor' || cartItem.menuItem.category == 'outsourced_vendor') {
-        outsourcedRotiCount += cartItem.quantity;
-        outsourcedUnitRate = cartItem.menuItem.vendorCostPrice > 0
-            ? cartItem.menuItem.vendorCostPrice
-            : cartItem.menuItem.salePrice;
-        rotiVendorName = cartItem.menuItem.vendorName?.trim().isNotEmpty == true
-            ? cartItem.menuItem.vendorName
-            : defaultVendorLabel;
-        rotiItemName = cartItem.menuItem.name;
-      }
     }
 
     await _db.appendRoundToOpenTab(
@@ -1073,22 +1092,7 @@ class ChaiHotelProvider extends ChangeNotifier {
       lineItems: lineCompanions,
     );
 
-    if (outsourcedRotiCount > 0) {
-      await _db.into(_db.outsourcedRotiLedger).insert(
-        OutsourcedRotiLedgerCompanion.insert(
-          id: uuid.v4(),
-          businessId: _businessId!,
-          vendorId: Value('vendor_${(rotiVendorName ?? defaultVendorLabel).toLowerCase()}'),
-          vendorName: rotiVendorName ?? defaultVendorLabel,
-          itemName: Value(rotiItemName ?? 'Tandoori Roti'),
-          date: DateTime.now(),
-          tokensFetched: outsourcedRotiCount,
-          unitRate: outsourcedUnitRate,
-          totalPayable: outsourcedRotiCount * outsourcedUnitRate,
-          isPaid: const Value(false),
-        ),
-      );
-    }
+    await _recordOutsourcedBatches(cartList, defaultVendorLabel: defaultVendorLabel);
 
     _cart.clear();
     _targetOrder = null;

@@ -1215,5 +1215,84 @@ void main() {
       expect(summary['leftValue'], 1500.0);
       expect(summary['consumedCost']! > 0, true);
     });
+
+    test('24. Multi-Vendor Outsourced Item Batching & 15/30/90-Day Inflation Margin Erosion Suggestion', () async {
+      final shop = await db.createNewBusiness(name: 'Chai Multi Vendor', businessType: 'CHAI_HOTEL');
+      provider.init(shop.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+
+      // 1. Add Beverage + Two Different Outsourced Vendor Items
+      await provider.addMenuItem(
+        name: 'Karak Chai',
+        urduName: 'کڑک چائے',
+        category: 'beverage',
+        salePrice: 80.0,
+        vendorCostPrice: 45.0,
+      );
+      await provider.addMenuItem(
+        name: 'Tandoori Roti',
+        urduName: 'تندوری روٹی',
+        category: 'outsourced_vendor',
+        salePrice: 25.0,
+        vendorCostPrice: 20.0,
+        vendorName: 'Madina Tandoor',
+        isOutsourced: true,
+      );
+      await provider.addMenuItem(
+        name: 'Halwai Samosa',
+        urduName: 'حلوائی سموسہ',
+        category: 'outsourced_vendor',
+        salePrice: 40.0,
+        vendorCostPrice: 30.0,
+        vendorName: 'Lahore Halwai',
+        isOutsourced: true,
+      );
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      final roti = provider.allMenuItems.firstWhere((m) => m.name == 'Tandoori Roti');
+      final samosa = provider.allMenuItems.firstWhere((m) => m.name == 'Halwai Samosa');
+      provider.addToCart(roti);
+      provider.addToCart(roti);
+      provider.addToCart(samosa);
+      provider.addToCart(samosa);
+      provider.addToCart(samosa);
+      await provider.checkoutBill(paymentStatus: 'paid_cash');
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      final vendorRows = await db.watchOutsourcedRotiLedger(shop.id).first;
+      expect(vendorRows.length, 2);
+      expect(vendorRows.firstWhere((r) => r.vendorName == 'Madina Tandoor').totalPayable, 40.0);
+      expect(vendorRows.firstWhere((r) => r.vendorName == 'Lahore Halwai').totalPayable, 90.0);
+
+      // 2. Price Inflation History + Beverage Margin Erosion Suggestion
+      await provider.addRawMaterial(
+        name: 'Fresh Milk',
+        urduName: 'تازہ دودھ',
+        unit: 'liters',
+        currentStock: 20.0,
+        pricePerUnit: 200.0,
+        minThreshold: 5.0,
+      );
+      await Future.delayed(const Duration(milliseconds: 30));
+      final milkMat = provider.rawMaterials.first;
+      await provider.recordMaterialPurchase(
+        materialId: milkMat.id,
+        quantityBought: 20.0,
+        pricePerUnit: 200.0,
+      );
+      await provider.recordMaterialPurchase(
+        materialId: milkMat.id,
+        quantityBought: 20.0,
+        pricePerUnit: 240.0,
+      );
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      final report = provider.analyzeInflation(isUrdu: false);
+      expect(report.hasErosionAlert, true);
+      expect(report.suggestedSellingPrice > 80.0, true);
+      final updatedMilk = provider.rawMaterials.firstWhere((m) => m.id == milkMat.id);
+      final win = provider.inflationWindowFor(updatedMilk);
+      expect(win.delta30DaysPct, 20.0);
+    });
   });
 }

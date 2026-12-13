@@ -10,6 +10,7 @@ import '../../../../core/services/voice_input_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 import '../chai_hotel_provider.dart';
+import '../chai_hotel_strings.dart';
 
 /// Team (Attendance + Peshgi + Settlement), Stock (Low-Stock, Buy List, Inflation, Audit) & Equipment View
 class TeamAndStockView extends StatelessWidget {
@@ -25,7 +26,8 @@ class TeamAndStockView extends StatelessWidget {
     final inflationMap = provider.latestPriceHistoryByMaterial;
     final lowStockCount = provider.lowStockMaterials.length;
 
-    // Detect highest recent inflation for margin erosion warning (§5.5)
+    // Detect highest recent inflation & beverage margin erosion warning (§5.5)
+    final erosionReport = provider.analyzeInflation(isUrdu: isUrdu);
     RawMaterialEntry? topInflatedMat;
     double topInflationPct = 0.0;
     for (final mat in provider.rawMaterials) {
@@ -52,20 +54,46 @@ class TeamAndStockView extends StatelessWidget {
                 border: Border.all(color: AppColors.warmAmber),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(Icons.trending_up_rounded, color: AppColors.warmAmber),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      AppStrings.inflationAlertBanner(
-                        lang,
-                        isUrdu ? topInflatedMat.urduName : topInflatedMat.name,
-                        topInflationPct,
-                      ),
-                      style: AppFonts.body(context, color: AppColors.textPrimary).copyWith(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppStrings.inflationAlertBanner(
+                            lang,
+                            isUrdu ? topInflatedMat.urduName : topInflatedMat.name,
+                            topInflationPct,
+                          ),
+                          style: AppFonts.body(context, color: AppColors.textPrimary).copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        if (erosionReport.hasErosionAlert) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            ChaiHotelStrings.marginErosionWarning(
+                              lang,
+                              itemName: isUrdu
+                                  ? erosionReport.erodedBeverage!.urduName
+                                  : erosionReport.erodedBeverage!.name,
+                              oldMarginPct: erosionReport.oldMarginPct,
+                              newMarginPct: erosionReport.newMarginPct,
+                              suggestedPrice: erosionReport.suggestedSellingPrice,
+                              wfiPct: erosionReport.weightedInflationIndexPct,
+                            ),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppColors.negative,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
@@ -926,10 +954,26 @@ class TeamAndStockView extends StatelessWidget {
                         final mat = matById[item.materialId];
                         final matTitle = mat == null ? item.materialId : (isUrdu ? mat.urduName : mat.name);
                         final dateStr = item.purchaseDate.toIso8601String().substring(0, 10);
+                        final win = mat == null ? null : provider.inflationWindowFor(mat);
                         return ListTile(
                           contentPadding: EdgeInsets.zero,
                           title: Text(matTitle, style: AppFonts.title(context, weight: FontWeight.bold)),
-                          subtitle: Text('$dateStr • ${item.quantityBought.toStringAsFixed(1)} ${mat?.unit ?? ''}'),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('$dateStr • ${item.quantityBought.toStringAsFixed(1)} ${mat?.unit ?? ''}'),
+                              if (win != null && (win.delta15DaysPct != 0 || win.delta30DaysPct != 0 || win.delta90DaysPct != 0))
+                                Text(
+                                  ChaiHotelStrings.windowInflationSummary(
+                                    lang,
+                                    d15: win.delta15DaysPct,
+                                    d30: win.delta30DaysPct,
+                                    d90: win.delta90DaysPct,
+                                  ),
+                                  style: TextStyle(fontSize: 10, color: AppColors.warmAmber, fontWeight: FontWeight.w600),
+                                ),
+                            ],
+                          ),
                           trailing: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.end,
