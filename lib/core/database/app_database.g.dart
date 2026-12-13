@@ -10328,6 +10328,6207 @@ class DailyGallaBandiCompanion extends UpdateCompanion<DailyGallaBandiEntry> {
   }
 }
 
+class $PansariProductsTable extends PansariProducts
+    with TableInfo<$PansariProductsTable, PansariProductEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariProductsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _brandNameMeta =
+      const VerificationMeta('brandName');
+  @override
+  late final GeneratedColumn<String> brandName = GeneratedColumn<String>(
+      'brand_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _productNameMeta =
+      const VerificationMeta('productName');
+  @override
+  late final GeneratedColumn<String> productName = GeneratedColumn<String>(
+      'product_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _urduNameMeta =
+      const VerificationMeta('urduName');
+  @override
+  late final GeneratedColumn<String> urduName = GeneratedColumn<String>(
+      'urdu_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _inventoryTypeMeta =
+      const VerificationMeta('inventoryType');
+  @override
+  late final GeneratedColumn<String> inventoryType = GeneratedColumn<String>(
+      'inventory_type', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('packaged'));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        brandName,
+        category,
+        productName,
+        urduName,
+        inventoryType,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_products';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariProductEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('brand_name')) {
+      context.handle(_brandNameMeta,
+          brandName.isAcceptableOrUnknown(data['brand_name']!, _brandNameMeta));
+    } else if (isInserting) {
+      context.missing(_brandNameMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('product_name')) {
+      context.handle(
+          _productNameMeta,
+          productName.isAcceptableOrUnknown(
+              data['product_name']!, _productNameMeta));
+    } else if (isInserting) {
+      context.missing(_productNameMeta);
+    }
+    if (data.containsKey('urdu_name')) {
+      context.handle(_urduNameMeta,
+          urduName.isAcceptableOrUnknown(data['urdu_name']!, _urduNameMeta));
+    } else if (isInserting) {
+      context.missing(_urduNameMeta);
+    }
+    if (data.containsKey('inventory_type')) {
+      context.handle(
+          _inventoryTypeMeta,
+          inventoryType.isAcceptableOrUnknown(
+              data['inventory_type']!, _inventoryTypeMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariProductEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariProductEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      brandName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}brand_name'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
+      productName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}product_name'])!,
+      urduName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}urdu_name'])!,
+      inventoryType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}inventory_type'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariProductsTable createAlias(String alias) {
+    return $PansariProductsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariProductEntry extends DataClass
+    implements Insertable<PansariProductEntry> {
+  final String id;
+  final String businessId;
+  final String brandName;
+  final String category;
+  final String productName;
+  final String urduName;
+  final String inventoryType;
+  final DateTime createdAt;
+  const PansariProductEntry(
+      {required this.id,
+      required this.businessId,
+      required this.brandName,
+      required this.category,
+      required this.productName,
+      required this.urduName,
+      required this.inventoryType,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['brand_name'] = Variable<String>(brandName);
+    map['category'] = Variable<String>(category);
+    map['product_name'] = Variable<String>(productName);
+    map['urdu_name'] = Variable<String>(urduName);
+    map['inventory_type'] = Variable<String>(inventoryType);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariProductsCompanion toCompanion(bool nullToAbsent) {
+    return PansariProductsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      brandName: Value(brandName),
+      category: Value(category),
+      productName: Value(productName),
+      urduName: Value(urduName),
+      inventoryType: Value(inventoryType),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariProductEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariProductEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      brandName: serializer.fromJson<String>(json['brandName']),
+      category: serializer.fromJson<String>(json['category']),
+      productName: serializer.fromJson<String>(json['productName']),
+      urduName: serializer.fromJson<String>(json['urduName']),
+      inventoryType: serializer.fromJson<String>(json['inventoryType']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'brandName': serializer.toJson<String>(brandName),
+      'category': serializer.toJson<String>(category),
+      'productName': serializer.toJson<String>(productName),
+      'urduName': serializer.toJson<String>(urduName),
+      'inventoryType': serializer.toJson<String>(inventoryType),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariProductEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? brandName,
+          String? category,
+          String? productName,
+          String? urduName,
+          String? inventoryType,
+          DateTime? createdAt}) =>
+      PansariProductEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        brandName: brandName ?? this.brandName,
+        category: category ?? this.category,
+        productName: productName ?? this.productName,
+        urduName: urduName ?? this.urduName,
+        inventoryType: inventoryType ?? this.inventoryType,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariProductEntry copyWithCompanion(PansariProductsCompanion data) {
+    return PansariProductEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      brandName: data.brandName.present ? data.brandName.value : this.brandName,
+      category: data.category.present ? data.category.value : this.category,
+      productName:
+          data.productName.present ? data.productName.value : this.productName,
+      urduName: data.urduName.present ? data.urduName.value : this.urduName,
+      inventoryType: data.inventoryType.present
+          ? data.inventoryType.value
+          : this.inventoryType,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariProductEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('brandName: $brandName, ')
+          ..write('category: $category, ')
+          ..write('productName: $productName, ')
+          ..write('urduName: $urduName, ')
+          ..write('inventoryType: $inventoryType, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, brandName, category,
+      productName, urduName, inventoryType, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariProductEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.brandName == this.brandName &&
+          other.category == this.category &&
+          other.productName == this.productName &&
+          other.urduName == this.urduName &&
+          other.inventoryType == this.inventoryType &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariProductsCompanion extends UpdateCompanion<PansariProductEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> brandName;
+  final Value<String> category;
+  final Value<String> productName;
+  final Value<String> urduName;
+  final Value<String> inventoryType;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariProductsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.brandName = const Value.absent(),
+    this.category = const Value.absent(),
+    this.productName = const Value.absent(),
+    this.urduName = const Value.absent(),
+    this.inventoryType = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariProductsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String brandName,
+    required String category,
+    required String productName,
+    required String urduName,
+    this.inventoryType = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        brandName = Value(brandName),
+        category = Value(category),
+        productName = Value(productName),
+        urduName = Value(urduName);
+  static Insertable<PansariProductEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? brandName,
+    Expression<String>? category,
+    Expression<String>? productName,
+    Expression<String>? urduName,
+    Expression<String>? inventoryType,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (brandName != null) 'brand_name': brandName,
+      if (category != null) 'category': category,
+      if (productName != null) 'product_name': productName,
+      if (urduName != null) 'urdu_name': urduName,
+      if (inventoryType != null) 'inventory_type': inventoryType,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariProductsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? brandName,
+      Value<String>? category,
+      Value<String>? productName,
+      Value<String>? urduName,
+      Value<String>? inventoryType,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariProductsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      brandName: brandName ?? this.brandName,
+      category: category ?? this.category,
+      productName: productName ?? this.productName,
+      urduName: urduName ?? this.urduName,
+      inventoryType: inventoryType ?? this.inventoryType,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (brandName.present) {
+      map['brand_name'] = Variable<String>(brandName.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (productName.present) {
+      map['product_name'] = Variable<String>(productName.value);
+    }
+    if (urduName.present) {
+      map['urdu_name'] = Variable<String>(urduName.value);
+    }
+    if (inventoryType.present) {
+      map['inventory_type'] = Variable<String>(inventoryType.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariProductsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('brandName: $brandName, ')
+          ..write('category: $category, ')
+          ..write('productName: $productName, ')
+          ..write('urduName: $urduName, ')
+          ..write('inventoryType: $inventoryType, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariProductVariantsTable extends PansariProductVariants
+    with TableInfo<$PansariProductVariantsTable, PansariVariantEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariProductVariantsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _productIdMeta =
+      const VerificationMeta('productId');
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+      'product_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_products (id)'));
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _skuCodeMeta =
+      const VerificationMeta('skuCode');
+  @override
+  late final GeneratedColumn<String> skuCode = GeneratedColumn<String>(
+      'sku_code', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _variantNameMeta =
+      const VerificationMeta('variantName');
+  @override
+  late final GeneratedColumn<String> variantName = GeneratedColumn<String>(
+      'variant_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _sizeLabelMeta =
+      const VerificationMeta('sizeLabel');
+  @override
+  late final GeneratedColumn<String> sizeLabel = GeneratedColumn<String>(
+      'size_label', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+      'unit', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _barcodeMeta =
+      const VerificationMeta('barcode');
+  @override
+  late final GeneratedColumn<String> barcode = GeneratedColumn<String>(
+      'barcode', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _cartonPackQtyMeta =
+      const VerificationMeta('cartonPackQty');
+  @override
+  late final GeneratedColumn<double> cartonPackQty = GeneratedColumn<double>(
+      'carton_pack_qty', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(1.0));
+  static const VerificationMeta _cartonCostMeta =
+      const VerificationMeta('cartonCost');
+  @override
+  late final GeneratedColumn<double> cartonCost = GeneratedColumn<double>(
+      'carton_cost', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _purchasePriceMeta =
+      const VerificationMeta('purchasePrice');
+  @override
+  late final GeneratedColumn<double> purchasePrice = GeneratedColumn<double>(
+      'purchase_price', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _salePriceMeta =
+      const VerificationMeta('salePrice');
+  @override
+  late final GeneratedColumn<double> salePrice = GeneratedColumn<double>(
+      'sale_price', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _currentStockMeta =
+      const VerificationMeta('currentStock');
+  @override
+  late final GeneratedColumn<double> currentStock = GeneratedColumn<double>(
+      'current_stock', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _beginningStockMeta =
+      const VerificationMeta('beginningStock');
+  @override
+  late final GeneratedColumn<double> beginningStock = GeneratedColumn<double>(
+      'beginning_stock', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _stockReceivedInPeriodMeta =
+      const VerificationMeta('stockReceivedInPeriod');
+  @override
+  late final GeneratedColumn<double> stockReceivedInPeriod =
+      GeneratedColumn<double>('stock_received_in_period', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0.0));
+  static const VerificationMeta _minReorderLevelMeta =
+      const VerificationMeta('minReorderLevel');
+  @override
+  late final GeneratedColumn<double> minReorderLevel = GeneratedColumn<double>(
+      'min_reorder_level', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(5.0));
+  static const VerificationMeta _isSachetFastBarMeta =
+      const VerificationMeta('isSachetFastBar');
+  @override
+  late final GeneratedColumn<bool> isSachetFastBar = GeneratedColumn<bool>(
+      'is_sachet_fast_bar', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("is_sachet_fast_bar" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _isKeyStapleMeta =
+      const VerificationMeta('isKeyStaple');
+  @override
+  late final GeneratedColumn<bool> isKeyStaple = GeneratedColumn<bool>(
+      'is_key_staple', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("is_key_staple" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _isSpeedDialMeta =
+      const VerificationMeta('isSpeedDial');
+  @override
+  late final GeneratedColumn<bool> isSpeedDial = GeneratedColumn<bool>(
+      'is_speed_dial', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("is_speed_dial" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        productId,
+        businessId,
+        skuCode,
+        variantName,
+        sizeLabel,
+        unit,
+        barcode,
+        cartonPackQty,
+        cartonCost,
+        purchasePrice,
+        salePrice,
+        currentStock,
+        beginningStock,
+        stockReceivedInPeriod,
+        minReorderLevel,
+        isSachetFastBar,
+        isKeyStaple,
+        isSpeedDial
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_product_variants';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariVariantEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(_productIdMeta,
+          productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta));
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('sku_code')) {
+      context.handle(_skuCodeMeta,
+          skuCode.isAcceptableOrUnknown(data['sku_code']!, _skuCodeMeta));
+    } else if (isInserting) {
+      context.missing(_skuCodeMeta);
+    }
+    if (data.containsKey('variant_name')) {
+      context.handle(
+          _variantNameMeta,
+          variantName.isAcceptableOrUnknown(
+              data['variant_name']!, _variantNameMeta));
+    } else if (isInserting) {
+      context.missing(_variantNameMeta);
+    }
+    if (data.containsKey('size_label')) {
+      context.handle(_sizeLabelMeta,
+          sizeLabel.isAcceptableOrUnknown(data['size_label']!, _sizeLabelMeta));
+    } else if (isInserting) {
+      context.missing(_sizeLabelMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+          _unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
+    } else if (isInserting) {
+      context.missing(_unitMeta);
+    }
+    if (data.containsKey('barcode')) {
+      context.handle(_barcodeMeta,
+          barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta));
+    }
+    if (data.containsKey('carton_pack_qty')) {
+      context.handle(
+          _cartonPackQtyMeta,
+          cartonPackQty.isAcceptableOrUnknown(
+              data['carton_pack_qty']!, _cartonPackQtyMeta));
+    }
+    if (data.containsKey('carton_cost')) {
+      context.handle(
+          _cartonCostMeta,
+          cartonCost.isAcceptableOrUnknown(
+              data['carton_cost']!, _cartonCostMeta));
+    }
+    if (data.containsKey('purchase_price')) {
+      context.handle(
+          _purchasePriceMeta,
+          purchasePrice.isAcceptableOrUnknown(
+              data['purchase_price']!, _purchasePriceMeta));
+    }
+    if (data.containsKey('sale_price')) {
+      context.handle(_salePriceMeta,
+          salePrice.isAcceptableOrUnknown(data['sale_price']!, _salePriceMeta));
+    }
+    if (data.containsKey('current_stock')) {
+      context.handle(
+          _currentStockMeta,
+          currentStock.isAcceptableOrUnknown(
+              data['current_stock']!, _currentStockMeta));
+    }
+    if (data.containsKey('beginning_stock')) {
+      context.handle(
+          _beginningStockMeta,
+          beginningStock.isAcceptableOrUnknown(
+              data['beginning_stock']!, _beginningStockMeta));
+    }
+    if (data.containsKey('stock_received_in_period')) {
+      context.handle(
+          _stockReceivedInPeriodMeta,
+          stockReceivedInPeriod.isAcceptableOrUnknown(
+              data['stock_received_in_period']!, _stockReceivedInPeriodMeta));
+    }
+    if (data.containsKey('min_reorder_level')) {
+      context.handle(
+          _minReorderLevelMeta,
+          minReorderLevel.isAcceptableOrUnknown(
+              data['min_reorder_level']!, _minReorderLevelMeta));
+    }
+    if (data.containsKey('is_sachet_fast_bar')) {
+      context.handle(
+          _isSachetFastBarMeta,
+          isSachetFastBar.isAcceptableOrUnknown(
+              data['is_sachet_fast_bar']!, _isSachetFastBarMeta));
+    }
+    if (data.containsKey('is_key_staple')) {
+      context.handle(
+          _isKeyStapleMeta,
+          isKeyStaple.isAcceptableOrUnknown(
+              data['is_key_staple']!, _isKeyStapleMeta));
+    }
+    if (data.containsKey('is_speed_dial')) {
+      context.handle(
+          _isSpeedDialMeta,
+          isSpeedDial.isAcceptableOrUnknown(
+              data['is_speed_dial']!, _isSpeedDialMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariVariantEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariVariantEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      productId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}product_id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      skuCode: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}sku_code'])!,
+      variantName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}variant_name'])!,
+      sizeLabel: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}size_label'])!,
+      unit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}unit'])!,
+      barcode: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}barcode']),
+      cartonPackQty: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}carton_pack_qty'])!,
+      cartonCost: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}carton_cost'])!,
+      purchasePrice: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}purchase_price'])!,
+      salePrice: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}sale_price'])!,
+      currentStock: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}current_stock'])!,
+      beginningStock: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}beginning_stock'])!,
+      stockReceivedInPeriod: attachedDatabase.typeMapping.read(
+          DriftSqlType.double,
+          data['${effectivePrefix}stock_received_in_period'])!,
+      minReorderLevel: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}min_reorder_level'])!,
+      isSachetFastBar: attachedDatabase.typeMapping.read(
+          DriftSqlType.bool, data['${effectivePrefix}is_sachet_fast_bar'])!,
+      isKeyStaple: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_key_staple'])!,
+      isSpeedDial: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_speed_dial'])!,
+    );
+  }
+
+  @override
+  $PansariProductVariantsTable createAlias(String alias) {
+    return $PansariProductVariantsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariVariantEntry extends DataClass
+    implements Insertable<PansariVariantEntry> {
+  final String id;
+  final String productId;
+  final String businessId;
+  final String skuCode;
+  final String variantName;
+  final String sizeLabel;
+  final String unit;
+  final String? barcode;
+  final double cartonPackQty;
+  final double cartonCost;
+  final double purchasePrice;
+  final double salePrice;
+  final double currentStock;
+  final double beginningStock;
+  final double stockReceivedInPeriod;
+  final double minReorderLevel;
+  final bool isSachetFastBar;
+  final bool isKeyStaple;
+  final bool isSpeedDial;
+  const PansariVariantEntry(
+      {required this.id,
+      required this.productId,
+      required this.businessId,
+      required this.skuCode,
+      required this.variantName,
+      required this.sizeLabel,
+      required this.unit,
+      this.barcode,
+      required this.cartonPackQty,
+      required this.cartonCost,
+      required this.purchasePrice,
+      required this.salePrice,
+      required this.currentStock,
+      required this.beginningStock,
+      required this.stockReceivedInPeriod,
+      required this.minReorderLevel,
+      required this.isSachetFastBar,
+      required this.isKeyStaple,
+      required this.isSpeedDial});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['product_id'] = Variable<String>(productId);
+    map['business_id'] = Variable<String>(businessId);
+    map['sku_code'] = Variable<String>(skuCode);
+    map['variant_name'] = Variable<String>(variantName);
+    map['size_label'] = Variable<String>(sizeLabel);
+    map['unit'] = Variable<String>(unit);
+    if (!nullToAbsent || barcode != null) {
+      map['barcode'] = Variable<String>(barcode);
+    }
+    map['carton_pack_qty'] = Variable<double>(cartonPackQty);
+    map['carton_cost'] = Variable<double>(cartonCost);
+    map['purchase_price'] = Variable<double>(purchasePrice);
+    map['sale_price'] = Variable<double>(salePrice);
+    map['current_stock'] = Variable<double>(currentStock);
+    map['beginning_stock'] = Variable<double>(beginningStock);
+    map['stock_received_in_period'] = Variable<double>(stockReceivedInPeriod);
+    map['min_reorder_level'] = Variable<double>(minReorderLevel);
+    map['is_sachet_fast_bar'] = Variable<bool>(isSachetFastBar);
+    map['is_key_staple'] = Variable<bool>(isKeyStaple);
+    map['is_speed_dial'] = Variable<bool>(isSpeedDial);
+    return map;
+  }
+
+  PansariProductVariantsCompanion toCompanion(bool nullToAbsent) {
+    return PansariProductVariantsCompanion(
+      id: Value(id),
+      productId: Value(productId),
+      businessId: Value(businessId),
+      skuCode: Value(skuCode),
+      variantName: Value(variantName),
+      sizeLabel: Value(sizeLabel),
+      unit: Value(unit),
+      barcode: barcode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(barcode),
+      cartonPackQty: Value(cartonPackQty),
+      cartonCost: Value(cartonCost),
+      purchasePrice: Value(purchasePrice),
+      salePrice: Value(salePrice),
+      currentStock: Value(currentStock),
+      beginningStock: Value(beginningStock),
+      stockReceivedInPeriod: Value(stockReceivedInPeriod),
+      minReorderLevel: Value(minReorderLevel),
+      isSachetFastBar: Value(isSachetFastBar),
+      isKeyStaple: Value(isKeyStaple),
+      isSpeedDial: Value(isSpeedDial),
+    );
+  }
+
+  factory PansariVariantEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariVariantEntry(
+      id: serializer.fromJson<String>(json['id']),
+      productId: serializer.fromJson<String>(json['productId']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      skuCode: serializer.fromJson<String>(json['skuCode']),
+      variantName: serializer.fromJson<String>(json['variantName']),
+      sizeLabel: serializer.fromJson<String>(json['sizeLabel']),
+      unit: serializer.fromJson<String>(json['unit']),
+      barcode: serializer.fromJson<String?>(json['barcode']),
+      cartonPackQty: serializer.fromJson<double>(json['cartonPackQty']),
+      cartonCost: serializer.fromJson<double>(json['cartonCost']),
+      purchasePrice: serializer.fromJson<double>(json['purchasePrice']),
+      salePrice: serializer.fromJson<double>(json['salePrice']),
+      currentStock: serializer.fromJson<double>(json['currentStock']),
+      beginningStock: serializer.fromJson<double>(json['beginningStock']),
+      stockReceivedInPeriod:
+          serializer.fromJson<double>(json['stockReceivedInPeriod']),
+      minReorderLevel: serializer.fromJson<double>(json['minReorderLevel']),
+      isSachetFastBar: serializer.fromJson<bool>(json['isSachetFastBar']),
+      isKeyStaple: serializer.fromJson<bool>(json['isKeyStaple']),
+      isSpeedDial: serializer.fromJson<bool>(json['isSpeedDial']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'productId': serializer.toJson<String>(productId),
+      'businessId': serializer.toJson<String>(businessId),
+      'skuCode': serializer.toJson<String>(skuCode),
+      'variantName': serializer.toJson<String>(variantName),
+      'sizeLabel': serializer.toJson<String>(sizeLabel),
+      'unit': serializer.toJson<String>(unit),
+      'barcode': serializer.toJson<String?>(barcode),
+      'cartonPackQty': serializer.toJson<double>(cartonPackQty),
+      'cartonCost': serializer.toJson<double>(cartonCost),
+      'purchasePrice': serializer.toJson<double>(purchasePrice),
+      'salePrice': serializer.toJson<double>(salePrice),
+      'currentStock': serializer.toJson<double>(currentStock),
+      'beginningStock': serializer.toJson<double>(beginningStock),
+      'stockReceivedInPeriod': serializer.toJson<double>(stockReceivedInPeriod),
+      'minReorderLevel': serializer.toJson<double>(minReorderLevel),
+      'isSachetFastBar': serializer.toJson<bool>(isSachetFastBar),
+      'isKeyStaple': serializer.toJson<bool>(isKeyStaple),
+      'isSpeedDial': serializer.toJson<bool>(isSpeedDial),
+    };
+  }
+
+  PansariVariantEntry copyWith(
+          {String? id,
+          String? productId,
+          String? businessId,
+          String? skuCode,
+          String? variantName,
+          String? sizeLabel,
+          String? unit,
+          Value<String?> barcode = const Value.absent(),
+          double? cartonPackQty,
+          double? cartonCost,
+          double? purchasePrice,
+          double? salePrice,
+          double? currentStock,
+          double? beginningStock,
+          double? stockReceivedInPeriod,
+          double? minReorderLevel,
+          bool? isSachetFastBar,
+          bool? isKeyStaple,
+          bool? isSpeedDial}) =>
+      PansariVariantEntry(
+        id: id ?? this.id,
+        productId: productId ?? this.productId,
+        businessId: businessId ?? this.businessId,
+        skuCode: skuCode ?? this.skuCode,
+        variantName: variantName ?? this.variantName,
+        sizeLabel: sizeLabel ?? this.sizeLabel,
+        unit: unit ?? this.unit,
+        barcode: barcode.present ? barcode.value : this.barcode,
+        cartonPackQty: cartonPackQty ?? this.cartonPackQty,
+        cartonCost: cartonCost ?? this.cartonCost,
+        purchasePrice: purchasePrice ?? this.purchasePrice,
+        salePrice: salePrice ?? this.salePrice,
+        currentStock: currentStock ?? this.currentStock,
+        beginningStock: beginningStock ?? this.beginningStock,
+        stockReceivedInPeriod:
+            stockReceivedInPeriod ?? this.stockReceivedInPeriod,
+        minReorderLevel: minReorderLevel ?? this.minReorderLevel,
+        isSachetFastBar: isSachetFastBar ?? this.isSachetFastBar,
+        isKeyStaple: isKeyStaple ?? this.isKeyStaple,
+        isSpeedDial: isSpeedDial ?? this.isSpeedDial,
+      );
+  PansariVariantEntry copyWithCompanion(PansariProductVariantsCompanion data) {
+    return PansariVariantEntry(
+      id: data.id.present ? data.id.value : this.id,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      skuCode: data.skuCode.present ? data.skuCode.value : this.skuCode,
+      variantName:
+          data.variantName.present ? data.variantName.value : this.variantName,
+      sizeLabel: data.sizeLabel.present ? data.sizeLabel.value : this.sizeLabel,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      barcode: data.barcode.present ? data.barcode.value : this.barcode,
+      cartonPackQty: data.cartonPackQty.present
+          ? data.cartonPackQty.value
+          : this.cartonPackQty,
+      cartonCost:
+          data.cartonCost.present ? data.cartonCost.value : this.cartonCost,
+      purchasePrice: data.purchasePrice.present
+          ? data.purchasePrice.value
+          : this.purchasePrice,
+      salePrice: data.salePrice.present ? data.salePrice.value : this.salePrice,
+      currentStock: data.currentStock.present
+          ? data.currentStock.value
+          : this.currentStock,
+      beginningStock: data.beginningStock.present
+          ? data.beginningStock.value
+          : this.beginningStock,
+      stockReceivedInPeriod: data.stockReceivedInPeriod.present
+          ? data.stockReceivedInPeriod.value
+          : this.stockReceivedInPeriod,
+      minReorderLevel: data.minReorderLevel.present
+          ? data.minReorderLevel.value
+          : this.minReorderLevel,
+      isSachetFastBar: data.isSachetFastBar.present
+          ? data.isSachetFastBar.value
+          : this.isSachetFastBar,
+      isKeyStaple:
+          data.isKeyStaple.present ? data.isKeyStaple.value : this.isKeyStaple,
+      isSpeedDial:
+          data.isSpeedDial.present ? data.isSpeedDial.value : this.isSpeedDial,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariVariantEntry(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('businessId: $businessId, ')
+          ..write('skuCode: $skuCode, ')
+          ..write('variantName: $variantName, ')
+          ..write('sizeLabel: $sizeLabel, ')
+          ..write('unit: $unit, ')
+          ..write('barcode: $barcode, ')
+          ..write('cartonPackQty: $cartonPackQty, ')
+          ..write('cartonCost: $cartonCost, ')
+          ..write('purchasePrice: $purchasePrice, ')
+          ..write('salePrice: $salePrice, ')
+          ..write('currentStock: $currentStock, ')
+          ..write('beginningStock: $beginningStock, ')
+          ..write('stockReceivedInPeriod: $stockReceivedInPeriod, ')
+          ..write('minReorderLevel: $minReorderLevel, ')
+          ..write('isSachetFastBar: $isSachetFastBar, ')
+          ..write('isKeyStaple: $isKeyStaple, ')
+          ..write('isSpeedDial: $isSpeedDial')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      productId,
+      businessId,
+      skuCode,
+      variantName,
+      sizeLabel,
+      unit,
+      barcode,
+      cartonPackQty,
+      cartonCost,
+      purchasePrice,
+      salePrice,
+      currentStock,
+      beginningStock,
+      stockReceivedInPeriod,
+      minReorderLevel,
+      isSachetFastBar,
+      isKeyStaple,
+      isSpeedDial);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariVariantEntry &&
+          other.id == this.id &&
+          other.productId == this.productId &&
+          other.businessId == this.businessId &&
+          other.skuCode == this.skuCode &&
+          other.variantName == this.variantName &&
+          other.sizeLabel == this.sizeLabel &&
+          other.unit == this.unit &&
+          other.barcode == this.barcode &&
+          other.cartonPackQty == this.cartonPackQty &&
+          other.cartonCost == this.cartonCost &&
+          other.purchasePrice == this.purchasePrice &&
+          other.salePrice == this.salePrice &&
+          other.currentStock == this.currentStock &&
+          other.beginningStock == this.beginningStock &&
+          other.stockReceivedInPeriod == this.stockReceivedInPeriod &&
+          other.minReorderLevel == this.minReorderLevel &&
+          other.isSachetFastBar == this.isSachetFastBar &&
+          other.isKeyStaple == this.isKeyStaple &&
+          other.isSpeedDial == this.isSpeedDial);
+}
+
+class PansariProductVariantsCompanion
+    extends UpdateCompanion<PansariVariantEntry> {
+  final Value<String> id;
+  final Value<String> productId;
+  final Value<String> businessId;
+  final Value<String> skuCode;
+  final Value<String> variantName;
+  final Value<String> sizeLabel;
+  final Value<String> unit;
+  final Value<String?> barcode;
+  final Value<double> cartonPackQty;
+  final Value<double> cartonCost;
+  final Value<double> purchasePrice;
+  final Value<double> salePrice;
+  final Value<double> currentStock;
+  final Value<double> beginningStock;
+  final Value<double> stockReceivedInPeriod;
+  final Value<double> minReorderLevel;
+  final Value<bool> isSachetFastBar;
+  final Value<bool> isKeyStaple;
+  final Value<bool> isSpeedDial;
+  final Value<int> rowid;
+  const PansariProductVariantsCompanion({
+    this.id = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.skuCode = const Value.absent(),
+    this.variantName = const Value.absent(),
+    this.sizeLabel = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.barcode = const Value.absent(),
+    this.cartonPackQty = const Value.absent(),
+    this.cartonCost = const Value.absent(),
+    this.purchasePrice = const Value.absent(),
+    this.salePrice = const Value.absent(),
+    this.currentStock = const Value.absent(),
+    this.beginningStock = const Value.absent(),
+    this.stockReceivedInPeriod = const Value.absent(),
+    this.minReorderLevel = const Value.absent(),
+    this.isSachetFastBar = const Value.absent(),
+    this.isKeyStaple = const Value.absent(),
+    this.isSpeedDial = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariProductVariantsCompanion.insert({
+    required String id,
+    required String productId,
+    required String businessId,
+    required String skuCode,
+    required String variantName,
+    required String sizeLabel,
+    required String unit,
+    this.barcode = const Value.absent(),
+    this.cartonPackQty = const Value.absent(),
+    this.cartonCost = const Value.absent(),
+    this.purchasePrice = const Value.absent(),
+    this.salePrice = const Value.absent(),
+    this.currentStock = const Value.absent(),
+    this.beginningStock = const Value.absent(),
+    this.stockReceivedInPeriod = const Value.absent(),
+    this.minReorderLevel = const Value.absent(),
+    this.isSachetFastBar = const Value.absent(),
+    this.isKeyStaple = const Value.absent(),
+    this.isSpeedDial = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        productId = Value(productId),
+        businessId = Value(businessId),
+        skuCode = Value(skuCode),
+        variantName = Value(variantName),
+        sizeLabel = Value(sizeLabel),
+        unit = Value(unit);
+  static Insertable<PansariVariantEntry> custom({
+    Expression<String>? id,
+    Expression<String>? productId,
+    Expression<String>? businessId,
+    Expression<String>? skuCode,
+    Expression<String>? variantName,
+    Expression<String>? sizeLabel,
+    Expression<String>? unit,
+    Expression<String>? barcode,
+    Expression<double>? cartonPackQty,
+    Expression<double>? cartonCost,
+    Expression<double>? purchasePrice,
+    Expression<double>? salePrice,
+    Expression<double>? currentStock,
+    Expression<double>? beginningStock,
+    Expression<double>? stockReceivedInPeriod,
+    Expression<double>? minReorderLevel,
+    Expression<bool>? isSachetFastBar,
+    Expression<bool>? isKeyStaple,
+    Expression<bool>? isSpeedDial,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (productId != null) 'product_id': productId,
+      if (businessId != null) 'business_id': businessId,
+      if (skuCode != null) 'sku_code': skuCode,
+      if (variantName != null) 'variant_name': variantName,
+      if (sizeLabel != null) 'size_label': sizeLabel,
+      if (unit != null) 'unit': unit,
+      if (barcode != null) 'barcode': barcode,
+      if (cartonPackQty != null) 'carton_pack_qty': cartonPackQty,
+      if (cartonCost != null) 'carton_cost': cartonCost,
+      if (purchasePrice != null) 'purchase_price': purchasePrice,
+      if (salePrice != null) 'sale_price': salePrice,
+      if (currentStock != null) 'current_stock': currentStock,
+      if (beginningStock != null) 'beginning_stock': beginningStock,
+      if (stockReceivedInPeriod != null)
+        'stock_received_in_period': stockReceivedInPeriod,
+      if (minReorderLevel != null) 'min_reorder_level': minReorderLevel,
+      if (isSachetFastBar != null) 'is_sachet_fast_bar': isSachetFastBar,
+      if (isKeyStaple != null) 'is_key_staple': isKeyStaple,
+      if (isSpeedDial != null) 'is_speed_dial': isSpeedDial,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariProductVariantsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? productId,
+      Value<String>? businessId,
+      Value<String>? skuCode,
+      Value<String>? variantName,
+      Value<String>? sizeLabel,
+      Value<String>? unit,
+      Value<String?>? barcode,
+      Value<double>? cartonPackQty,
+      Value<double>? cartonCost,
+      Value<double>? purchasePrice,
+      Value<double>? salePrice,
+      Value<double>? currentStock,
+      Value<double>? beginningStock,
+      Value<double>? stockReceivedInPeriod,
+      Value<double>? minReorderLevel,
+      Value<bool>? isSachetFastBar,
+      Value<bool>? isKeyStaple,
+      Value<bool>? isSpeedDial,
+      Value<int>? rowid}) {
+    return PansariProductVariantsCompanion(
+      id: id ?? this.id,
+      productId: productId ?? this.productId,
+      businessId: businessId ?? this.businessId,
+      skuCode: skuCode ?? this.skuCode,
+      variantName: variantName ?? this.variantName,
+      sizeLabel: sizeLabel ?? this.sizeLabel,
+      unit: unit ?? this.unit,
+      barcode: barcode ?? this.barcode,
+      cartonPackQty: cartonPackQty ?? this.cartonPackQty,
+      cartonCost: cartonCost ?? this.cartonCost,
+      purchasePrice: purchasePrice ?? this.purchasePrice,
+      salePrice: salePrice ?? this.salePrice,
+      currentStock: currentStock ?? this.currentStock,
+      beginningStock: beginningStock ?? this.beginningStock,
+      stockReceivedInPeriod:
+          stockReceivedInPeriod ?? this.stockReceivedInPeriod,
+      minReorderLevel: minReorderLevel ?? this.minReorderLevel,
+      isSachetFastBar: isSachetFastBar ?? this.isSachetFastBar,
+      isKeyStaple: isKeyStaple ?? this.isKeyStaple,
+      isSpeedDial: isSpeedDial ?? this.isSpeedDial,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (skuCode.present) {
+      map['sku_code'] = Variable<String>(skuCode.value);
+    }
+    if (variantName.present) {
+      map['variant_name'] = Variable<String>(variantName.value);
+    }
+    if (sizeLabel.present) {
+      map['size_label'] = Variable<String>(sizeLabel.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (barcode.present) {
+      map['barcode'] = Variable<String>(barcode.value);
+    }
+    if (cartonPackQty.present) {
+      map['carton_pack_qty'] = Variable<double>(cartonPackQty.value);
+    }
+    if (cartonCost.present) {
+      map['carton_cost'] = Variable<double>(cartonCost.value);
+    }
+    if (purchasePrice.present) {
+      map['purchase_price'] = Variable<double>(purchasePrice.value);
+    }
+    if (salePrice.present) {
+      map['sale_price'] = Variable<double>(salePrice.value);
+    }
+    if (currentStock.present) {
+      map['current_stock'] = Variable<double>(currentStock.value);
+    }
+    if (beginningStock.present) {
+      map['beginning_stock'] = Variable<double>(beginningStock.value);
+    }
+    if (stockReceivedInPeriod.present) {
+      map['stock_received_in_period'] =
+          Variable<double>(stockReceivedInPeriod.value);
+    }
+    if (minReorderLevel.present) {
+      map['min_reorder_level'] = Variable<double>(minReorderLevel.value);
+    }
+    if (isSachetFastBar.present) {
+      map['is_sachet_fast_bar'] = Variable<bool>(isSachetFastBar.value);
+    }
+    if (isKeyStaple.present) {
+      map['is_key_staple'] = Variable<bool>(isKeyStaple.value);
+    }
+    if (isSpeedDial.present) {
+      map['is_speed_dial'] = Variable<bool>(isSpeedDial.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariProductVariantsCompanion(')
+          ..write('id: $id, ')
+          ..write('productId: $productId, ')
+          ..write('businessId: $businessId, ')
+          ..write('skuCode: $skuCode, ')
+          ..write('variantName: $variantName, ')
+          ..write('sizeLabel: $sizeLabel, ')
+          ..write('unit: $unit, ')
+          ..write('barcode: $barcode, ')
+          ..write('cartonPackQty: $cartonPackQty, ')
+          ..write('cartonCost: $cartonCost, ')
+          ..write('purchasePrice: $purchasePrice, ')
+          ..write('salePrice: $salePrice, ')
+          ..write('currentStock: $currentStock, ')
+          ..write('beginningStock: $beginningStock, ')
+          ..write('stockReceivedInPeriod: $stockReceivedInPeriod, ')
+          ..write('minReorderLevel: $minReorderLevel, ')
+          ..write('isSachetFastBar: $isSachetFastBar, ')
+          ..write('isKeyStaple: $isKeyStaple, ')
+          ..write('isSpeedDial: $isSpeedDial, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariDealsTable extends PansariDeals
+    with TableInfo<$PansariDealsTable, PansariDealEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariDealsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _variantIdMeta =
+      const VerificationMeta('variantId');
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+      'variant_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_product_variants (id)'));
+  static const VerificationMeta _dealTypeMeta =
+      const VerificationMeta('dealType');
+  @override
+  late final GeneratedColumn<String> dealType = GeneratedColumn<String>(
+      'deal_type', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _contactIdMeta =
+      const VerificationMeta('contactId');
+  @override
+  late final GeneratedColumn<String> contactId = GeneratedColumn<String>(
+      'contact_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES contacts (id)'));
+  static const VerificationMeta _minQuantityMeta =
+      const VerificationMeta('minQuantity');
+  @override
+  late final GeneratedColumn<double> minQuantity = GeneratedColumn<double>(
+      'min_quantity', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(1.0));
+  static const VerificationMeta _dealUnitPriceMeta =
+      const VerificationMeta('dealUnitPrice');
+  @override
+  late final GeneratedColumn<double> dealUnitPrice = GeneratedColumn<double>(
+      'deal_unit_price', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _dealTotalPriceMeta =
+      const VerificationMeta('dealTotalPrice');
+  @override
+  late final GeneratedColumn<double> dealTotalPrice = GeneratedColumn<double>(
+      'deal_total_price', aliasedName, true,
+      type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+      'label', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        variantId,
+        dealType,
+        contactId,
+        minQuantity,
+        dealUnitPrice,
+        dealTotalPrice,
+        label
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_deals';
+  @override
+  VerificationContext validateIntegrity(Insertable<PansariDealEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(_variantIdMeta,
+          variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta));
+    } else if (isInserting) {
+      context.missing(_variantIdMeta);
+    }
+    if (data.containsKey('deal_type')) {
+      context.handle(_dealTypeMeta,
+          dealType.isAcceptableOrUnknown(data['deal_type']!, _dealTypeMeta));
+    } else if (isInserting) {
+      context.missing(_dealTypeMeta);
+    }
+    if (data.containsKey('contact_id')) {
+      context.handle(_contactIdMeta,
+          contactId.isAcceptableOrUnknown(data['contact_id']!, _contactIdMeta));
+    }
+    if (data.containsKey('min_quantity')) {
+      context.handle(
+          _minQuantityMeta,
+          minQuantity.isAcceptableOrUnknown(
+              data['min_quantity']!, _minQuantityMeta));
+    }
+    if (data.containsKey('deal_unit_price')) {
+      context.handle(
+          _dealUnitPriceMeta,
+          dealUnitPrice.isAcceptableOrUnknown(
+              data['deal_unit_price']!, _dealUnitPriceMeta));
+    } else if (isInserting) {
+      context.missing(_dealUnitPriceMeta);
+    }
+    if (data.containsKey('deal_total_price')) {
+      context.handle(
+          _dealTotalPriceMeta,
+          dealTotalPrice.isAcceptableOrUnknown(
+              data['deal_total_price']!, _dealTotalPriceMeta));
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+          _labelMeta, label.isAcceptableOrUnknown(data['label']!, _labelMeta));
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariDealEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariDealEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      variantId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}variant_id'])!,
+      dealType: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}deal_type'])!,
+      contactId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}contact_id']),
+      minQuantity: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}min_quantity'])!,
+      dealUnitPrice: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}deal_unit_price'])!,
+      dealTotalPrice: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}deal_total_price']),
+      label: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}label'])!,
+    );
+  }
+
+  @override
+  $PansariDealsTable createAlias(String alias) {
+    return $PansariDealsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariDealEntry extends DataClass
+    implements Insertable<PansariDealEntry> {
+  final String id;
+  final String businessId;
+  final String variantId;
+  final String dealType;
+  final String? contactId;
+  final double minQuantity;
+  final double dealUnitPrice;
+  final double? dealTotalPrice;
+  final String label;
+  const PansariDealEntry(
+      {required this.id,
+      required this.businessId,
+      required this.variantId,
+      required this.dealType,
+      this.contactId,
+      required this.minQuantity,
+      required this.dealUnitPrice,
+      this.dealTotalPrice,
+      required this.label});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['variant_id'] = Variable<String>(variantId);
+    map['deal_type'] = Variable<String>(dealType);
+    if (!nullToAbsent || contactId != null) {
+      map['contact_id'] = Variable<String>(contactId);
+    }
+    map['min_quantity'] = Variable<double>(minQuantity);
+    map['deal_unit_price'] = Variable<double>(dealUnitPrice);
+    if (!nullToAbsent || dealTotalPrice != null) {
+      map['deal_total_price'] = Variable<double>(dealTotalPrice);
+    }
+    map['label'] = Variable<String>(label);
+    return map;
+  }
+
+  PansariDealsCompanion toCompanion(bool nullToAbsent) {
+    return PansariDealsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      variantId: Value(variantId),
+      dealType: Value(dealType),
+      contactId: contactId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(contactId),
+      minQuantity: Value(minQuantity),
+      dealUnitPrice: Value(dealUnitPrice),
+      dealTotalPrice: dealTotalPrice == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dealTotalPrice),
+      label: Value(label),
+    );
+  }
+
+  factory PansariDealEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariDealEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      variantId: serializer.fromJson<String>(json['variantId']),
+      dealType: serializer.fromJson<String>(json['dealType']),
+      contactId: serializer.fromJson<String?>(json['contactId']),
+      minQuantity: serializer.fromJson<double>(json['minQuantity']),
+      dealUnitPrice: serializer.fromJson<double>(json['dealUnitPrice']),
+      dealTotalPrice: serializer.fromJson<double?>(json['dealTotalPrice']),
+      label: serializer.fromJson<String>(json['label']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'variantId': serializer.toJson<String>(variantId),
+      'dealType': serializer.toJson<String>(dealType),
+      'contactId': serializer.toJson<String?>(contactId),
+      'minQuantity': serializer.toJson<double>(minQuantity),
+      'dealUnitPrice': serializer.toJson<double>(dealUnitPrice),
+      'dealTotalPrice': serializer.toJson<double?>(dealTotalPrice),
+      'label': serializer.toJson<String>(label),
+    };
+  }
+
+  PansariDealEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? variantId,
+          String? dealType,
+          Value<String?> contactId = const Value.absent(),
+          double? minQuantity,
+          double? dealUnitPrice,
+          Value<double?> dealTotalPrice = const Value.absent(),
+          String? label}) =>
+      PansariDealEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        variantId: variantId ?? this.variantId,
+        dealType: dealType ?? this.dealType,
+        contactId: contactId.present ? contactId.value : this.contactId,
+        minQuantity: minQuantity ?? this.minQuantity,
+        dealUnitPrice: dealUnitPrice ?? this.dealUnitPrice,
+        dealTotalPrice:
+            dealTotalPrice.present ? dealTotalPrice.value : this.dealTotalPrice,
+        label: label ?? this.label,
+      );
+  PansariDealEntry copyWithCompanion(PansariDealsCompanion data) {
+    return PansariDealEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      dealType: data.dealType.present ? data.dealType.value : this.dealType,
+      contactId: data.contactId.present ? data.contactId.value : this.contactId,
+      minQuantity:
+          data.minQuantity.present ? data.minQuantity.value : this.minQuantity,
+      dealUnitPrice: data.dealUnitPrice.present
+          ? data.dealUnitPrice.value
+          : this.dealUnitPrice,
+      dealTotalPrice: data.dealTotalPrice.present
+          ? data.dealTotalPrice.value
+          : this.dealTotalPrice,
+      label: data.label.present ? data.label.value : this.label,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDealEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('variantId: $variantId, ')
+          ..write('dealType: $dealType, ')
+          ..write('contactId: $contactId, ')
+          ..write('minQuantity: $minQuantity, ')
+          ..write('dealUnitPrice: $dealUnitPrice, ')
+          ..write('dealTotalPrice: $dealTotalPrice, ')
+          ..write('label: $label')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, variantId, dealType,
+      contactId, minQuantity, dealUnitPrice, dealTotalPrice, label);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariDealEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.variantId == this.variantId &&
+          other.dealType == this.dealType &&
+          other.contactId == this.contactId &&
+          other.minQuantity == this.minQuantity &&
+          other.dealUnitPrice == this.dealUnitPrice &&
+          other.dealTotalPrice == this.dealTotalPrice &&
+          other.label == this.label);
+}
+
+class PansariDealsCompanion extends UpdateCompanion<PansariDealEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> variantId;
+  final Value<String> dealType;
+  final Value<String?> contactId;
+  final Value<double> minQuantity;
+  final Value<double> dealUnitPrice;
+  final Value<double?> dealTotalPrice;
+  final Value<String> label;
+  final Value<int> rowid;
+  const PansariDealsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.dealType = const Value.absent(),
+    this.contactId = const Value.absent(),
+    this.minQuantity = const Value.absent(),
+    this.dealUnitPrice = const Value.absent(),
+    this.dealTotalPrice = const Value.absent(),
+    this.label = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariDealsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String variantId,
+    required String dealType,
+    this.contactId = const Value.absent(),
+    this.minQuantity = const Value.absent(),
+    required double dealUnitPrice,
+    this.dealTotalPrice = const Value.absent(),
+    required String label,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        variantId = Value(variantId),
+        dealType = Value(dealType),
+        dealUnitPrice = Value(dealUnitPrice),
+        label = Value(label);
+  static Insertable<PansariDealEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? variantId,
+    Expression<String>? dealType,
+    Expression<String>? contactId,
+    Expression<double>? minQuantity,
+    Expression<double>? dealUnitPrice,
+    Expression<double>? dealTotalPrice,
+    Expression<String>? label,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (variantId != null) 'variant_id': variantId,
+      if (dealType != null) 'deal_type': dealType,
+      if (contactId != null) 'contact_id': contactId,
+      if (minQuantity != null) 'min_quantity': minQuantity,
+      if (dealUnitPrice != null) 'deal_unit_price': dealUnitPrice,
+      if (dealTotalPrice != null) 'deal_total_price': dealTotalPrice,
+      if (label != null) 'label': label,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariDealsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? variantId,
+      Value<String>? dealType,
+      Value<String?>? contactId,
+      Value<double>? minQuantity,
+      Value<double>? dealUnitPrice,
+      Value<double?>? dealTotalPrice,
+      Value<String>? label,
+      Value<int>? rowid}) {
+    return PansariDealsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      variantId: variantId ?? this.variantId,
+      dealType: dealType ?? this.dealType,
+      contactId: contactId ?? this.contactId,
+      minQuantity: minQuantity ?? this.minQuantity,
+      dealUnitPrice: dealUnitPrice ?? this.dealUnitPrice,
+      dealTotalPrice: dealTotalPrice ?? this.dealTotalPrice,
+      label: label ?? this.label,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (dealType.present) {
+      map['deal_type'] = Variable<String>(dealType.value);
+    }
+    if (contactId.present) {
+      map['contact_id'] = Variable<String>(contactId.value);
+    }
+    if (minQuantity.present) {
+      map['min_quantity'] = Variable<double>(minQuantity.value);
+    }
+    if (dealUnitPrice.present) {
+      map['deal_unit_price'] = Variable<double>(dealUnitPrice.value);
+    }
+    if (dealTotalPrice.present) {
+      map['deal_total_price'] = Variable<double>(dealTotalPrice.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDealsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('variantId: $variantId, ')
+          ..write('dealType: $dealType, ')
+          ..write('contactId: $contactId, ')
+          ..write('minQuantity: $minQuantity, ')
+          ..write('dealUnitPrice: $dealUnitPrice, ')
+          ..write('dealTotalPrice: $dealTotalPrice, ')
+          ..write('label: $label, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariBundlesTable extends PansariBundles
+    with TableInfo<$PansariBundlesTable, PansariBundleEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariBundlesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _bundleNameMeta =
+      const VerificationMeta('bundleName');
+  @override
+  late final GeneratedColumn<String> bundleName = GeneratedColumn<String>(
+      'bundle_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _urduNameMeta =
+      const VerificationMeta('urduName');
+  @override
+  late final GeneratedColumn<String> urduName = GeneratedColumn<String>(
+      'urdu_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _bundlePriceMeta =
+      const VerificationMeta('bundlePrice');
+  @override
+  late final GeneratedColumn<double> bundlePrice = GeneratedColumn<double>(
+      'bundle_price', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _retailTotalMeta =
+      const VerificationMeta('retailTotal');
+  @override
+  late final GeneratedColumn<double> retailTotal = GeneratedColumn<double>(
+      'retail_total', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _isActiveMeta =
+      const VerificationMeta('isActive');
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+      'is_active', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_active" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        bundleName,
+        urduName,
+        bundlePrice,
+        retailTotal,
+        isActive,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_bundles';
+  @override
+  VerificationContext validateIntegrity(Insertable<PansariBundleEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('bundle_name')) {
+      context.handle(
+          _bundleNameMeta,
+          bundleName.isAcceptableOrUnknown(
+              data['bundle_name']!, _bundleNameMeta));
+    } else if (isInserting) {
+      context.missing(_bundleNameMeta);
+    }
+    if (data.containsKey('urdu_name')) {
+      context.handle(_urduNameMeta,
+          urduName.isAcceptableOrUnknown(data['urdu_name']!, _urduNameMeta));
+    } else if (isInserting) {
+      context.missing(_urduNameMeta);
+    }
+    if (data.containsKey('bundle_price')) {
+      context.handle(
+          _bundlePriceMeta,
+          bundlePrice.isAcceptableOrUnknown(
+              data['bundle_price']!, _bundlePriceMeta));
+    } else if (isInserting) {
+      context.missing(_bundlePriceMeta);
+    }
+    if (data.containsKey('retail_total')) {
+      context.handle(
+          _retailTotalMeta,
+          retailTotal.isAcceptableOrUnknown(
+              data['retail_total']!, _retailTotalMeta));
+    } else if (isInserting) {
+      context.missing(_retailTotalMeta);
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(_isActiveMeta,
+          isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariBundleEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariBundleEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      bundleName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}bundle_name'])!,
+      urduName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}urdu_name'])!,
+      bundlePrice: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}bundle_price'])!,
+      retailTotal: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}retail_total'])!,
+      isActive: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_active'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariBundlesTable createAlias(String alias) {
+    return $PansariBundlesTable(attachedDatabase, alias);
+  }
+}
+
+class PansariBundleEntry extends DataClass
+    implements Insertable<PansariBundleEntry> {
+  final String id;
+  final String businessId;
+  final String bundleName;
+  final String urduName;
+  final double bundlePrice;
+  final double retailTotal;
+  final bool isActive;
+  final DateTime createdAt;
+  const PansariBundleEntry(
+      {required this.id,
+      required this.businessId,
+      required this.bundleName,
+      required this.urduName,
+      required this.bundlePrice,
+      required this.retailTotal,
+      required this.isActive,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['bundle_name'] = Variable<String>(bundleName);
+    map['urdu_name'] = Variable<String>(urduName);
+    map['bundle_price'] = Variable<double>(bundlePrice);
+    map['retail_total'] = Variable<double>(retailTotal);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariBundlesCompanion toCompanion(bool nullToAbsent) {
+    return PansariBundlesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      bundleName: Value(bundleName),
+      urduName: Value(urduName),
+      bundlePrice: Value(bundlePrice),
+      retailTotal: Value(retailTotal),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariBundleEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariBundleEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      bundleName: serializer.fromJson<String>(json['bundleName']),
+      urduName: serializer.fromJson<String>(json['urduName']),
+      bundlePrice: serializer.fromJson<double>(json['bundlePrice']),
+      retailTotal: serializer.fromJson<double>(json['retailTotal']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'bundleName': serializer.toJson<String>(bundleName),
+      'urduName': serializer.toJson<String>(urduName),
+      'bundlePrice': serializer.toJson<double>(bundlePrice),
+      'retailTotal': serializer.toJson<double>(retailTotal),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariBundleEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? bundleName,
+          String? urduName,
+          double? bundlePrice,
+          double? retailTotal,
+          bool? isActive,
+          DateTime? createdAt}) =>
+      PansariBundleEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        bundleName: bundleName ?? this.bundleName,
+        urduName: urduName ?? this.urduName,
+        bundlePrice: bundlePrice ?? this.bundlePrice,
+        retailTotal: retailTotal ?? this.retailTotal,
+        isActive: isActive ?? this.isActive,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariBundleEntry copyWithCompanion(PansariBundlesCompanion data) {
+    return PansariBundleEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      bundleName:
+          data.bundleName.present ? data.bundleName.value : this.bundleName,
+      urduName: data.urduName.present ? data.urduName.value : this.urduName,
+      bundlePrice:
+          data.bundlePrice.present ? data.bundlePrice.value : this.bundlePrice,
+      retailTotal:
+          data.retailTotal.present ? data.retailTotal.value : this.retailTotal,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBundleEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('bundleName: $bundleName, ')
+          ..write('urduName: $urduName, ')
+          ..write('bundlePrice: $bundlePrice, ')
+          ..write('retailTotal: $retailTotal, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, bundleName, urduName,
+      bundlePrice, retailTotal, isActive, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariBundleEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.bundleName == this.bundleName &&
+          other.urduName == this.urduName &&
+          other.bundlePrice == this.bundlePrice &&
+          other.retailTotal == this.retailTotal &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariBundlesCompanion extends UpdateCompanion<PansariBundleEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> bundleName;
+  final Value<String> urduName;
+  final Value<double> bundlePrice;
+  final Value<double> retailTotal;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariBundlesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.bundleName = const Value.absent(),
+    this.urduName = const Value.absent(),
+    this.bundlePrice = const Value.absent(),
+    this.retailTotal = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariBundlesCompanion.insert({
+    required String id,
+    required String businessId,
+    required String bundleName,
+    required String urduName,
+    required double bundlePrice,
+    required double retailTotal,
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        bundleName = Value(bundleName),
+        urduName = Value(urduName),
+        bundlePrice = Value(bundlePrice),
+        retailTotal = Value(retailTotal);
+  static Insertable<PansariBundleEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? bundleName,
+    Expression<String>? urduName,
+    Expression<double>? bundlePrice,
+    Expression<double>? retailTotal,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (bundleName != null) 'bundle_name': bundleName,
+      if (urduName != null) 'urdu_name': urduName,
+      if (bundlePrice != null) 'bundle_price': bundlePrice,
+      if (retailTotal != null) 'retail_total': retailTotal,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariBundlesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? bundleName,
+      Value<String>? urduName,
+      Value<double>? bundlePrice,
+      Value<double>? retailTotal,
+      Value<bool>? isActive,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariBundlesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      bundleName: bundleName ?? this.bundleName,
+      urduName: urduName ?? this.urduName,
+      bundlePrice: bundlePrice ?? this.bundlePrice,
+      retailTotal: retailTotal ?? this.retailTotal,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (bundleName.present) {
+      map['bundle_name'] = Variable<String>(bundleName.value);
+    }
+    if (urduName.present) {
+      map['urdu_name'] = Variable<String>(urduName.value);
+    }
+    if (bundlePrice.present) {
+      map['bundle_price'] = Variable<double>(bundlePrice.value);
+    }
+    if (retailTotal.present) {
+      map['retail_total'] = Variable<double>(retailTotal.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBundlesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('bundleName: $bundleName, ')
+          ..write('urduName: $urduName, ')
+          ..write('bundlePrice: $bundlePrice, ')
+          ..write('retailTotal: $retailTotal, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariBundleItemsTable extends PansariBundleItems
+    with TableInfo<$PansariBundleItemsTable, PansariBundleItemEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariBundleItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _bundleIdMeta =
+      const VerificationMeta('bundleId');
+  @override
+  late final GeneratedColumn<String> bundleId = GeneratedColumn<String>(
+      'bundle_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_bundles (id)'));
+  static const VerificationMeta _variantIdMeta =
+      const VerificationMeta('variantId');
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+      'variant_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_product_variants (id)'));
+  static const VerificationMeta _quantityMeta =
+      const VerificationMeta('quantity');
+  @override
+  late final GeneratedColumn<double> quantity = GeneratedColumn<double>(
+      'quantity', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id, bundleId, variantId, quantity];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_bundle_items';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariBundleItemEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('bundle_id')) {
+      context.handle(_bundleIdMeta,
+          bundleId.isAcceptableOrUnknown(data['bundle_id']!, _bundleIdMeta));
+    } else if (isInserting) {
+      context.missing(_bundleIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(_variantIdMeta,
+          variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta));
+    } else if (isInserting) {
+      context.missing(_variantIdMeta);
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(_quantityMeta,
+          quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
+    } else if (isInserting) {
+      context.missing(_quantityMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariBundleItemEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariBundleItemEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      bundleId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}bundle_id'])!,
+      variantId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}variant_id'])!,
+      quantity: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}quantity'])!,
+    );
+  }
+
+  @override
+  $PansariBundleItemsTable createAlias(String alias) {
+    return $PansariBundleItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariBundleItemEntry extends DataClass
+    implements Insertable<PansariBundleItemEntry> {
+  final String id;
+  final String bundleId;
+  final String variantId;
+  final double quantity;
+  const PansariBundleItemEntry(
+      {required this.id,
+      required this.bundleId,
+      required this.variantId,
+      required this.quantity});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['bundle_id'] = Variable<String>(bundleId);
+    map['variant_id'] = Variable<String>(variantId);
+    map['quantity'] = Variable<double>(quantity);
+    return map;
+  }
+
+  PansariBundleItemsCompanion toCompanion(bool nullToAbsent) {
+    return PansariBundleItemsCompanion(
+      id: Value(id),
+      bundleId: Value(bundleId),
+      variantId: Value(variantId),
+      quantity: Value(quantity),
+    );
+  }
+
+  factory PansariBundleItemEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariBundleItemEntry(
+      id: serializer.fromJson<String>(json['id']),
+      bundleId: serializer.fromJson<String>(json['bundleId']),
+      variantId: serializer.fromJson<String>(json['variantId']),
+      quantity: serializer.fromJson<double>(json['quantity']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'bundleId': serializer.toJson<String>(bundleId),
+      'variantId': serializer.toJson<String>(variantId),
+      'quantity': serializer.toJson<double>(quantity),
+    };
+  }
+
+  PansariBundleItemEntry copyWith(
+          {String? id,
+          String? bundleId,
+          String? variantId,
+          double? quantity}) =>
+      PansariBundleItemEntry(
+        id: id ?? this.id,
+        bundleId: bundleId ?? this.bundleId,
+        variantId: variantId ?? this.variantId,
+        quantity: quantity ?? this.quantity,
+      );
+  PansariBundleItemEntry copyWithCompanion(PansariBundleItemsCompanion data) {
+    return PansariBundleItemEntry(
+      id: data.id.present ? data.id.value : this.id,
+      bundleId: data.bundleId.present ? data.bundleId.value : this.bundleId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBundleItemEntry(')
+          ..write('id: $id, ')
+          ..write('bundleId: $bundleId, ')
+          ..write('variantId: $variantId, ')
+          ..write('quantity: $quantity')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, bundleId, variantId, quantity);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariBundleItemEntry &&
+          other.id == this.id &&
+          other.bundleId == this.bundleId &&
+          other.variantId == this.variantId &&
+          other.quantity == this.quantity);
+}
+
+class PansariBundleItemsCompanion
+    extends UpdateCompanion<PansariBundleItemEntry> {
+  final Value<String> id;
+  final Value<String> bundleId;
+  final Value<String> variantId;
+  final Value<double> quantity;
+  final Value<int> rowid;
+  const PansariBundleItemsCompanion({
+    this.id = const Value.absent(),
+    this.bundleId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariBundleItemsCompanion.insert({
+    required String id,
+    required String bundleId,
+    required String variantId,
+    required double quantity,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        bundleId = Value(bundleId),
+        variantId = Value(variantId),
+        quantity = Value(quantity);
+  static Insertable<PansariBundleItemEntry> custom({
+    Expression<String>? id,
+    Expression<String>? bundleId,
+    Expression<String>? variantId,
+    Expression<double>? quantity,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bundleId != null) 'bundle_id': bundleId,
+      if (variantId != null) 'variant_id': variantId,
+      if (quantity != null) 'quantity': quantity,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariBundleItemsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? bundleId,
+      Value<String>? variantId,
+      Value<double>? quantity,
+      Value<int>? rowid}) {
+    return PansariBundleItemsCompanion(
+      id: id ?? this.id,
+      bundleId: bundleId ?? this.bundleId,
+      variantId: variantId ?? this.variantId,
+      quantity: quantity ?? this.quantity,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (bundleId.present) {
+      map['bundle_id'] = Variable<String>(bundleId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<double>(quantity.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBundleItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('bundleId: $bundleId, ')
+          ..write('variantId: $variantId, ')
+          ..write('quantity: $quantity, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariBillsTable extends PansariBills
+    with TableInfo<$PansariBillsTable, PansariBillEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariBillsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _billNumberMeta =
+      const VerificationMeta('billNumber');
+  @override
+  late final GeneratedColumn<String> billNumber = GeneratedColumn<String>(
+      'bill_number', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _customerIdMeta =
+      const VerificationMeta('customerId');
+  @override
+  late final GeneratedColumn<String> customerId = GeneratedColumn<String>(
+      'customer_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES contacts (id)'));
+  static const VerificationMeta _customerNoteMeta =
+      const VerificationMeta('customerNote');
+  @override
+  late final GeneratedColumn<String> customerNote = GeneratedColumn<String>(
+      'customer_note', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _totalAmountMeta =
+      const VerificationMeta('totalAmount');
+  @override
+  late final GeneratedColumn<double> totalAmount = GeneratedColumn<double>(
+      'total_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _totalCostMeta =
+      const VerificationMeta('totalCost');
+  @override
+  late final GeneratedColumn<double> totalCost = GeneratedColumn<double>(
+      'total_cost', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _grossProfitMeta =
+      const VerificationMeta('grossProfit');
+  @override
+  late final GeneratedColumn<double> grossProfit = GeneratedColumn<double>(
+      'gross_profit', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _paymentStatusMeta =
+      const VerificationMeta('paymentStatus');
+  @override
+  late final GeneratedColumn<String> paymentStatus = GeneratedColumn<String>(
+      'payment_status', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant('paid_cash'));
+  static const VerificationMeta _cashReceivedMeta =
+      const VerificationMeta('cashReceived');
+  @override
+  late final GeneratedColumn<double> cashReceived = GeneratedColumn<double>(
+      'cash_received', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _changeReturnedMeta =
+      const VerificationMeta('changeReturned');
+  @override
+  late final GeneratedColumn<double> changeReturned = GeneratedColumn<double>(
+      'change_returned', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _settledAtMeta =
+      const VerificationMeta('settledAt');
+  @override
+  late final GeneratedColumn<DateTime> settledAt = GeneratedColumn<DateTime>(
+      'settled_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        billNumber,
+        customerId,
+        customerNote,
+        totalAmount,
+        totalCost,
+        grossProfit,
+        paymentStatus,
+        cashReceived,
+        changeReturned,
+        createdAt,
+        settledAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_bills';
+  @override
+  VerificationContext validateIntegrity(Insertable<PansariBillEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('bill_number')) {
+      context.handle(
+          _billNumberMeta,
+          billNumber.isAcceptableOrUnknown(
+              data['bill_number']!, _billNumberMeta));
+    } else if (isInserting) {
+      context.missing(_billNumberMeta);
+    }
+    if (data.containsKey('customer_id')) {
+      context.handle(
+          _customerIdMeta,
+          customerId.isAcceptableOrUnknown(
+              data['customer_id']!, _customerIdMeta));
+    }
+    if (data.containsKey('customer_note')) {
+      context.handle(
+          _customerNoteMeta,
+          customerNote.isAcceptableOrUnknown(
+              data['customer_note']!, _customerNoteMeta));
+    }
+    if (data.containsKey('total_amount')) {
+      context.handle(
+          _totalAmountMeta,
+          totalAmount.isAcceptableOrUnknown(
+              data['total_amount']!, _totalAmountMeta));
+    }
+    if (data.containsKey('total_cost')) {
+      context.handle(_totalCostMeta,
+          totalCost.isAcceptableOrUnknown(data['total_cost']!, _totalCostMeta));
+    }
+    if (data.containsKey('gross_profit')) {
+      context.handle(
+          _grossProfitMeta,
+          grossProfit.isAcceptableOrUnknown(
+              data['gross_profit']!, _grossProfitMeta));
+    }
+    if (data.containsKey('payment_status')) {
+      context.handle(
+          _paymentStatusMeta,
+          paymentStatus.isAcceptableOrUnknown(
+              data['payment_status']!, _paymentStatusMeta));
+    }
+    if (data.containsKey('cash_received')) {
+      context.handle(
+          _cashReceivedMeta,
+          cashReceived.isAcceptableOrUnknown(
+              data['cash_received']!, _cashReceivedMeta));
+    }
+    if (data.containsKey('change_returned')) {
+      context.handle(
+          _changeReturnedMeta,
+          changeReturned.isAcceptableOrUnknown(
+              data['change_returned']!, _changeReturnedMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('settled_at')) {
+      context.handle(_settledAtMeta,
+          settledAt.isAcceptableOrUnknown(data['settled_at']!, _settledAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariBillEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariBillEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      billNumber: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}bill_number'])!,
+      customerId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}customer_id']),
+      customerNote: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}customer_note']),
+      totalAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}total_amount'])!,
+      totalCost: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}total_cost'])!,
+      grossProfit: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}gross_profit'])!,
+      paymentStatus: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}payment_status'])!,
+      cashReceived: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}cash_received'])!,
+      changeReturned: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}change_returned'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      settledAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}settled_at']),
+    );
+  }
+
+  @override
+  $PansariBillsTable createAlias(String alias) {
+    return $PansariBillsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariBillEntry extends DataClass
+    implements Insertable<PansariBillEntry> {
+  final String id;
+  final String businessId;
+  final String billNumber;
+  final String? customerId;
+  final String? customerNote;
+  final double totalAmount;
+  final double totalCost;
+  final double grossProfit;
+  final String paymentStatus;
+  final double cashReceived;
+  final double changeReturned;
+  final DateTime createdAt;
+  final DateTime? settledAt;
+  const PansariBillEntry(
+      {required this.id,
+      required this.businessId,
+      required this.billNumber,
+      this.customerId,
+      this.customerNote,
+      required this.totalAmount,
+      required this.totalCost,
+      required this.grossProfit,
+      required this.paymentStatus,
+      required this.cashReceived,
+      required this.changeReturned,
+      required this.createdAt,
+      this.settledAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['bill_number'] = Variable<String>(billNumber);
+    if (!nullToAbsent || customerId != null) {
+      map['customer_id'] = Variable<String>(customerId);
+    }
+    if (!nullToAbsent || customerNote != null) {
+      map['customer_note'] = Variable<String>(customerNote);
+    }
+    map['total_amount'] = Variable<double>(totalAmount);
+    map['total_cost'] = Variable<double>(totalCost);
+    map['gross_profit'] = Variable<double>(grossProfit);
+    map['payment_status'] = Variable<String>(paymentStatus);
+    map['cash_received'] = Variable<double>(cashReceived);
+    map['change_returned'] = Variable<double>(changeReturned);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || settledAt != null) {
+      map['settled_at'] = Variable<DateTime>(settledAt);
+    }
+    return map;
+  }
+
+  PansariBillsCompanion toCompanion(bool nullToAbsent) {
+    return PansariBillsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      billNumber: Value(billNumber),
+      customerId: customerId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customerId),
+      customerNote: customerNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customerNote),
+      totalAmount: Value(totalAmount),
+      totalCost: Value(totalCost),
+      grossProfit: Value(grossProfit),
+      paymentStatus: Value(paymentStatus),
+      cashReceived: Value(cashReceived),
+      changeReturned: Value(changeReturned),
+      createdAt: Value(createdAt),
+      settledAt: settledAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(settledAt),
+    );
+  }
+
+  factory PansariBillEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariBillEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      billNumber: serializer.fromJson<String>(json['billNumber']),
+      customerId: serializer.fromJson<String?>(json['customerId']),
+      customerNote: serializer.fromJson<String?>(json['customerNote']),
+      totalAmount: serializer.fromJson<double>(json['totalAmount']),
+      totalCost: serializer.fromJson<double>(json['totalCost']),
+      grossProfit: serializer.fromJson<double>(json['grossProfit']),
+      paymentStatus: serializer.fromJson<String>(json['paymentStatus']),
+      cashReceived: serializer.fromJson<double>(json['cashReceived']),
+      changeReturned: serializer.fromJson<double>(json['changeReturned']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      settledAt: serializer.fromJson<DateTime?>(json['settledAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'billNumber': serializer.toJson<String>(billNumber),
+      'customerId': serializer.toJson<String?>(customerId),
+      'customerNote': serializer.toJson<String?>(customerNote),
+      'totalAmount': serializer.toJson<double>(totalAmount),
+      'totalCost': serializer.toJson<double>(totalCost),
+      'grossProfit': serializer.toJson<double>(grossProfit),
+      'paymentStatus': serializer.toJson<String>(paymentStatus),
+      'cashReceived': serializer.toJson<double>(cashReceived),
+      'changeReturned': serializer.toJson<double>(changeReturned),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'settledAt': serializer.toJson<DateTime?>(settledAt),
+    };
+  }
+
+  PansariBillEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? billNumber,
+          Value<String?> customerId = const Value.absent(),
+          Value<String?> customerNote = const Value.absent(),
+          double? totalAmount,
+          double? totalCost,
+          double? grossProfit,
+          String? paymentStatus,
+          double? cashReceived,
+          double? changeReturned,
+          DateTime? createdAt,
+          Value<DateTime?> settledAt = const Value.absent()}) =>
+      PansariBillEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        billNumber: billNumber ?? this.billNumber,
+        customerId: customerId.present ? customerId.value : this.customerId,
+        customerNote:
+            customerNote.present ? customerNote.value : this.customerNote,
+        totalAmount: totalAmount ?? this.totalAmount,
+        totalCost: totalCost ?? this.totalCost,
+        grossProfit: grossProfit ?? this.grossProfit,
+        paymentStatus: paymentStatus ?? this.paymentStatus,
+        cashReceived: cashReceived ?? this.cashReceived,
+        changeReturned: changeReturned ?? this.changeReturned,
+        createdAt: createdAt ?? this.createdAt,
+        settledAt: settledAt.present ? settledAt.value : this.settledAt,
+      );
+  PansariBillEntry copyWithCompanion(PansariBillsCompanion data) {
+    return PansariBillEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      billNumber:
+          data.billNumber.present ? data.billNumber.value : this.billNumber,
+      customerId:
+          data.customerId.present ? data.customerId.value : this.customerId,
+      customerNote: data.customerNote.present
+          ? data.customerNote.value
+          : this.customerNote,
+      totalAmount:
+          data.totalAmount.present ? data.totalAmount.value : this.totalAmount,
+      totalCost: data.totalCost.present ? data.totalCost.value : this.totalCost,
+      grossProfit:
+          data.grossProfit.present ? data.grossProfit.value : this.grossProfit,
+      paymentStatus: data.paymentStatus.present
+          ? data.paymentStatus.value
+          : this.paymentStatus,
+      cashReceived: data.cashReceived.present
+          ? data.cashReceived.value
+          : this.cashReceived,
+      changeReturned: data.changeReturned.present
+          ? data.changeReturned.value
+          : this.changeReturned,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      settledAt: data.settledAt.present ? data.settledAt.value : this.settledAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBillEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('billNumber: $billNumber, ')
+          ..write('customerId: $customerId, ')
+          ..write('customerNote: $customerNote, ')
+          ..write('totalAmount: $totalAmount, ')
+          ..write('totalCost: $totalCost, ')
+          ..write('grossProfit: $grossProfit, ')
+          ..write('paymentStatus: $paymentStatus, ')
+          ..write('cashReceived: $cashReceived, ')
+          ..write('changeReturned: $changeReturned, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('settledAt: $settledAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      businessId,
+      billNumber,
+      customerId,
+      customerNote,
+      totalAmount,
+      totalCost,
+      grossProfit,
+      paymentStatus,
+      cashReceived,
+      changeReturned,
+      createdAt,
+      settledAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariBillEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.billNumber == this.billNumber &&
+          other.customerId == this.customerId &&
+          other.customerNote == this.customerNote &&
+          other.totalAmount == this.totalAmount &&
+          other.totalCost == this.totalCost &&
+          other.grossProfit == this.grossProfit &&
+          other.paymentStatus == this.paymentStatus &&
+          other.cashReceived == this.cashReceived &&
+          other.changeReturned == this.changeReturned &&
+          other.createdAt == this.createdAt &&
+          other.settledAt == this.settledAt);
+}
+
+class PansariBillsCompanion extends UpdateCompanion<PansariBillEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> billNumber;
+  final Value<String?> customerId;
+  final Value<String?> customerNote;
+  final Value<double> totalAmount;
+  final Value<double> totalCost;
+  final Value<double> grossProfit;
+  final Value<String> paymentStatus;
+  final Value<double> cashReceived;
+  final Value<double> changeReturned;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> settledAt;
+  final Value<int> rowid;
+  const PansariBillsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.billNumber = const Value.absent(),
+    this.customerId = const Value.absent(),
+    this.customerNote = const Value.absent(),
+    this.totalAmount = const Value.absent(),
+    this.totalCost = const Value.absent(),
+    this.grossProfit = const Value.absent(),
+    this.paymentStatus = const Value.absent(),
+    this.cashReceived = const Value.absent(),
+    this.changeReturned = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.settledAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariBillsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String billNumber,
+    this.customerId = const Value.absent(),
+    this.customerNote = const Value.absent(),
+    this.totalAmount = const Value.absent(),
+    this.totalCost = const Value.absent(),
+    this.grossProfit = const Value.absent(),
+    this.paymentStatus = const Value.absent(),
+    this.cashReceived = const Value.absent(),
+    this.changeReturned = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.settledAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        billNumber = Value(billNumber);
+  static Insertable<PansariBillEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? billNumber,
+    Expression<String>? customerId,
+    Expression<String>? customerNote,
+    Expression<double>? totalAmount,
+    Expression<double>? totalCost,
+    Expression<double>? grossProfit,
+    Expression<String>? paymentStatus,
+    Expression<double>? cashReceived,
+    Expression<double>? changeReturned,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? settledAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (billNumber != null) 'bill_number': billNumber,
+      if (customerId != null) 'customer_id': customerId,
+      if (customerNote != null) 'customer_note': customerNote,
+      if (totalAmount != null) 'total_amount': totalAmount,
+      if (totalCost != null) 'total_cost': totalCost,
+      if (grossProfit != null) 'gross_profit': grossProfit,
+      if (paymentStatus != null) 'payment_status': paymentStatus,
+      if (cashReceived != null) 'cash_received': cashReceived,
+      if (changeReturned != null) 'change_returned': changeReturned,
+      if (createdAt != null) 'created_at': createdAt,
+      if (settledAt != null) 'settled_at': settledAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariBillsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? billNumber,
+      Value<String?>? customerId,
+      Value<String?>? customerNote,
+      Value<double>? totalAmount,
+      Value<double>? totalCost,
+      Value<double>? grossProfit,
+      Value<String>? paymentStatus,
+      Value<double>? cashReceived,
+      Value<double>? changeReturned,
+      Value<DateTime>? createdAt,
+      Value<DateTime?>? settledAt,
+      Value<int>? rowid}) {
+    return PansariBillsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      billNumber: billNumber ?? this.billNumber,
+      customerId: customerId ?? this.customerId,
+      customerNote: customerNote ?? this.customerNote,
+      totalAmount: totalAmount ?? this.totalAmount,
+      totalCost: totalCost ?? this.totalCost,
+      grossProfit: grossProfit ?? this.grossProfit,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+      cashReceived: cashReceived ?? this.cashReceived,
+      changeReturned: changeReturned ?? this.changeReturned,
+      createdAt: createdAt ?? this.createdAt,
+      settledAt: settledAt ?? this.settledAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (billNumber.present) {
+      map['bill_number'] = Variable<String>(billNumber.value);
+    }
+    if (customerId.present) {
+      map['customer_id'] = Variable<String>(customerId.value);
+    }
+    if (customerNote.present) {
+      map['customer_note'] = Variable<String>(customerNote.value);
+    }
+    if (totalAmount.present) {
+      map['total_amount'] = Variable<double>(totalAmount.value);
+    }
+    if (totalCost.present) {
+      map['total_cost'] = Variable<double>(totalCost.value);
+    }
+    if (grossProfit.present) {
+      map['gross_profit'] = Variable<double>(grossProfit.value);
+    }
+    if (paymentStatus.present) {
+      map['payment_status'] = Variable<String>(paymentStatus.value);
+    }
+    if (cashReceived.present) {
+      map['cash_received'] = Variable<double>(cashReceived.value);
+    }
+    if (changeReturned.present) {
+      map['change_returned'] = Variable<double>(changeReturned.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (settledAt.present) {
+      map['settled_at'] = Variable<DateTime>(settledAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBillsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('billNumber: $billNumber, ')
+          ..write('customerId: $customerId, ')
+          ..write('customerNote: $customerNote, ')
+          ..write('totalAmount: $totalAmount, ')
+          ..write('totalCost: $totalCost, ')
+          ..write('grossProfit: $grossProfit, ')
+          ..write('paymentStatus: $paymentStatus, ')
+          ..write('cashReceived: $cashReceived, ')
+          ..write('changeReturned: $changeReturned, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('settledAt: $settledAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariBillItemsTable extends PansariBillItems
+    with TableInfo<$PansariBillItemsTable, PansariBillItemEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariBillItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _billIdMeta = const VerificationMeta('billId');
+  @override
+  late final GeneratedColumn<String> billId = GeneratedColumn<String>(
+      'bill_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES pansari_bills (id)'));
+  static const VerificationMeta _variantIdMeta =
+      const VerificationMeta('variantId');
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+      'variant_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_product_variants (id)'));
+  static const VerificationMeta _itemNameSnapshotMeta =
+      const VerificationMeta('itemNameSnapshot');
+  @override
+  late final GeneratedColumn<String> itemNameSnapshot = GeneratedColumn<String>(
+      'item_name_snapshot', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _quantityMeta =
+      const VerificationMeta('quantity');
+  @override
+  late final GeneratedColumn<double> quantity = GeneratedColumn<double>(
+      'quantity', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _unitLabelMeta =
+      const VerificationMeta('unitLabel');
+  @override
+  late final GeneratedColumn<String> unitLabel = GeneratedColumn<String>(
+      'unit_label', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _unitCostSnapshotMeta =
+      const VerificationMeta('unitCostSnapshot');
+  @override
+  late final GeneratedColumn<double> unitCostSnapshot = GeneratedColumn<double>(
+      'unit_cost_snapshot', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _unitPriceMeta =
+      const VerificationMeta('unitPrice');
+  @override
+  late final GeneratedColumn<double> unitPrice = GeneratedColumn<double>(
+      'unit_price', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _lineTotalMeta =
+      const VerificationMeta('lineTotal');
+  @override
+  late final GeneratedColumn<double> lineTotal = GeneratedColumn<double>(
+      'line_total', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _lineProfitMeta =
+      const VerificationMeta('lineProfit');
+  @override
+  late final GeneratedColumn<double> lineProfit = GeneratedColumn<double>(
+      'line_profit', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        billId,
+        variantId,
+        itemNameSnapshot,
+        quantity,
+        unitLabel,
+        unitCostSnapshot,
+        unitPrice,
+        lineTotal,
+        lineProfit
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_bill_items';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariBillItemEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('bill_id')) {
+      context.handle(_billIdMeta,
+          billId.isAcceptableOrUnknown(data['bill_id']!, _billIdMeta));
+    } else if (isInserting) {
+      context.missing(_billIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(_variantIdMeta,
+          variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta));
+    }
+    if (data.containsKey('item_name_snapshot')) {
+      context.handle(
+          _itemNameSnapshotMeta,
+          itemNameSnapshot.isAcceptableOrUnknown(
+              data['item_name_snapshot']!, _itemNameSnapshotMeta));
+    } else if (isInserting) {
+      context.missing(_itemNameSnapshotMeta);
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(_quantityMeta,
+          quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
+    } else if (isInserting) {
+      context.missing(_quantityMeta);
+    }
+    if (data.containsKey('unit_label')) {
+      context.handle(_unitLabelMeta,
+          unitLabel.isAcceptableOrUnknown(data['unit_label']!, _unitLabelMeta));
+    } else if (isInserting) {
+      context.missing(_unitLabelMeta);
+    }
+    if (data.containsKey('unit_cost_snapshot')) {
+      context.handle(
+          _unitCostSnapshotMeta,
+          unitCostSnapshot.isAcceptableOrUnknown(
+              data['unit_cost_snapshot']!, _unitCostSnapshotMeta));
+    } else if (isInserting) {
+      context.missing(_unitCostSnapshotMeta);
+    }
+    if (data.containsKey('unit_price')) {
+      context.handle(_unitPriceMeta,
+          unitPrice.isAcceptableOrUnknown(data['unit_price']!, _unitPriceMeta));
+    } else if (isInserting) {
+      context.missing(_unitPriceMeta);
+    }
+    if (data.containsKey('line_total')) {
+      context.handle(_lineTotalMeta,
+          lineTotal.isAcceptableOrUnknown(data['line_total']!, _lineTotalMeta));
+    } else if (isInserting) {
+      context.missing(_lineTotalMeta);
+    }
+    if (data.containsKey('line_profit')) {
+      context.handle(
+          _lineProfitMeta,
+          lineProfit.isAcceptableOrUnknown(
+              data['line_profit']!, _lineProfitMeta));
+    } else if (isInserting) {
+      context.missing(_lineProfitMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariBillItemEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariBillItemEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      billId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}bill_id'])!,
+      variantId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}variant_id']),
+      itemNameSnapshot: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}item_name_snapshot'])!,
+      quantity: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}quantity'])!,
+      unitLabel: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}unit_label'])!,
+      unitCostSnapshot: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}unit_cost_snapshot'])!,
+      unitPrice: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}unit_price'])!,
+      lineTotal: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}line_total'])!,
+      lineProfit: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}line_profit'])!,
+    );
+  }
+
+  @override
+  $PansariBillItemsTable createAlias(String alias) {
+    return $PansariBillItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariBillItemEntry extends DataClass
+    implements Insertable<PansariBillItemEntry> {
+  final String id;
+  final String billId;
+  final String? variantId;
+  final String itemNameSnapshot;
+  final double quantity;
+  final String unitLabel;
+  final double unitCostSnapshot;
+  final double unitPrice;
+  final double lineTotal;
+  final double lineProfit;
+  const PansariBillItemEntry(
+      {required this.id,
+      required this.billId,
+      this.variantId,
+      required this.itemNameSnapshot,
+      required this.quantity,
+      required this.unitLabel,
+      required this.unitCostSnapshot,
+      required this.unitPrice,
+      required this.lineTotal,
+      required this.lineProfit});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['bill_id'] = Variable<String>(billId);
+    if (!nullToAbsent || variantId != null) {
+      map['variant_id'] = Variable<String>(variantId);
+    }
+    map['item_name_snapshot'] = Variable<String>(itemNameSnapshot);
+    map['quantity'] = Variable<double>(quantity);
+    map['unit_label'] = Variable<String>(unitLabel);
+    map['unit_cost_snapshot'] = Variable<double>(unitCostSnapshot);
+    map['unit_price'] = Variable<double>(unitPrice);
+    map['line_total'] = Variable<double>(lineTotal);
+    map['line_profit'] = Variable<double>(lineProfit);
+    return map;
+  }
+
+  PansariBillItemsCompanion toCompanion(bool nullToAbsent) {
+    return PansariBillItemsCompanion(
+      id: Value(id),
+      billId: Value(billId),
+      variantId: variantId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(variantId),
+      itemNameSnapshot: Value(itemNameSnapshot),
+      quantity: Value(quantity),
+      unitLabel: Value(unitLabel),
+      unitCostSnapshot: Value(unitCostSnapshot),
+      unitPrice: Value(unitPrice),
+      lineTotal: Value(lineTotal),
+      lineProfit: Value(lineProfit),
+    );
+  }
+
+  factory PansariBillItemEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariBillItemEntry(
+      id: serializer.fromJson<String>(json['id']),
+      billId: serializer.fromJson<String>(json['billId']),
+      variantId: serializer.fromJson<String?>(json['variantId']),
+      itemNameSnapshot: serializer.fromJson<String>(json['itemNameSnapshot']),
+      quantity: serializer.fromJson<double>(json['quantity']),
+      unitLabel: serializer.fromJson<String>(json['unitLabel']),
+      unitCostSnapshot: serializer.fromJson<double>(json['unitCostSnapshot']),
+      unitPrice: serializer.fromJson<double>(json['unitPrice']),
+      lineTotal: serializer.fromJson<double>(json['lineTotal']),
+      lineProfit: serializer.fromJson<double>(json['lineProfit']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'billId': serializer.toJson<String>(billId),
+      'variantId': serializer.toJson<String?>(variantId),
+      'itemNameSnapshot': serializer.toJson<String>(itemNameSnapshot),
+      'quantity': serializer.toJson<double>(quantity),
+      'unitLabel': serializer.toJson<String>(unitLabel),
+      'unitCostSnapshot': serializer.toJson<double>(unitCostSnapshot),
+      'unitPrice': serializer.toJson<double>(unitPrice),
+      'lineTotal': serializer.toJson<double>(lineTotal),
+      'lineProfit': serializer.toJson<double>(lineProfit),
+    };
+  }
+
+  PansariBillItemEntry copyWith(
+          {String? id,
+          String? billId,
+          Value<String?> variantId = const Value.absent(),
+          String? itemNameSnapshot,
+          double? quantity,
+          String? unitLabel,
+          double? unitCostSnapshot,
+          double? unitPrice,
+          double? lineTotal,
+          double? lineProfit}) =>
+      PansariBillItemEntry(
+        id: id ?? this.id,
+        billId: billId ?? this.billId,
+        variantId: variantId.present ? variantId.value : this.variantId,
+        itemNameSnapshot: itemNameSnapshot ?? this.itemNameSnapshot,
+        quantity: quantity ?? this.quantity,
+        unitLabel: unitLabel ?? this.unitLabel,
+        unitCostSnapshot: unitCostSnapshot ?? this.unitCostSnapshot,
+        unitPrice: unitPrice ?? this.unitPrice,
+        lineTotal: lineTotal ?? this.lineTotal,
+        lineProfit: lineProfit ?? this.lineProfit,
+      );
+  PansariBillItemEntry copyWithCompanion(PansariBillItemsCompanion data) {
+    return PansariBillItemEntry(
+      id: data.id.present ? data.id.value : this.id,
+      billId: data.billId.present ? data.billId.value : this.billId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      itemNameSnapshot: data.itemNameSnapshot.present
+          ? data.itemNameSnapshot.value
+          : this.itemNameSnapshot,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      unitLabel: data.unitLabel.present ? data.unitLabel.value : this.unitLabel,
+      unitCostSnapshot: data.unitCostSnapshot.present
+          ? data.unitCostSnapshot.value
+          : this.unitCostSnapshot,
+      unitPrice: data.unitPrice.present ? data.unitPrice.value : this.unitPrice,
+      lineTotal: data.lineTotal.present ? data.lineTotal.value : this.lineTotal,
+      lineProfit:
+          data.lineProfit.present ? data.lineProfit.value : this.lineProfit,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBillItemEntry(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('variantId: $variantId, ')
+          ..write('itemNameSnapshot: $itemNameSnapshot, ')
+          ..write('quantity: $quantity, ')
+          ..write('unitLabel: $unitLabel, ')
+          ..write('unitCostSnapshot: $unitCostSnapshot, ')
+          ..write('unitPrice: $unitPrice, ')
+          ..write('lineTotal: $lineTotal, ')
+          ..write('lineProfit: $lineProfit')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, billId, variantId, itemNameSnapshot,
+      quantity, unitLabel, unitCostSnapshot, unitPrice, lineTotal, lineProfit);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariBillItemEntry &&
+          other.id == this.id &&
+          other.billId == this.billId &&
+          other.variantId == this.variantId &&
+          other.itemNameSnapshot == this.itemNameSnapshot &&
+          other.quantity == this.quantity &&
+          other.unitLabel == this.unitLabel &&
+          other.unitCostSnapshot == this.unitCostSnapshot &&
+          other.unitPrice == this.unitPrice &&
+          other.lineTotal == this.lineTotal &&
+          other.lineProfit == this.lineProfit);
+}
+
+class PansariBillItemsCompanion extends UpdateCompanion<PansariBillItemEntry> {
+  final Value<String> id;
+  final Value<String> billId;
+  final Value<String?> variantId;
+  final Value<String> itemNameSnapshot;
+  final Value<double> quantity;
+  final Value<String> unitLabel;
+  final Value<double> unitCostSnapshot;
+  final Value<double> unitPrice;
+  final Value<double> lineTotal;
+  final Value<double> lineProfit;
+  final Value<int> rowid;
+  const PansariBillItemsCompanion({
+    this.id = const Value.absent(),
+    this.billId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.itemNameSnapshot = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.unitLabel = const Value.absent(),
+    this.unitCostSnapshot = const Value.absent(),
+    this.unitPrice = const Value.absent(),
+    this.lineTotal = const Value.absent(),
+    this.lineProfit = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariBillItemsCompanion.insert({
+    required String id,
+    required String billId,
+    this.variantId = const Value.absent(),
+    required String itemNameSnapshot,
+    required double quantity,
+    required String unitLabel,
+    required double unitCostSnapshot,
+    required double unitPrice,
+    required double lineTotal,
+    required double lineProfit,
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        billId = Value(billId),
+        itemNameSnapshot = Value(itemNameSnapshot),
+        quantity = Value(quantity),
+        unitLabel = Value(unitLabel),
+        unitCostSnapshot = Value(unitCostSnapshot),
+        unitPrice = Value(unitPrice),
+        lineTotal = Value(lineTotal),
+        lineProfit = Value(lineProfit);
+  static Insertable<PansariBillItemEntry> custom({
+    Expression<String>? id,
+    Expression<String>? billId,
+    Expression<String>? variantId,
+    Expression<String>? itemNameSnapshot,
+    Expression<double>? quantity,
+    Expression<String>? unitLabel,
+    Expression<double>? unitCostSnapshot,
+    Expression<double>? unitPrice,
+    Expression<double>? lineTotal,
+    Expression<double>? lineProfit,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (billId != null) 'bill_id': billId,
+      if (variantId != null) 'variant_id': variantId,
+      if (itemNameSnapshot != null) 'item_name_snapshot': itemNameSnapshot,
+      if (quantity != null) 'quantity': quantity,
+      if (unitLabel != null) 'unit_label': unitLabel,
+      if (unitCostSnapshot != null) 'unit_cost_snapshot': unitCostSnapshot,
+      if (unitPrice != null) 'unit_price': unitPrice,
+      if (lineTotal != null) 'line_total': lineTotal,
+      if (lineProfit != null) 'line_profit': lineProfit,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariBillItemsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? billId,
+      Value<String?>? variantId,
+      Value<String>? itemNameSnapshot,
+      Value<double>? quantity,
+      Value<String>? unitLabel,
+      Value<double>? unitCostSnapshot,
+      Value<double>? unitPrice,
+      Value<double>? lineTotal,
+      Value<double>? lineProfit,
+      Value<int>? rowid}) {
+    return PansariBillItemsCompanion(
+      id: id ?? this.id,
+      billId: billId ?? this.billId,
+      variantId: variantId ?? this.variantId,
+      itemNameSnapshot: itemNameSnapshot ?? this.itemNameSnapshot,
+      quantity: quantity ?? this.quantity,
+      unitLabel: unitLabel ?? this.unitLabel,
+      unitCostSnapshot: unitCostSnapshot ?? this.unitCostSnapshot,
+      unitPrice: unitPrice ?? this.unitPrice,
+      lineTotal: lineTotal ?? this.lineTotal,
+      lineProfit: lineProfit ?? this.lineProfit,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (billId.present) {
+      map['bill_id'] = Variable<String>(billId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (itemNameSnapshot.present) {
+      map['item_name_snapshot'] = Variable<String>(itemNameSnapshot.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<double>(quantity.value);
+    }
+    if (unitLabel.present) {
+      map['unit_label'] = Variable<String>(unitLabel.value);
+    }
+    if (unitCostSnapshot.present) {
+      map['unit_cost_snapshot'] = Variable<double>(unitCostSnapshot.value);
+    }
+    if (unitPrice.present) {
+      map['unit_price'] = Variable<double>(unitPrice.value);
+    }
+    if (lineTotal.present) {
+      map['line_total'] = Variable<double>(lineTotal.value);
+    }
+    if (lineProfit.present) {
+      map['line_profit'] = Variable<double>(lineProfit.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBillItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('variantId: $variantId, ')
+          ..write('itemNameSnapshot: $itemNameSnapshot, ')
+          ..write('quantity: $quantity, ')
+          ..write('unitLabel: $unitLabel, ')
+          ..write('unitCostSnapshot: $unitCostSnapshot, ')
+          ..write('unitPrice: $unitPrice, ')
+          ..write('lineTotal: $lineTotal, ')
+          ..write('lineProfit: $lineProfit, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariDistributorClaimsTable extends PansariDistributorClaims
+    with
+        TableInfo<$PansariDistributorClaimsTable,
+            PansariDistributorClaimEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariDistributorClaimsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _supplierIdMeta =
+      const VerificationMeta('supplierId');
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+      'supplier_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES contacts (id)'));
+  static const VerificationMeta _invoiceNumberMeta =
+      const VerificationMeta('invoiceNumber');
+  @override
+  late final GeneratedColumn<String> invoiceNumber = GeneratedColumn<String>(
+      'invoice_number', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _paymentCycleDaysMeta =
+      const VerificationMeta('paymentCycleDays');
+  @override
+  late final GeneratedColumn<int> paymentCycleDays = GeneratedColumn<int>(
+      'payment_cycle_days', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _deliveryAmountMeta =
+      const VerificationMeta('deliveryAmount');
+  @override
+  late final GeneratedColumn<double> deliveryAmount = GeneratedColumn<double>(
+      'delivery_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _claimAmountMeta =
+      const VerificationMeta('claimAmount');
+  @override
+  late final GeneratedColumn<double> claimAmount = GeneratedColumn<double>(
+      'claim_amount', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _claimNotesMeta =
+      const VerificationMeta('claimNotes');
+  @override
+  late final GeneratedColumn<String> claimNotes = GeneratedColumn<String>(
+      'claim_notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        supplierId,
+        invoiceNumber,
+        paymentCycleDays,
+        deliveryAmount,
+        claimAmount,
+        claimNotes,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_distributor_claims';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariDistributorClaimEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+          _supplierIdMeta,
+          supplierId.isAcceptableOrUnknown(
+              data['supplier_id']!, _supplierIdMeta));
+    } else if (isInserting) {
+      context.missing(_supplierIdMeta);
+    }
+    if (data.containsKey('invoice_number')) {
+      context.handle(
+          _invoiceNumberMeta,
+          invoiceNumber.isAcceptableOrUnknown(
+              data['invoice_number']!, _invoiceNumberMeta));
+    } else if (isInserting) {
+      context.missing(_invoiceNumberMeta);
+    }
+    if (data.containsKey('payment_cycle_days')) {
+      context.handle(
+          _paymentCycleDaysMeta,
+          paymentCycleDays.isAcceptableOrUnknown(
+              data['payment_cycle_days']!, _paymentCycleDaysMeta));
+    }
+    if (data.containsKey('delivery_amount')) {
+      context.handle(
+          _deliveryAmountMeta,
+          deliveryAmount.isAcceptableOrUnknown(
+              data['delivery_amount']!, _deliveryAmountMeta));
+    }
+    if (data.containsKey('claim_amount')) {
+      context.handle(
+          _claimAmountMeta,
+          claimAmount.isAcceptableOrUnknown(
+              data['claim_amount']!, _claimAmountMeta));
+    }
+    if (data.containsKey('claim_notes')) {
+      context.handle(
+          _claimNotesMeta,
+          claimNotes.isAcceptableOrUnknown(
+              data['claim_notes']!, _claimNotesMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariDistributorClaimEntry map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariDistributorClaimEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      supplierId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supplier_id'])!,
+      invoiceNumber: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}invoice_number'])!,
+      paymentCycleDays: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}payment_cycle_days'])!,
+      deliveryAmount: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}delivery_amount'])!,
+      claimAmount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}claim_amount'])!,
+      claimNotes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}claim_notes']),
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariDistributorClaimsTable createAlias(String alias) {
+    return $PansariDistributorClaimsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariDistributorClaimEntry extends DataClass
+    implements Insertable<PansariDistributorClaimEntry> {
+  final String id;
+  final String businessId;
+  final String supplierId;
+  final String invoiceNumber;
+  final int paymentCycleDays;
+  final double deliveryAmount;
+  final double claimAmount;
+  final String? claimNotes;
+  final DateTime createdAt;
+  const PansariDistributorClaimEntry(
+      {required this.id,
+      required this.businessId,
+      required this.supplierId,
+      required this.invoiceNumber,
+      required this.paymentCycleDays,
+      required this.deliveryAmount,
+      required this.claimAmount,
+      this.claimNotes,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['supplier_id'] = Variable<String>(supplierId);
+    map['invoice_number'] = Variable<String>(invoiceNumber);
+    map['payment_cycle_days'] = Variable<int>(paymentCycleDays);
+    map['delivery_amount'] = Variable<double>(deliveryAmount);
+    map['claim_amount'] = Variable<double>(claimAmount);
+    if (!nullToAbsent || claimNotes != null) {
+      map['claim_notes'] = Variable<String>(claimNotes);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariDistributorClaimsCompanion toCompanion(bool nullToAbsent) {
+    return PansariDistributorClaimsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      supplierId: Value(supplierId),
+      invoiceNumber: Value(invoiceNumber),
+      paymentCycleDays: Value(paymentCycleDays),
+      deliveryAmount: Value(deliveryAmount),
+      claimAmount: Value(claimAmount),
+      claimNotes: claimNotes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(claimNotes),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariDistributorClaimEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariDistributorClaimEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      supplierId: serializer.fromJson<String>(json['supplierId']),
+      invoiceNumber: serializer.fromJson<String>(json['invoiceNumber']),
+      paymentCycleDays: serializer.fromJson<int>(json['paymentCycleDays']),
+      deliveryAmount: serializer.fromJson<double>(json['deliveryAmount']),
+      claimAmount: serializer.fromJson<double>(json['claimAmount']),
+      claimNotes: serializer.fromJson<String?>(json['claimNotes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'supplierId': serializer.toJson<String>(supplierId),
+      'invoiceNumber': serializer.toJson<String>(invoiceNumber),
+      'paymentCycleDays': serializer.toJson<int>(paymentCycleDays),
+      'deliveryAmount': serializer.toJson<double>(deliveryAmount),
+      'claimAmount': serializer.toJson<double>(claimAmount),
+      'claimNotes': serializer.toJson<String?>(claimNotes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariDistributorClaimEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? supplierId,
+          String? invoiceNumber,
+          int? paymentCycleDays,
+          double? deliveryAmount,
+          double? claimAmount,
+          Value<String?> claimNotes = const Value.absent(),
+          DateTime? createdAt}) =>
+      PansariDistributorClaimEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        supplierId: supplierId ?? this.supplierId,
+        invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+        paymentCycleDays: paymentCycleDays ?? this.paymentCycleDays,
+        deliveryAmount: deliveryAmount ?? this.deliveryAmount,
+        claimAmount: claimAmount ?? this.claimAmount,
+        claimNotes: claimNotes.present ? claimNotes.value : this.claimNotes,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariDistributorClaimEntry copyWithCompanion(
+      PansariDistributorClaimsCompanion data) {
+    return PansariDistributorClaimEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      supplierId:
+          data.supplierId.present ? data.supplierId.value : this.supplierId,
+      invoiceNumber: data.invoiceNumber.present
+          ? data.invoiceNumber.value
+          : this.invoiceNumber,
+      paymentCycleDays: data.paymentCycleDays.present
+          ? data.paymentCycleDays.value
+          : this.paymentCycleDays,
+      deliveryAmount: data.deliveryAmount.present
+          ? data.deliveryAmount.value
+          : this.deliveryAmount,
+      claimAmount:
+          data.claimAmount.present ? data.claimAmount.value : this.claimAmount,
+      claimNotes:
+          data.claimNotes.present ? data.claimNotes.value : this.claimNotes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDistributorClaimEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('paymentCycleDays: $paymentCycleDays, ')
+          ..write('deliveryAmount: $deliveryAmount, ')
+          ..write('claimAmount: $claimAmount, ')
+          ..write('claimNotes: $claimNotes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, supplierId, invoiceNumber,
+      paymentCycleDays, deliveryAmount, claimAmount, claimNotes, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariDistributorClaimEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.supplierId == this.supplierId &&
+          other.invoiceNumber == this.invoiceNumber &&
+          other.paymentCycleDays == this.paymentCycleDays &&
+          other.deliveryAmount == this.deliveryAmount &&
+          other.claimAmount == this.claimAmount &&
+          other.claimNotes == this.claimNotes &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariDistributorClaimsCompanion
+    extends UpdateCompanion<PansariDistributorClaimEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> supplierId;
+  final Value<String> invoiceNumber;
+  final Value<int> paymentCycleDays;
+  final Value<double> deliveryAmount;
+  final Value<double> claimAmount;
+  final Value<String?> claimNotes;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariDistributorClaimsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.invoiceNumber = const Value.absent(),
+    this.paymentCycleDays = const Value.absent(),
+    this.deliveryAmount = const Value.absent(),
+    this.claimAmount = const Value.absent(),
+    this.claimNotes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariDistributorClaimsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String supplierId,
+    required String invoiceNumber,
+    this.paymentCycleDays = const Value.absent(),
+    this.deliveryAmount = const Value.absent(),
+    this.claimAmount = const Value.absent(),
+    this.claimNotes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        supplierId = Value(supplierId),
+        invoiceNumber = Value(invoiceNumber);
+  static Insertable<PansariDistributorClaimEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? supplierId,
+    Expression<String>? invoiceNumber,
+    Expression<int>? paymentCycleDays,
+    Expression<double>? deliveryAmount,
+    Expression<double>? claimAmount,
+    Expression<String>? claimNotes,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (invoiceNumber != null) 'invoice_number': invoiceNumber,
+      if (paymentCycleDays != null) 'payment_cycle_days': paymentCycleDays,
+      if (deliveryAmount != null) 'delivery_amount': deliveryAmount,
+      if (claimAmount != null) 'claim_amount': claimAmount,
+      if (claimNotes != null) 'claim_notes': claimNotes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariDistributorClaimsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? supplierId,
+      Value<String>? invoiceNumber,
+      Value<int>? paymentCycleDays,
+      Value<double>? deliveryAmount,
+      Value<double>? claimAmount,
+      Value<String?>? claimNotes,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariDistributorClaimsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      supplierId: supplierId ?? this.supplierId,
+      invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+      paymentCycleDays: paymentCycleDays ?? this.paymentCycleDays,
+      deliveryAmount: deliveryAmount ?? this.deliveryAmount,
+      claimAmount: claimAmount ?? this.claimAmount,
+      claimNotes: claimNotes ?? this.claimNotes,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (invoiceNumber.present) {
+      map['invoice_number'] = Variable<String>(invoiceNumber.value);
+    }
+    if (paymentCycleDays.present) {
+      map['payment_cycle_days'] = Variable<int>(paymentCycleDays.value);
+    }
+    if (deliveryAmount.present) {
+      map['delivery_amount'] = Variable<double>(deliveryAmount.value);
+    }
+    if (claimAmount.present) {
+      map['claim_amount'] = Variable<double>(claimAmount.value);
+    }
+    if (claimNotes.present) {
+      map['claim_notes'] = Variable<String>(claimNotes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDistributorClaimsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('paymentCycleDays: $paymentCycleDays, ')
+          ..write('deliveryAmount: $deliveryAmount, ')
+          ..write('claimAmount: $claimAmount, ')
+          ..write('claimNotes: $claimNotes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariBuyListItemsTable extends PansariBuyListItems
+    with TableInfo<$PansariBuyListItemsTable, PansariBuyListItemEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariBuyListItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _variantIdMeta =
+      const VerificationMeta('variantId');
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+      'variant_id', aliasedName, true,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES pansari_product_variants (id)'));
+  static const VerificationMeta _itemNameMeta =
+      const VerificationMeta('itemName');
+  @override
+  late final GeneratedColumn<String> itemName = GeneratedColumn<String>(
+      'item_name', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _supplierNameMeta =
+      const VerificationMeta('supplierName');
+  @override
+  late final GeneratedColumn<String> supplierName = GeneratedColumn<String>(
+      'supplier_name', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _neededQtyLabelMeta =
+      const VerificationMeta('neededQtyLabel');
+  @override
+  late final GeneratedColumn<String> neededQtyLabel = GeneratedColumn<String>(
+      'needed_qty_label', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _isOrderedMeta =
+      const VerificationMeta('isOrdered');
+  @override
+  late final GeneratedColumn<bool> isOrdered = GeneratedColumn<bool>(
+      'is_ordered', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_ordered" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        variantId,
+        itemName,
+        supplierName,
+        neededQtyLabel,
+        isOrdered,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_buy_list_items';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariBuyListItemEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(_variantIdMeta,
+          variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta));
+    }
+    if (data.containsKey('item_name')) {
+      context.handle(_itemNameMeta,
+          itemName.isAcceptableOrUnknown(data['item_name']!, _itemNameMeta));
+    } else if (isInserting) {
+      context.missing(_itemNameMeta);
+    }
+    if (data.containsKey('supplier_name')) {
+      context.handle(
+          _supplierNameMeta,
+          supplierName.isAcceptableOrUnknown(
+              data['supplier_name']!, _supplierNameMeta));
+    }
+    if (data.containsKey('needed_qty_label')) {
+      context.handle(
+          _neededQtyLabelMeta,
+          neededQtyLabel.isAcceptableOrUnknown(
+              data['needed_qty_label']!, _neededQtyLabelMeta));
+    } else if (isInserting) {
+      context.missing(_neededQtyLabelMeta);
+    }
+    if (data.containsKey('is_ordered')) {
+      context.handle(_isOrderedMeta,
+          isOrdered.isAcceptableOrUnknown(data['is_ordered']!, _isOrderedMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariBuyListItemEntry map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariBuyListItemEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      variantId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}variant_id']),
+      itemName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}item_name'])!,
+      supplierName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}supplier_name']),
+      neededQtyLabel: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}needed_qty_label'])!,
+      isOrdered: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_ordered'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariBuyListItemsTable createAlias(String alias) {
+    return $PansariBuyListItemsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariBuyListItemEntry extends DataClass
+    implements Insertable<PansariBuyListItemEntry> {
+  final String id;
+  final String businessId;
+  final String? variantId;
+  final String itemName;
+  final String? supplierName;
+  final String neededQtyLabel;
+  final bool isOrdered;
+  final DateTime createdAt;
+  const PansariBuyListItemEntry(
+      {required this.id,
+      required this.businessId,
+      this.variantId,
+      required this.itemName,
+      this.supplierName,
+      required this.neededQtyLabel,
+      required this.isOrdered,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    if (!nullToAbsent || variantId != null) {
+      map['variant_id'] = Variable<String>(variantId);
+    }
+    map['item_name'] = Variable<String>(itemName);
+    if (!nullToAbsent || supplierName != null) {
+      map['supplier_name'] = Variable<String>(supplierName);
+    }
+    map['needed_qty_label'] = Variable<String>(neededQtyLabel);
+    map['is_ordered'] = Variable<bool>(isOrdered);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariBuyListItemsCompanion toCompanion(bool nullToAbsent) {
+    return PansariBuyListItemsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      variantId: variantId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(variantId),
+      itemName: Value(itemName),
+      supplierName: supplierName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierName),
+      neededQtyLabel: Value(neededQtyLabel),
+      isOrdered: Value(isOrdered),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariBuyListItemEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariBuyListItemEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      variantId: serializer.fromJson<String?>(json['variantId']),
+      itemName: serializer.fromJson<String>(json['itemName']),
+      supplierName: serializer.fromJson<String?>(json['supplierName']),
+      neededQtyLabel: serializer.fromJson<String>(json['neededQtyLabel']),
+      isOrdered: serializer.fromJson<bool>(json['isOrdered']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'variantId': serializer.toJson<String?>(variantId),
+      'itemName': serializer.toJson<String>(itemName),
+      'supplierName': serializer.toJson<String?>(supplierName),
+      'neededQtyLabel': serializer.toJson<String>(neededQtyLabel),
+      'isOrdered': serializer.toJson<bool>(isOrdered),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariBuyListItemEntry copyWith(
+          {String? id,
+          String? businessId,
+          Value<String?> variantId = const Value.absent(),
+          String? itemName,
+          Value<String?> supplierName = const Value.absent(),
+          String? neededQtyLabel,
+          bool? isOrdered,
+          DateTime? createdAt}) =>
+      PansariBuyListItemEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        variantId: variantId.present ? variantId.value : this.variantId,
+        itemName: itemName ?? this.itemName,
+        supplierName:
+            supplierName.present ? supplierName.value : this.supplierName,
+        neededQtyLabel: neededQtyLabel ?? this.neededQtyLabel,
+        isOrdered: isOrdered ?? this.isOrdered,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariBuyListItemEntry copyWithCompanion(PansariBuyListItemsCompanion data) {
+    return PansariBuyListItemEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      itemName: data.itemName.present ? data.itemName.value : this.itemName,
+      supplierName: data.supplierName.present
+          ? data.supplierName.value
+          : this.supplierName,
+      neededQtyLabel: data.neededQtyLabel.present
+          ? data.neededQtyLabel.value
+          : this.neededQtyLabel,
+      isOrdered: data.isOrdered.present ? data.isOrdered.value : this.isOrdered,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBuyListItemEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('variantId: $variantId, ')
+          ..write('itemName: $itemName, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('neededQtyLabel: $neededQtyLabel, ')
+          ..write('isOrdered: $isOrdered, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, variantId, itemName,
+      supplierName, neededQtyLabel, isOrdered, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariBuyListItemEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.variantId == this.variantId &&
+          other.itemName == this.itemName &&
+          other.supplierName == this.supplierName &&
+          other.neededQtyLabel == this.neededQtyLabel &&
+          other.isOrdered == this.isOrdered &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariBuyListItemsCompanion
+    extends UpdateCompanion<PansariBuyListItemEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String?> variantId;
+  final Value<String> itemName;
+  final Value<String?> supplierName;
+  final Value<String> neededQtyLabel;
+  final Value<bool> isOrdered;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariBuyListItemsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.itemName = const Value.absent(),
+    this.supplierName = const Value.absent(),
+    this.neededQtyLabel = const Value.absent(),
+    this.isOrdered = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariBuyListItemsCompanion.insert({
+    required String id,
+    required String businessId,
+    this.variantId = const Value.absent(),
+    required String itemName,
+    this.supplierName = const Value.absent(),
+    required String neededQtyLabel,
+    this.isOrdered = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        itemName = Value(itemName),
+        neededQtyLabel = Value(neededQtyLabel);
+  static Insertable<PansariBuyListItemEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? variantId,
+    Expression<String>? itemName,
+    Expression<String>? supplierName,
+    Expression<String>? neededQtyLabel,
+    Expression<bool>? isOrdered,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (variantId != null) 'variant_id': variantId,
+      if (itemName != null) 'item_name': itemName,
+      if (supplierName != null) 'supplier_name': supplierName,
+      if (neededQtyLabel != null) 'needed_qty_label': neededQtyLabel,
+      if (isOrdered != null) 'is_ordered': isOrdered,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariBuyListItemsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String?>? variantId,
+      Value<String>? itemName,
+      Value<String?>? supplierName,
+      Value<String>? neededQtyLabel,
+      Value<bool>? isOrdered,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariBuyListItemsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      variantId: variantId ?? this.variantId,
+      itemName: itemName ?? this.itemName,
+      supplierName: supplierName ?? this.supplierName,
+      neededQtyLabel: neededQtyLabel ?? this.neededQtyLabel,
+      isOrdered: isOrdered ?? this.isOrdered,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (itemName.present) {
+      map['item_name'] = Variable<String>(itemName.value);
+    }
+    if (supplierName.present) {
+      map['supplier_name'] = Variable<String>(supplierName.value);
+    }
+    if (neededQtyLabel.present) {
+      map['needed_qty_label'] = Variable<String>(neededQtyLabel.value);
+    }
+    if (isOrdered.present) {
+      map['is_ordered'] = Variable<bool>(isOrdered.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariBuyListItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('variantId: $variantId, ')
+          ..write('itemName: $itemName, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('neededQtyLabel: $neededQtyLabel, ')
+          ..write('isOrdered: $isOrdered, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariExpensesTable extends PansariExpenses
+    with TableInfo<$PansariExpensesTable, PansariExpenseEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariExpensesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+      'title', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+      'amount', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _deductsFromGallaMeta =
+      const VerificationMeta('deductsFromGalla');
+  @override
+  late final GeneratedColumn<bool> deductsFromGalla = GeneratedColumn<bool>(
+      'deducts_from_galla', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("deducts_from_galla" IN (0, 1))'),
+      defaultValue: const Constant(true));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, businessId, category, title, amount, deductsFromGalla, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_expenses';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariExpenseEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(_amountMeta,
+          amount.isAcceptableOrUnknown(data['amount']!, _amountMeta));
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('deducts_from_galla')) {
+      context.handle(
+          _deductsFromGallaMeta,
+          deductsFromGalla.isAcceptableOrUnknown(
+              data['deducts_from_galla']!, _deductsFromGallaMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PansariExpenseEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariExpenseEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
+      title: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      amount: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}amount'])!,
+      deductsFromGalla: attachedDatabase.typeMapping.read(
+          DriftSqlType.bool, data['${effectivePrefix}deducts_from_galla'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariExpensesTable createAlias(String alias) {
+    return $PansariExpensesTable(attachedDatabase, alias);
+  }
+}
+
+class PansariExpenseEntry extends DataClass
+    implements Insertable<PansariExpenseEntry> {
+  final String id;
+  final String businessId;
+  final String category;
+  final String title;
+  final double amount;
+  final bool deductsFromGalla;
+  final DateTime createdAt;
+  const PansariExpenseEntry(
+      {required this.id,
+      required this.businessId,
+      required this.category,
+      required this.title,
+      required this.amount,
+      required this.deductsFromGalla,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['category'] = Variable<String>(category);
+    map['title'] = Variable<String>(title);
+    map['amount'] = Variable<double>(amount);
+    map['deducts_from_galla'] = Variable<bool>(deductsFromGalla);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariExpensesCompanion toCompanion(bool nullToAbsent) {
+    return PansariExpensesCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      category: Value(category),
+      title: Value(title),
+      amount: Value(amount),
+      deductsFromGalla: Value(deductsFromGalla),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariExpenseEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariExpenseEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      category: serializer.fromJson<String>(json['category']),
+      title: serializer.fromJson<String>(json['title']),
+      amount: serializer.fromJson<double>(json['amount']),
+      deductsFromGalla: serializer.fromJson<bool>(json['deductsFromGalla']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'category': serializer.toJson<String>(category),
+      'title': serializer.toJson<String>(title),
+      'amount': serializer.toJson<double>(amount),
+      'deductsFromGalla': serializer.toJson<bool>(deductsFromGalla),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariExpenseEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? category,
+          String? title,
+          double? amount,
+          bool? deductsFromGalla,
+          DateTime? createdAt}) =>
+      PansariExpenseEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        category: category ?? this.category,
+        title: title ?? this.title,
+        amount: amount ?? this.amount,
+        deductsFromGalla: deductsFromGalla ?? this.deductsFromGalla,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariExpenseEntry copyWithCompanion(PansariExpensesCompanion data) {
+    return PansariExpenseEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      category: data.category.present ? data.category.value : this.category,
+      title: data.title.present ? data.title.value : this.title,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      deductsFromGalla: data.deductsFromGalla.present
+          ? data.deductsFromGalla.value
+          : this.deductsFromGalla,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariExpenseEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('amount: $amount, ')
+          ..write('deductsFromGalla: $deductsFromGalla, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id, businessId, category, title, amount, deductsFromGalla, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariExpenseEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.category == this.category &&
+          other.title == this.title &&
+          other.amount == this.amount &&
+          other.deductsFromGalla == this.deductsFromGalla &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariExpensesCompanion extends UpdateCompanion<PansariExpenseEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> category;
+  final Value<String> title;
+  final Value<double> amount;
+  final Value<bool> deductsFromGalla;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariExpensesCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.category = const Value.absent(),
+    this.title = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.deductsFromGalla = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariExpensesCompanion.insert({
+    required String id,
+    required String businessId,
+    required String category,
+    required String title,
+    required double amount,
+    this.deductsFromGalla = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        category = Value(category),
+        title = Value(title),
+        amount = Value(amount);
+  static Insertable<PansariExpenseEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? category,
+    Expression<String>? title,
+    Expression<double>? amount,
+    Expression<bool>? deductsFromGalla,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (category != null) 'category': category,
+      if (title != null) 'title': title,
+      if (amount != null) 'amount': amount,
+      if (deductsFromGalla != null) 'deducts_from_galla': deductsFromGalla,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariExpensesCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? category,
+      Value<String>? title,
+      Value<double>? amount,
+      Value<bool>? deductsFromGalla,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariExpensesCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      category: category ?? this.category,
+      title: title ?? this.title,
+      amount: amount ?? this.amount,
+      deductsFromGalla: deductsFromGalla ?? this.deductsFromGalla,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (deductsFromGalla.present) {
+      map['deducts_from_galla'] = Variable<bool>(deductsFromGalla.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariExpensesCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('amount: $amount, ')
+          ..write('deductsFromGalla: $deductsFromGalla, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariOverheadConfigTable extends PansariOverheadConfig
+    with TableInfo<$PansariOverheadConfigTable, PansariOverheadConfigEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariOverheadConfigTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _monthlyRentMeta =
+      const VerificationMeta('monthlyRent');
+  @override
+  late final GeneratedColumn<double> monthlyRent = GeneratedColumn<double>(
+      'monthly_rent', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _monthlyElectricityMeta =
+      const VerificationMeta('monthlyElectricity');
+  @override
+  late final GeneratedColumn<double> monthlyElectricity =
+      GeneratedColumn<double>('monthly_electricity', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0.0));
+  static const VerificationMeta _monthlyCommitteeAndEquipMeta =
+      const VerificationMeta('monthlyCommitteeAndEquip');
+  @override
+  late final GeneratedColumn<double> monthlyCommitteeAndEquip =
+      GeneratedColumn<double>('monthly_committee_and_equip', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0.0));
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        monthlyRent,
+        monthlyElectricity,
+        monthlyCommitteeAndEquip,
+        updatedAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_overhead_config';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariOverheadConfigEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('monthly_rent')) {
+      context.handle(
+          _monthlyRentMeta,
+          monthlyRent.isAcceptableOrUnknown(
+              data['monthly_rent']!, _monthlyRentMeta));
+    }
+    if (data.containsKey('monthly_electricity')) {
+      context.handle(
+          _monthlyElectricityMeta,
+          monthlyElectricity.isAcceptableOrUnknown(
+              data['monthly_electricity']!, _monthlyElectricityMeta));
+    }
+    if (data.containsKey('monthly_committee_and_equip')) {
+      context.handle(
+          _monthlyCommitteeAndEquipMeta,
+          monthlyCommitteeAndEquip.isAcceptableOrUnknown(
+              data['monthly_committee_and_equip']!,
+              _monthlyCommitteeAndEquipMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {businessId},
+      ];
+  @override
+  PansariOverheadConfigEntry map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariOverheadConfigEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      monthlyRent: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}monthly_rent'])!,
+      monthlyElectricity: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}monthly_electricity'])!,
+      monthlyCommitteeAndEquip: attachedDatabase.typeMapping.read(
+          DriftSqlType.double,
+          data['${effectivePrefix}monthly_committee_and_equip'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $PansariOverheadConfigTable createAlias(String alias) {
+    return $PansariOverheadConfigTable(attachedDatabase, alias);
+  }
+}
+
+class PansariOverheadConfigEntry extends DataClass
+    implements Insertable<PansariOverheadConfigEntry> {
+  final String id;
+  final String businessId;
+  final double monthlyRent;
+  final double monthlyElectricity;
+  final double monthlyCommitteeAndEquip;
+  final DateTime updatedAt;
+  const PansariOverheadConfigEntry(
+      {required this.id,
+      required this.businessId,
+      required this.monthlyRent,
+      required this.monthlyElectricity,
+      required this.monthlyCommitteeAndEquip,
+      required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['monthly_rent'] = Variable<double>(monthlyRent);
+    map['monthly_electricity'] = Variable<double>(monthlyElectricity);
+    map['monthly_committee_and_equip'] =
+        Variable<double>(monthlyCommitteeAndEquip);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  PansariOverheadConfigCompanion toCompanion(bool nullToAbsent) {
+    return PansariOverheadConfigCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      monthlyRent: Value(monthlyRent),
+      monthlyElectricity: Value(monthlyElectricity),
+      monthlyCommitteeAndEquip: Value(monthlyCommitteeAndEquip),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PansariOverheadConfigEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariOverheadConfigEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      monthlyRent: serializer.fromJson<double>(json['monthlyRent']),
+      monthlyElectricity:
+          serializer.fromJson<double>(json['monthlyElectricity']),
+      monthlyCommitteeAndEquip:
+          serializer.fromJson<double>(json['monthlyCommitteeAndEquip']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'monthlyRent': serializer.toJson<double>(monthlyRent),
+      'monthlyElectricity': serializer.toJson<double>(monthlyElectricity),
+      'monthlyCommitteeAndEquip':
+          serializer.toJson<double>(monthlyCommitteeAndEquip),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  PansariOverheadConfigEntry copyWith(
+          {String? id,
+          String? businessId,
+          double? monthlyRent,
+          double? monthlyElectricity,
+          double? monthlyCommitteeAndEquip,
+          DateTime? updatedAt}) =>
+      PansariOverheadConfigEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        monthlyRent: monthlyRent ?? this.monthlyRent,
+        monthlyElectricity: monthlyElectricity ?? this.monthlyElectricity,
+        monthlyCommitteeAndEquip:
+            monthlyCommitteeAndEquip ?? this.monthlyCommitteeAndEquip,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  PansariOverheadConfigEntry copyWithCompanion(
+      PansariOverheadConfigCompanion data) {
+    return PansariOverheadConfigEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      monthlyRent:
+          data.monthlyRent.present ? data.monthlyRent.value : this.monthlyRent,
+      monthlyElectricity: data.monthlyElectricity.present
+          ? data.monthlyElectricity.value
+          : this.monthlyElectricity,
+      monthlyCommitteeAndEquip: data.monthlyCommitteeAndEquip.present
+          ? data.monthlyCommitteeAndEquip.value
+          : this.monthlyCommitteeAndEquip,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariOverheadConfigEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('monthlyRent: $monthlyRent, ')
+          ..write('monthlyElectricity: $monthlyElectricity, ')
+          ..write('monthlyCommitteeAndEquip: $monthlyCommitteeAndEquip, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, businessId, monthlyRent,
+      monthlyElectricity, monthlyCommitteeAndEquip, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariOverheadConfigEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.monthlyRent == this.monthlyRent &&
+          other.monthlyElectricity == this.monthlyElectricity &&
+          other.monthlyCommitteeAndEquip == this.monthlyCommitteeAndEquip &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PansariOverheadConfigCompanion
+    extends UpdateCompanion<PansariOverheadConfigEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<double> monthlyRent;
+  final Value<double> monthlyElectricity;
+  final Value<double> monthlyCommitteeAndEquip;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const PansariOverheadConfigCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.monthlyRent = const Value.absent(),
+    this.monthlyElectricity = const Value.absent(),
+    this.monthlyCommitteeAndEquip = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariOverheadConfigCompanion.insert({
+    required String id,
+    required String businessId,
+    this.monthlyRent = const Value.absent(),
+    this.monthlyElectricity = const Value.absent(),
+    this.monthlyCommitteeAndEquip = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId);
+  static Insertable<PansariOverheadConfigEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<double>? monthlyRent,
+    Expression<double>? monthlyElectricity,
+    Expression<double>? monthlyCommitteeAndEquip,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (monthlyRent != null) 'monthly_rent': monthlyRent,
+      if (monthlyElectricity != null) 'monthly_electricity': monthlyElectricity,
+      if (monthlyCommitteeAndEquip != null)
+        'monthly_committee_and_equip': monthlyCommitteeAndEquip,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariOverheadConfigCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<double>? monthlyRent,
+      Value<double>? monthlyElectricity,
+      Value<double>? monthlyCommitteeAndEquip,
+      Value<DateTime>? updatedAt,
+      Value<int>? rowid}) {
+    return PansariOverheadConfigCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      monthlyRent: monthlyRent ?? this.monthlyRent,
+      monthlyElectricity: monthlyElectricity ?? this.monthlyElectricity,
+      monthlyCommitteeAndEquip:
+          monthlyCommitteeAndEquip ?? this.monthlyCommitteeAndEquip,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (monthlyRent.present) {
+      map['monthly_rent'] = Variable<double>(monthlyRent.value);
+    }
+    if (monthlyElectricity.present) {
+      map['monthly_electricity'] = Variable<double>(monthlyElectricity.value);
+    }
+    if (monthlyCommitteeAndEquip.present) {
+      map['monthly_committee_and_equip'] =
+          Variable<double>(monthlyCommitteeAndEquip.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariOverheadConfigCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('monthlyRent: $monthlyRent, ')
+          ..write('monthlyElectricity: $monthlyElectricity, ')
+          ..write('monthlyCommitteeAndEquip: $monthlyCommitteeAndEquip, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PansariDailyClosingsTable extends PansariDailyClosings
+    with TableInfo<$PansariDailyClosingsTable, PansariDailyClosingEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PansariDailyClosingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _businessIdMeta =
+      const VerificationMeta('businessId');
+  @override
+  late final GeneratedColumn<String> businessId = GeneratedColumn<String>(
+      'business_id', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: true,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('REFERENCES businesses (id)'));
+  static const VerificationMeta _dateStrMeta =
+      const VerificationMeta('dateStr');
+  @override
+  late final GeneratedColumn<String> dateStr = GeneratedColumn<String>(
+      'date_str', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _openingGallaMeta =
+      const VerificationMeta('openingGalla');
+  @override
+  late final GeneratedColumn<double> openingGalla = GeneratedColumn<double>(
+      'opening_galla', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _closingPhysicalCashMeta =
+      const VerificationMeta('closingPhysicalCash');
+  @override
+  late final GeneratedColumn<double> closingPhysicalCash =
+      GeneratedColumn<double>('closing_physical_cash', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0.0));
+  static const VerificationMeta _expectedCashMeta =
+      const VerificationMeta('expectedCash');
+  @override
+  late final GeneratedColumn<double> expectedCash = GeneratedColumn<double>(
+      'expected_cash', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _varianceMeta =
+      const VerificationMeta('variance');
+  @override
+  late final GeneratedColumn<double> variance = GeneratedColumn<double>(
+      'variance', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _totalSalesMeta =
+      const VerificationMeta('totalSales');
+  @override
+  late final GeneratedColumn<double> totalSales = GeneratedColumn<double>(
+      'total_sales', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _totalCogsMeta =
+      const VerificationMeta('totalCogs');
+  @override
+  late final GeneratedColumn<double> totalCogs = GeneratedColumn<double>(
+      'total_cogs', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _pettyOpExMeta =
+      const VerificationMeta('pettyOpEx');
+  @override
+  late final GeneratedColumn<double> pettyOpEx = GeneratedColumn<double>(
+      'petty_op_ex', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _proratedOverheadMeta =
+      const VerificationMeta('proratedOverhead');
+  @override
+  late final GeneratedColumn<double> proratedOverhead = GeneratedColumn<double>(
+      'prorated_overhead', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _netProfitMeta =
+      const VerificationMeta('netProfit');
+  @override
+  late final GeneratedColumn<double> netProfit = GeneratedColumn<double>(
+      'net_profit', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  static const VerificationMeta _isLockedMeta =
+      const VerificationMeta('isLocked');
+  @override
+  late final GeneratedColumn<bool> isLocked = GeneratedColumn<bool>(
+      'is_locked', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_locked" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _createdAtMeta =
+      const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+      'created_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        businessId,
+        dateStr,
+        openingGalla,
+        closingPhysicalCash,
+        expectedCash,
+        variance,
+        totalSales,
+        totalCogs,
+        pettyOpEx,
+        proratedOverhead,
+        netProfit,
+        isLocked,
+        createdAt
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pansari_daily_closings';
+  @override
+  VerificationContext validateIntegrity(
+      Insertable<PansariDailyClosingEntry> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('business_id')) {
+      context.handle(
+          _businessIdMeta,
+          businessId.isAcceptableOrUnknown(
+              data['business_id']!, _businessIdMeta));
+    } else if (isInserting) {
+      context.missing(_businessIdMeta);
+    }
+    if (data.containsKey('date_str')) {
+      context.handle(_dateStrMeta,
+          dateStr.isAcceptableOrUnknown(data['date_str']!, _dateStrMeta));
+    } else if (isInserting) {
+      context.missing(_dateStrMeta);
+    }
+    if (data.containsKey('opening_galla')) {
+      context.handle(
+          _openingGallaMeta,
+          openingGalla.isAcceptableOrUnknown(
+              data['opening_galla']!, _openingGallaMeta));
+    }
+    if (data.containsKey('closing_physical_cash')) {
+      context.handle(
+          _closingPhysicalCashMeta,
+          closingPhysicalCash.isAcceptableOrUnknown(
+              data['closing_physical_cash']!, _closingPhysicalCashMeta));
+    }
+    if (data.containsKey('expected_cash')) {
+      context.handle(
+          _expectedCashMeta,
+          expectedCash.isAcceptableOrUnknown(
+              data['expected_cash']!, _expectedCashMeta));
+    }
+    if (data.containsKey('variance')) {
+      context.handle(_varianceMeta,
+          variance.isAcceptableOrUnknown(data['variance']!, _varianceMeta));
+    }
+    if (data.containsKey('total_sales')) {
+      context.handle(
+          _totalSalesMeta,
+          totalSales.isAcceptableOrUnknown(
+              data['total_sales']!, _totalSalesMeta));
+    }
+    if (data.containsKey('total_cogs')) {
+      context.handle(_totalCogsMeta,
+          totalCogs.isAcceptableOrUnknown(data['total_cogs']!, _totalCogsMeta));
+    }
+    if (data.containsKey('petty_op_ex')) {
+      context.handle(
+          _pettyOpExMeta,
+          pettyOpEx.isAcceptableOrUnknown(
+              data['petty_op_ex']!, _pettyOpExMeta));
+    }
+    if (data.containsKey('prorated_overhead')) {
+      context.handle(
+          _proratedOverheadMeta,
+          proratedOverhead.isAcceptableOrUnknown(
+              data['prorated_overhead']!, _proratedOverheadMeta));
+    }
+    if (data.containsKey('net_profit')) {
+      context.handle(_netProfitMeta,
+          netProfit.isAcceptableOrUnknown(data['net_profit']!, _netProfitMeta));
+    }
+    if (data.containsKey('is_locked')) {
+      context.handle(_isLockedMeta,
+          isLocked.isAcceptableOrUnknown(data['is_locked']!, _isLockedMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta,
+          createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+        {businessId, dateStr},
+      ];
+  @override
+  PansariDailyClosingEntry map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PansariDailyClosingEntry(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      businessId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}business_id'])!,
+      dateStr: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}date_str'])!,
+      openingGalla: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}opening_galla'])!,
+      closingPhysicalCash: attachedDatabase.typeMapping.read(
+          DriftSqlType.double,
+          data['${effectivePrefix}closing_physical_cash'])!,
+      expectedCash: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}expected_cash'])!,
+      variance: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}variance'])!,
+      totalSales: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}total_sales'])!,
+      totalCogs: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}total_cogs'])!,
+      pettyOpEx: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}petty_op_ex'])!,
+      proratedOverhead: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}prorated_overhead'])!,
+      netProfit: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}net_profit'])!,
+      isLocked: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_locked'])!,
+      createdAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $PansariDailyClosingsTable createAlias(String alias) {
+    return $PansariDailyClosingsTable(attachedDatabase, alias);
+  }
+}
+
+class PansariDailyClosingEntry extends DataClass
+    implements Insertable<PansariDailyClosingEntry> {
+  final String id;
+  final String businessId;
+  final String dateStr;
+  final double openingGalla;
+  final double closingPhysicalCash;
+  final double expectedCash;
+  final double variance;
+  final double totalSales;
+  final double totalCogs;
+  final double pettyOpEx;
+  final double proratedOverhead;
+  final double netProfit;
+  final bool isLocked;
+  final DateTime createdAt;
+  const PansariDailyClosingEntry(
+      {required this.id,
+      required this.businessId,
+      required this.dateStr,
+      required this.openingGalla,
+      required this.closingPhysicalCash,
+      required this.expectedCash,
+      required this.variance,
+      required this.totalSales,
+      required this.totalCogs,
+      required this.pettyOpEx,
+      required this.proratedOverhead,
+      required this.netProfit,
+      required this.isLocked,
+      required this.createdAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['business_id'] = Variable<String>(businessId);
+    map['date_str'] = Variable<String>(dateStr);
+    map['opening_galla'] = Variable<double>(openingGalla);
+    map['closing_physical_cash'] = Variable<double>(closingPhysicalCash);
+    map['expected_cash'] = Variable<double>(expectedCash);
+    map['variance'] = Variable<double>(variance);
+    map['total_sales'] = Variable<double>(totalSales);
+    map['total_cogs'] = Variable<double>(totalCogs);
+    map['petty_op_ex'] = Variable<double>(pettyOpEx);
+    map['prorated_overhead'] = Variable<double>(proratedOverhead);
+    map['net_profit'] = Variable<double>(netProfit);
+    map['is_locked'] = Variable<bool>(isLocked);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PansariDailyClosingsCompanion toCompanion(bool nullToAbsent) {
+    return PansariDailyClosingsCompanion(
+      id: Value(id),
+      businessId: Value(businessId),
+      dateStr: Value(dateStr),
+      openingGalla: Value(openingGalla),
+      closingPhysicalCash: Value(closingPhysicalCash),
+      expectedCash: Value(expectedCash),
+      variance: Value(variance),
+      totalSales: Value(totalSales),
+      totalCogs: Value(totalCogs),
+      pettyOpEx: Value(pettyOpEx),
+      proratedOverhead: Value(proratedOverhead),
+      netProfit: Value(netProfit),
+      isLocked: Value(isLocked),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PansariDailyClosingEntry.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PansariDailyClosingEntry(
+      id: serializer.fromJson<String>(json['id']),
+      businessId: serializer.fromJson<String>(json['businessId']),
+      dateStr: serializer.fromJson<String>(json['dateStr']),
+      openingGalla: serializer.fromJson<double>(json['openingGalla']),
+      closingPhysicalCash:
+          serializer.fromJson<double>(json['closingPhysicalCash']),
+      expectedCash: serializer.fromJson<double>(json['expectedCash']),
+      variance: serializer.fromJson<double>(json['variance']),
+      totalSales: serializer.fromJson<double>(json['totalSales']),
+      totalCogs: serializer.fromJson<double>(json['totalCogs']),
+      pettyOpEx: serializer.fromJson<double>(json['pettyOpEx']),
+      proratedOverhead: serializer.fromJson<double>(json['proratedOverhead']),
+      netProfit: serializer.fromJson<double>(json['netProfit']),
+      isLocked: serializer.fromJson<bool>(json['isLocked']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'businessId': serializer.toJson<String>(businessId),
+      'dateStr': serializer.toJson<String>(dateStr),
+      'openingGalla': serializer.toJson<double>(openingGalla),
+      'closingPhysicalCash': serializer.toJson<double>(closingPhysicalCash),
+      'expectedCash': serializer.toJson<double>(expectedCash),
+      'variance': serializer.toJson<double>(variance),
+      'totalSales': serializer.toJson<double>(totalSales),
+      'totalCogs': serializer.toJson<double>(totalCogs),
+      'pettyOpEx': serializer.toJson<double>(pettyOpEx),
+      'proratedOverhead': serializer.toJson<double>(proratedOverhead),
+      'netProfit': serializer.toJson<double>(netProfit),
+      'isLocked': serializer.toJson<bool>(isLocked),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PansariDailyClosingEntry copyWith(
+          {String? id,
+          String? businessId,
+          String? dateStr,
+          double? openingGalla,
+          double? closingPhysicalCash,
+          double? expectedCash,
+          double? variance,
+          double? totalSales,
+          double? totalCogs,
+          double? pettyOpEx,
+          double? proratedOverhead,
+          double? netProfit,
+          bool? isLocked,
+          DateTime? createdAt}) =>
+      PansariDailyClosingEntry(
+        id: id ?? this.id,
+        businessId: businessId ?? this.businessId,
+        dateStr: dateStr ?? this.dateStr,
+        openingGalla: openingGalla ?? this.openingGalla,
+        closingPhysicalCash: closingPhysicalCash ?? this.closingPhysicalCash,
+        expectedCash: expectedCash ?? this.expectedCash,
+        variance: variance ?? this.variance,
+        totalSales: totalSales ?? this.totalSales,
+        totalCogs: totalCogs ?? this.totalCogs,
+        pettyOpEx: pettyOpEx ?? this.pettyOpEx,
+        proratedOverhead: proratedOverhead ?? this.proratedOverhead,
+        netProfit: netProfit ?? this.netProfit,
+        isLocked: isLocked ?? this.isLocked,
+        createdAt: createdAt ?? this.createdAt,
+      );
+  PansariDailyClosingEntry copyWithCompanion(
+      PansariDailyClosingsCompanion data) {
+    return PansariDailyClosingEntry(
+      id: data.id.present ? data.id.value : this.id,
+      businessId:
+          data.businessId.present ? data.businessId.value : this.businessId,
+      dateStr: data.dateStr.present ? data.dateStr.value : this.dateStr,
+      openingGalla: data.openingGalla.present
+          ? data.openingGalla.value
+          : this.openingGalla,
+      closingPhysicalCash: data.closingPhysicalCash.present
+          ? data.closingPhysicalCash.value
+          : this.closingPhysicalCash,
+      expectedCash: data.expectedCash.present
+          ? data.expectedCash.value
+          : this.expectedCash,
+      variance: data.variance.present ? data.variance.value : this.variance,
+      totalSales:
+          data.totalSales.present ? data.totalSales.value : this.totalSales,
+      totalCogs: data.totalCogs.present ? data.totalCogs.value : this.totalCogs,
+      pettyOpEx: data.pettyOpEx.present ? data.pettyOpEx.value : this.pettyOpEx,
+      proratedOverhead: data.proratedOverhead.present
+          ? data.proratedOverhead.value
+          : this.proratedOverhead,
+      netProfit: data.netProfit.present ? data.netProfit.value : this.netProfit,
+      isLocked: data.isLocked.present ? data.isLocked.value : this.isLocked,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDailyClosingEntry(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('dateStr: $dateStr, ')
+          ..write('openingGalla: $openingGalla, ')
+          ..write('closingPhysicalCash: $closingPhysicalCash, ')
+          ..write('expectedCash: $expectedCash, ')
+          ..write('variance: $variance, ')
+          ..write('totalSales: $totalSales, ')
+          ..write('totalCogs: $totalCogs, ')
+          ..write('pettyOpEx: $pettyOpEx, ')
+          ..write('proratedOverhead: $proratedOverhead, ')
+          ..write('netProfit: $netProfit, ')
+          ..write('isLocked: $isLocked, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      businessId,
+      dateStr,
+      openingGalla,
+      closingPhysicalCash,
+      expectedCash,
+      variance,
+      totalSales,
+      totalCogs,
+      pettyOpEx,
+      proratedOverhead,
+      netProfit,
+      isLocked,
+      createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PansariDailyClosingEntry &&
+          other.id == this.id &&
+          other.businessId == this.businessId &&
+          other.dateStr == this.dateStr &&
+          other.openingGalla == this.openingGalla &&
+          other.closingPhysicalCash == this.closingPhysicalCash &&
+          other.expectedCash == this.expectedCash &&
+          other.variance == this.variance &&
+          other.totalSales == this.totalSales &&
+          other.totalCogs == this.totalCogs &&
+          other.pettyOpEx == this.pettyOpEx &&
+          other.proratedOverhead == this.proratedOverhead &&
+          other.netProfit == this.netProfit &&
+          other.isLocked == this.isLocked &&
+          other.createdAt == this.createdAt);
+}
+
+class PansariDailyClosingsCompanion
+    extends UpdateCompanion<PansariDailyClosingEntry> {
+  final Value<String> id;
+  final Value<String> businessId;
+  final Value<String> dateStr;
+  final Value<double> openingGalla;
+  final Value<double> closingPhysicalCash;
+  final Value<double> expectedCash;
+  final Value<double> variance;
+  final Value<double> totalSales;
+  final Value<double> totalCogs;
+  final Value<double> pettyOpEx;
+  final Value<double> proratedOverhead;
+  final Value<double> netProfit;
+  final Value<bool> isLocked;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PansariDailyClosingsCompanion({
+    this.id = const Value.absent(),
+    this.businessId = const Value.absent(),
+    this.dateStr = const Value.absent(),
+    this.openingGalla = const Value.absent(),
+    this.closingPhysicalCash = const Value.absent(),
+    this.expectedCash = const Value.absent(),
+    this.variance = const Value.absent(),
+    this.totalSales = const Value.absent(),
+    this.totalCogs = const Value.absent(),
+    this.pettyOpEx = const Value.absent(),
+    this.proratedOverhead = const Value.absent(),
+    this.netProfit = const Value.absent(),
+    this.isLocked = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PansariDailyClosingsCompanion.insert({
+    required String id,
+    required String businessId,
+    required String dateStr,
+    this.openingGalla = const Value.absent(),
+    this.closingPhysicalCash = const Value.absent(),
+    this.expectedCash = const Value.absent(),
+    this.variance = const Value.absent(),
+    this.totalSales = const Value.absent(),
+    this.totalCogs = const Value.absent(),
+    this.pettyOpEx = const Value.absent(),
+    this.proratedOverhead = const Value.absent(),
+    this.netProfit = const Value.absent(),
+    this.isLocked = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        businessId = Value(businessId),
+        dateStr = Value(dateStr);
+  static Insertable<PansariDailyClosingEntry> custom({
+    Expression<String>? id,
+    Expression<String>? businessId,
+    Expression<String>? dateStr,
+    Expression<double>? openingGalla,
+    Expression<double>? closingPhysicalCash,
+    Expression<double>? expectedCash,
+    Expression<double>? variance,
+    Expression<double>? totalSales,
+    Expression<double>? totalCogs,
+    Expression<double>? pettyOpEx,
+    Expression<double>? proratedOverhead,
+    Expression<double>? netProfit,
+    Expression<bool>? isLocked,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (businessId != null) 'business_id': businessId,
+      if (dateStr != null) 'date_str': dateStr,
+      if (openingGalla != null) 'opening_galla': openingGalla,
+      if (closingPhysicalCash != null)
+        'closing_physical_cash': closingPhysicalCash,
+      if (expectedCash != null) 'expected_cash': expectedCash,
+      if (variance != null) 'variance': variance,
+      if (totalSales != null) 'total_sales': totalSales,
+      if (totalCogs != null) 'total_cogs': totalCogs,
+      if (pettyOpEx != null) 'petty_op_ex': pettyOpEx,
+      if (proratedOverhead != null) 'prorated_overhead': proratedOverhead,
+      if (netProfit != null) 'net_profit': netProfit,
+      if (isLocked != null) 'is_locked': isLocked,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PansariDailyClosingsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? businessId,
+      Value<String>? dateStr,
+      Value<double>? openingGalla,
+      Value<double>? closingPhysicalCash,
+      Value<double>? expectedCash,
+      Value<double>? variance,
+      Value<double>? totalSales,
+      Value<double>? totalCogs,
+      Value<double>? pettyOpEx,
+      Value<double>? proratedOverhead,
+      Value<double>? netProfit,
+      Value<bool>? isLocked,
+      Value<DateTime>? createdAt,
+      Value<int>? rowid}) {
+    return PansariDailyClosingsCompanion(
+      id: id ?? this.id,
+      businessId: businessId ?? this.businessId,
+      dateStr: dateStr ?? this.dateStr,
+      openingGalla: openingGalla ?? this.openingGalla,
+      closingPhysicalCash: closingPhysicalCash ?? this.closingPhysicalCash,
+      expectedCash: expectedCash ?? this.expectedCash,
+      variance: variance ?? this.variance,
+      totalSales: totalSales ?? this.totalSales,
+      totalCogs: totalCogs ?? this.totalCogs,
+      pettyOpEx: pettyOpEx ?? this.pettyOpEx,
+      proratedOverhead: proratedOverhead ?? this.proratedOverhead,
+      netProfit: netProfit ?? this.netProfit,
+      isLocked: isLocked ?? this.isLocked,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (businessId.present) {
+      map['business_id'] = Variable<String>(businessId.value);
+    }
+    if (dateStr.present) {
+      map['date_str'] = Variable<String>(dateStr.value);
+    }
+    if (openingGalla.present) {
+      map['opening_galla'] = Variable<double>(openingGalla.value);
+    }
+    if (closingPhysicalCash.present) {
+      map['closing_physical_cash'] =
+          Variable<double>(closingPhysicalCash.value);
+    }
+    if (expectedCash.present) {
+      map['expected_cash'] = Variable<double>(expectedCash.value);
+    }
+    if (variance.present) {
+      map['variance'] = Variable<double>(variance.value);
+    }
+    if (totalSales.present) {
+      map['total_sales'] = Variable<double>(totalSales.value);
+    }
+    if (totalCogs.present) {
+      map['total_cogs'] = Variable<double>(totalCogs.value);
+    }
+    if (pettyOpEx.present) {
+      map['petty_op_ex'] = Variable<double>(pettyOpEx.value);
+    }
+    if (proratedOverhead.present) {
+      map['prorated_overhead'] = Variable<double>(proratedOverhead.value);
+    }
+    if (netProfit.present) {
+      map['net_profit'] = Variable<double>(netProfit.value);
+    }
+    if (isLocked.present) {
+      map['is_locked'] = Variable<bool>(isLocked.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PansariDailyClosingsCompanion(')
+          ..write('id: $id, ')
+          ..write('businessId: $businessId, ')
+          ..write('dateStr: $dateStr, ')
+          ..write('openingGalla: $openingGalla, ')
+          ..write('closingPhysicalCash: $closingPhysicalCash, ')
+          ..write('expectedCash: $expectedCash, ')
+          ..write('variance: $variance, ')
+          ..write('totalSales: $totalSales, ')
+          ..write('totalCogs: $totalCogs, ')
+          ..write('pettyOpEx: $pettyOpEx, ')
+          ..write('proratedOverhead: $proratedOverhead, ')
+          ..write('netProfit: $netProfit, ')
+          ..write('isLocked: $isLocked, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10366,6 +16567,28 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AssetLossLogsTable assetLossLogs = $AssetLossLogsTable(this);
   late final $DailyGallaBandiTable dailyGallaBandi =
       $DailyGallaBandiTable(this);
+  late final $PansariProductsTable pansariProducts =
+      $PansariProductsTable(this);
+  late final $PansariProductVariantsTable pansariProductVariants =
+      $PansariProductVariantsTable(this);
+  late final $PansariDealsTable pansariDeals = $PansariDealsTable(this);
+  late final $PansariBundlesTable pansariBundles = $PansariBundlesTable(this);
+  late final $PansariBundleItemsTable pansariBundleItems =
+      $PansariBundleItemsTable(this);
+  late final $PansariBillsTable pansariBills = $PansariBillsTable(this);
+  late final $PansariBillItemsTable pansariBillItems =
+      $PansariBillItemsTable(this);
+  late final $PansariDistributorClaimsTable pansariDistributorClaims =
+      $PansariDistributorClaimsTable(this);
+  late final $PansariBuyListItemsTable pansariBuyListItems =
+      $PansariBuyListItemsTable(this);
+  late final $PansariExpensesTable pansariExpenses =
+      $PansariExpensesTable(this);
+  late final $PansariOverheadConfigTable pansariOverheadConfig =
+      $PansariOverheadConfigTable(this);
+  late final $PansariDailyClosingsTable pansariDailyClosings =
+      $PansariDailyClosingsTable(this);
+  late final PansariDao pansariDao = PansariDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10390,7 +16613,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         hotelOperatingExpenses,
         hotelFixedAssets,
         assetLossLogs,
-        dailyGallaBandi
+        dailyGallaBandi,
+        pansariProducts,
+        pansariProductVariants,
+        pansariDeals,
+        pansariBundles,
+        pansariBundleItems,
+        pansariBills,
+        pansariBillItems,
+        pansariDistributorClaims,
+        pansariBuyListItems,
+        pansariExpenses,
+        pansariOverheadConfig,
+        pansariDailyClosings
       ];
 }
 
@@ -10466,6 +16701,169 @@ final class $$BusinessesTableReferences
 
     final cache =
         $_typedResult.readTableOrNull(_ledgerTransactionsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariProductsTable, List<PansariProductEntry>>
+      _pansariProductsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariProducts,
+              aliasName: 'businesses__id__pansari_products__business_id');
+
+  $$PansariProductsTableProcessedTableManager get pansariProductsRefs {
+    final manager = $$PansariProductsTableTableManager(
+            $_db, $_db.pansariProducts)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariProductsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariProductVariantsTable,
+      List<PansariVariantEntry>> _pansariProductVariantsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariProductVariants,
+          aliasName: 'businesses__id__pansari_product_variants__business_id');
+
+  $$PansariProductVariantsTableProcessedTableManager
+      get pansariProductVariantsRefs {
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariProductVariantsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariDealsTable, List<PansariDealEntry>>
+      _pansariDealsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariDeals,
+              aliasName: 'businesses__id__pansari_deals__business_id');
+
+  $$PansariDealsTableProcessedTableManager get pansariDealsRefs {
+    final manager = $$PansariDealsTableTableManager($_db, $_db.pansariDeals)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariDealsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBundlesTable, List<PansariBundleEntry>>
+      _pansariBundlesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariBundles,
+              aliasName: 'businesses__id__pansari_bundles__business_id');
+
+  $$PansariBundlesTableProcessedTableManager get pansariBundlesRefs {
+    final manager = $$PansariBundlesTableTableManager($_db, $_db.pansariBundles)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariBundlesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBillsTable, List<PansariBillEntry>>
+      _pansariBillsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariBills,
+              aliasName: 'businesses__id__pansari_bills__business_id');
+
+  $$PansariBillsTableProcessedTableManager get pansariBillsRefs {
+    final manager = $$PansariBillsTableTableManager($_db, $_db.pansariBills)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariBillsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariDistributorClaimsTable,
+      List<PansariDistributorClaimEntry>> _pansariDistributorClaimsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariDistributorClaims,
+          aliasName: 'businesses__id__pansari_distributor_claims__business_id');
+
+  $$PansariDistributorClaimsTableProcessedTableManager
+      get pansariDistributorClaimsRefs {
+    final manager = $$PansariDistributorClaimsTableTableManager(
+            $_db, $_db.pansariDistributorClaims)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariDistributorClaimsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBuyListItemsTable,
+      List<PansariBuyListItemEntry>> _pansariBuyListItemsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariBuyListItems,
+          aliasName: 'businesses__id__pansari_buy_list_items__business_id');
+
+  $$PansariBuyListItemsTableProcessedTableManager get pansariBuyListItemsRefs {
+    final manager = $$PansariBuyListItemsTableTableManager(
+            $_db, $_db.pansariBuyListItems)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBuyListItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariExpensesTable, List<PansariExpenseEntry>>
+      _pansariExpensesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariExpenses,
+              aliasName: 'businesses__id__pansari_expenses__business_id');
+
+  $$PansariExpensesTableProcessedTableManager get pansariExpensesRefs {
+    final manager = $$PansariExpensesTableTableManager(
+            $_db, $_db.pansariExpenses)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariExpensesRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariOverheadConfigTable,
+      List<PansariOverheadConfigEntry>> _pansariOverheadConfigRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariOverheadConfig,
+          aliasName: 'businesses__id__pansari_overhead_config__business_id');
+
+  $$PansariOverheadConfigTableProcessedTableManager
+      get pansariOverheadConfigRefs {
+    final manager = $$PansariOverheadConfigTableTableManager(
+            $_db, $_db.pansariOverheadConfig)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariOverheadConfigRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariDailyClosingsTable,
+      List<PansariDailyClosingEntry>> _pansariDailyClosingsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariDailyClosings,
+          aliasName: 'businesses__id__pansari_daily_closings__business_id');
+
+  $$PansariDailyClosingsTableProcessedTableManager
+      get pansariDailyClosingsRefs {
+    final manager = $$PansariDailyClosingsTableTableManager(
+            $_db, $_db.pansariDailyClosings)
+        .filter((f) => f.businessId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariDailyClosingsRefsTable($_db));
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
@@ -10558,6 +16956,223 @@ class $$BusinessesTableFilterComposer
             $$LedgerTransactionsTableFilterComposer(
               $db: $db,
               $table: $db.ledgerTransactions,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariProductsRefs(
+      Expression<bool> Function($$PansariProductsTableFilterComposer f) f) {
+    final $$PansariProductsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariProducts,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariProductsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariProducts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariProductVariantsRefs(
+      Expression<bool> Function($$PansariProductVariantsTableFilterComposer f)
+          f) {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariDealsRefs(
+      Expression<bool> Function($$PansariDealsTableFilterComposer f) f) {
+    final $$PansariDealsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBundlesRefs(
+      Expression<bool> Function($$PansariBundlesTableFilterComposer f) f) {
+    final $$PansariBundlesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBundles,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundlesTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBundles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBillsRefs(
+      Expression<bool> Function($$PansariBillsTableFilterComposer f) f) {
+    final $$PansariBillsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariDistributorClaimsRefs(
+      Expression<bool> Function($$PansariDistributorClaimsTableFilterComposer f)
+          f) {
+    final $$PansariDistributorClaimsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariDistributorClaims,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariDistributorClaimsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariDistributorClaims,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBuyListItemsRefs(
+      Expression<bool> Function($$PansariBuyListItemsTableFilterComposer f) f) {
+    final $$PansariBuyListItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBuyListItems,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBuyListItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBuyListItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariExpensesRefs(
+      Expression<bool> Function($$PansariExpensesTableFilterComposer f) f) {
+    final $$PansariExpensesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariExpenses,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariExpensesTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariExpenses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariOverheadConfigRefs(
+      Expression<bool> Function($$PansariOverheadConfigTableFilterComposer f)
+          f) {
+    final $$PansariOverheadConfigTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariOverheadConfig,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariOverheadConfigTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariOverheadConfig,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariDailyClosingsRefs(
+      Expression<bool> Function($$PansariDailyClosingsTableFilterComposer f)
+          f) {
+    final $$PansariDailyClosingsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDailyClosings,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDailyClosingsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariDailyClosings,
               $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
               joinBuilder: joinBuilder,
               $removeJoinBuilderFromRootComposer:
@@ -10694,6 +17309,227 @@ class $$BusinessesTableAnnotationComposer
                 ));
     return f(composer);
   }
+
+  Expression<T> pansariProductsRefs<T extends Object>(
+      Expression<T> Function($$PansariProductsTableAnnotationComposer a) f) {
+    final $$PansariProductsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariProducts,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariProductsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariProducts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariProductVariantsRefs<T extends Object>(
+      Expression<T> Function($$PansariProductVariantsTableAnnotationComposer a)
+          f) {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> pansariDealsRefs<T extends Object>(
+      Expression<T> Function($$PansariDealsTableAnnotationComposer a) f) {
+    final $$PansariDealsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBundlesRefs<T extends Object>(
+      Expression<T> Function($$PansariBundlesTableAnnotationComposer a) f) {
+    final $$PansariBundlesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBundles,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundlesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBundles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBillsRefs<T extends Object>(
+      Expression<T> Function($$PansariBillsTableAnnotationComposer a) f) {
+    final $$PansariBillsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariDistributorClaimsRefs<T extends Object>(
+      Expression<T> Function(
+              $$PansariDistributorClaimsTableAnnotationComposer a)
+          f) {
+    final $$PansariDistributorClaimsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariDistributorClaims,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariDistributorClaimsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariDistributorClaims,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBuyListItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBuyListItemsTableAnnotationComposer a)
+          f) {
+    final $$PansariBuyListItemsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariBuyListItems,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariBuyListItemsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariBuyListItems,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> pansariExpensesRefs<T extends Object>(
+      Expression<T> Function($$PansariExpensesTableAnnotationComposer a) f) {
+    final $$PansariExpensesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariExpenses,
+        getReferencedColumn: (t) => t.businessId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariExpensesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariExpenses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariOverheadConfigRefs<T extends Object>(
+      Expression<T> Function($$PansariOverheadConfigTableAnnotationComposer a)
+          f) {
+    final $$PansariOverheadConfigTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariOverheadConfig,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariOverheadConfigTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariOverheadConfig,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> pansariDailyClosingsRefs<T extends Object>(
+      Expression<T> Function($$PansariDailyClosingsTableAnnotationComposer a)
+          f) {
+    final $$PansariDailyClosingsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariDailyClosings,
+            getReferencedColumn: (t) => t.businessId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariDailyClosingsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariDailyClosings,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
 }
 
 class $$BusinessesTableTableManager extends RootTableManager<
@@ -10710,7 +17546,17 @@ class $$BusinessesTableTableManager extends RootTableManager<
     PrefetchHooks Function(
         {bool businessDailyPnlRefs,
         bool businessContactLedgersRefs,
-        bool ledgerTransactionsRefs})> {
+        bool ledgerTransactionsRefs,
+        bool pansariProductsRefs,
+        bool pansariProductVariantsRefs,
+        bool pansariDealsRefs,
+        bool pansariBundlesRefs,
+        bool pansariBillsRefs,
+        bool pansariDistributorClaimsRefs,
+        bool pansariBuyListItemsRefs,
+        bool pansariExpensesRefs,
+        bool pansariOverheadConfigRefs,
+        bool pansariDailyClosingsRefs})> {
   $$BusinessesTableTableManager(_$AppDatabase db, $BusinessesTable table)
       : super(TableManagerState(
           db: db,
@@ -10770,13 +17616,33 @@ class $$BusinessesTableTableManager extends RootTableManager<
           prefetchHooksCallback: (
               {businessDailyPnlRefs = false,
               businessContactLedgersRefs = false,
-              ledgerTransactionsRefs = false}) {
+              ledgerTransactionsRefs = false,
+              pansariProductsRefs = false,
+              pansariProductVariantsRefs = false,
+              pansariDealsRefs = false,
+              pansariBundlesRefs = false,
+              pansariBillsRefs = false,
+              pansariDistributorClaimsRefs = false,
+              pansariBuyListItemsRefs = false,
+              pansariExpensesRefs = false,
+              pansariOverheadConfigRefs = false,
+              pansariDailyClosingsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (businessDailyPnlRefs) db.businessDailyPnl,
                 if (businessContactLedgersRefs) db.businessContactLedgers,
-                if (ledgerTransactionsRefs) db.ledgerTransactions
+                if (ledgerTransactionsRefs) db.ledgerTransactions,
+                if (pansariProductsRefs) db.pansariProducts,
+                if (pansariProductVariantsRefs) db.pansariProductVariants,
+                if (pansariDealsRefs) db.pansariDeals,
+                if (pansariBundlesRefs) db.pansariBundles,
+                if (pansariBillsRefs) db.pansariBills,
+                if (pansariDistributorClaimsRefs) db.pansariDistributorClaims,
+                if (pansariBuyListItemsRefs) db.pansariBuyListItems,
+                if (pansariExpensesRefs) db.pansariExpenses,
+                if (pansariOverheadConfigRefs) db.pansariOverheadConfig,
+                if (pansariDailyClosingsRefs) db.pansariDailyClosings
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -10825,6 +17691,156 @@ class $$BusinessesTableTableManager extends RootTableManager<
                                 .ledgerTransactionsRefs,
                         currentColumn: 'id',
                         referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariProductsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariProductEntry,
+                            $PansariProductsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariProductsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariProductsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariProductVariantsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariProductVariantsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariProductVariantsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariDealsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariDealEntry,
+                            $PansariDealsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariDealsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariDealsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariBundlesRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariBundleEntry,
+                            $PansariBundlesTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariBundlesRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariBundlesRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariBillsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariBillEntry,
+                            $PansariBillsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariBillsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariBillsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariDistributorClaimsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariDistributorClaimEntry,
+                            $PansariDistributorClaimsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariDistributorClaimsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariDistributorClaimsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariBuyListItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariBuyListItemEntry,
+                            $PansariBuyListItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariBuyListItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariBuyListItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariExpensesRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariExpenseEntry,
+                            $PansariExpensesTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariExpensesRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariExpensesRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariOverheadConfigRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariOverheadConfigEntry,
+                            $PansariOverheadConfigTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariOverheadConfigRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariOverheadConfigRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
+                        typedResults: items),
+                  if (pansariDailyClosingsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            BusinessEntry,
+                            $BusinessesTable,
+                            PansariDailyClosingEntry,
+                            $PansariDailyClosingsTable>(
+                        currentTable: table,
+                        referencedTable: $$BusinessesTableReferences
+                            ._pansariDailyClosingsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$BusinessesTableReferences(db, table, p0)
+                                .pansariDailyClosingsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'business_id',
                         typedResults: items)
                 ];
               },
@@ -10847,7 +17863,17 @@ typedef $$BusinessesTableProcessedTableManager = ProcessedTableManager<
     PrefetchHooks Function(
         {bool businessDailyPnlRefs,
         bool businessContactLedgersRefs,
-        bool ledgerTransactionsRefs})>;
+        bool ledgerTransactionsRefs,
+        bool pansariProductsRefs,
+        bool pansariProductVariantsRefs,
+        bool pansariDealsRefs,
+        bool pansariBundlesRefs,
+        bool pansariBillsRefs,
+        bool pansariDistributorClaimsRefs,
+        bool pansariBuyListItemsRefs,
+        bool pansariExpensesRefs,
+        bool pansariOverheadConfigRefs,
+        bool pansariDailyClosingsRefs})>;
 typedef $$BusinessDailyPnlTableCreateCompanionBuilder
     = BusinessDailyPnlCompanion Function({
   required String id,
@@ -11336,6 +18362,52 @@ final class $$ContactsTableReferences
     return ProcessedTableManager(
         manager.$state.copyWith(prefetchedData: cache));
   }
+
+  static MultiTypedResultKey<$PansariDealsTable, List<PansariDealEntry>>
+      _pansariDealsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariDeals,
+              aliasName: 'contacts__id__pansari_deals__contact_id');
+
+  $$PansariDealsTableProcessedTableManager get pansariDealsRefs {
+    final manager = $$PansariDealsTableTableManager($_db, $_db.pansariDeals)
+        .filter((f) => f.contactId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariDealsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBillsTable, List<PansariBillEntry>>
+      _pansariBillsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariBills,
+              aliasName: 'contacts__id__pansari_bills__customer_id');
+
+  $$PansariBillsTableProcessedTableManager get pansariBillsRefs {
+    final manager = $$PansariBillsTableTableManager($_db, $_db.pansariBills)
+        .filter((f) => f.customerId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariBillsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariDistributorClaimsTable,
+      List<PansariDistributorClaimEntry>> _pansariDistributorClaimsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariDistributorClaims,
+          aliasName: 'contacts__id__pansari_distributor_claims__supplier_id');
+
+  $$PansariDistributorClaimsTableProcessedTableManager
+      get pansariDistributorClaimsRefs {
+    final manager = $$PansariDistributorClaimsTableTableManager(
+            $_db, $_db.pansariDistributorClaims)
+        .filter((f) => f.supplierId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariDistributorClaimsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
 }
 
 class $$ContactsTableFilterComposer
@@ -11403,6 +18475,71 @@ class $$ContactsTableFilterComposer
               $removeJoinBuilderFromRootComposer:
                   $removeJoinBuilderFromRootComposer,
             ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariDealsRefs(
+      Expression<bool> Function($$PansariDealsTableFilterComposer f) f) {
+    final $$PansariDealsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.contactId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBillsRefs(
+      Expression<bool> Function($$PansariBillsTableFilterComposer f) f) {
+    final $$PansariBillsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.customerId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariDistributorClaimsRefs(
+      Expression<bool> Function($$PansariDistributorClaimsTableFilterComposer f)
+          f) {
+    final $$PansariDistributorClaimsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariDistributorClaims,
+            getReferencedColumn: (t) => t.supplierId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariDistributorClaimsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariDistributorClaims,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
     return f(composer);
   }
 }
@@ -11500,6 +18637,72 @@ class $$ContactsTableAnnotationComposer
                 ));
     return f(composer);
   }
+
+  Expression<T> pansariDealsRefs<T extends Object>(
+      Expression<T> Function($$PansariDealsTableAnnotationComposer a) f) {
+    final $$PansariDealsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.contactId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBillsRefs<T extends Object>(
+      Expression<T> Function($$PansariBillsTableAnnotationComposer a) f) {
+    final $$PansariBillsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.customerId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariDistributorClaimsRefs<T extends Object>(
+      Expression<T> Function(
+              $$PansariDistributorClaimsTableAnnotationComposer a)
+          f) {
+    final $$PansariDistributorClaimsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariDistributorClaims,
+            getReferencedColumn: (t) => t.supplierId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariDistributorClaimsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariDistributorClaims,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
 }
 
 class $$ContactsTableTableManager extends RootTableManager<
@@ -11514,7 +18717,11 @@ class $$ContactsTableTableManager extends RootTableManager<
     (ContactEntry, $$ContactsTableReferences),
     ContactEntry,
     PrefetchHooks Function(
-        {bool businessContactLedgersRefs, bool ledgerTransactionsRefs})> {
+        {bool businessContactLedgersRefs,
+        bool ledgerTransactionsRefs,
+        bool pansariDealsRefs,
+        bool pansariBillsRefs,
+        bool pansariDistributorClaimsRefs})> {
   $$ContactsTableTableManager(_$AppDatabase db, $ContactsTable table)
       : super(TableManagerState(
           db: db,
@@ -11565,12 +18772,18 @@ class $$ContactsTableTableManager extends RootTableManager<
               .toList(),
           prefetchHooksCallback: (
               {businessContactLedgersRefs = false,
-              ledgerTransactionsRefs = false}) {
+              ledgerTransactionsRefs = false,
+              pansariDealsRefs = false,
+              pansariBillsRefs = false,
+              pansariDistributorClaimsRefs = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [
                 if (businessContactLedgersRefs) db.businessContactLedgers,
-                if (ledgerTransactionsRefs) db.ledgerTransactions
+                if (ledgerTransactionsRefs) db.ledgerTransactions,
+                if (pansariDealsRefs) db.pansariDeals,
+                if (pansariBillsRefs) db.pansariBills,
+                if (pansariDistributorClaimsRefs) db.pansariDistributorClaims
               ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
@@ -11604,6 +18817,51 @@ class $$ContactsTableTableManager extends RootTableManager<
                                 .ledgerTransactionsRefs,
                         currentColumn: 'id',
                         referencedColumn: 'contact_id',
+                        typedResults: items),
+                  if (pansariDealsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            ContactEntry,
+                            $ContactsTable,
+                            PansariDealEntry,
+                            $PansariDealsTable>(
+                        currentTable: table,
+                        referencedTable: $$ContactsTableReferences
+                            ._pansariDealsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ContactsTableReferences(db, table, p0)
+                                .pansariDealsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'contact_id',
+                        typedResults: items),
+                  if (pansariBillsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            ContactEntry,
+                            $ContactsTable,
+                            PansariBillEntry,
+                            $PansariBillsTable>(
+                        currentTable: table,
+                        referencedTable: $$ContactsTableReferences
+                            ._pansariBillsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ContactsTableReferences(db, table, p0)
+                                .pansariBillsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'customer_id',
+                        typedResults: items),
+                  if (pansariDistributorClaimsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            ContactEntry,
+                            $ContactsTable,
+                            PansariDistributorClaimEntry,
+                            $PansariDistributorClaimsTable>(
+                        currentTable: table,
+                        referencedTable: $$ContactsTableReferences
+                            ._pansariDistributorClaimsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$ContactsTableReferences(db, table, p0)
+                                .pansariDistributorClaimsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'supplier_id',
                         typedResults: items)
                 ];
               },
@@ -11624,7 +18882,11 @@ typedef $$ContactsTableProcessedTableManager = ProcessedTableManager<
     (ContactEntry, $$ContactsTableReferences),
     ContactEntry,
     PrefetchHooks Function(
-        {bool businessContactLedgersRefs, bool ledgerTransactionsRefs})>;
+        {bool businessContactLedgersRefs,
+        bool ledgerTransactionsRefs,
+        bool pansariDealsRefs,
+        bool pansariBillsRefs,
+        bool pansariDistributorClaimsRefs})>;
 typedef $$BusinessContactLedgersTableCreateCompanionBuilder
     = BusinessContactLedgersCompanion Function({
   required String id,
@@ -16547,6 +23809,5425 @@ typedef $$DailyGallaBandiTableProcessedTableManager = ProcessedTableManager<
     ),
     DailyGallaBandiEntry,
     PrefetchHooks Function()>;
+typedef $$PansariProductsTableCreateCompanionBuilder = PansariProductsCompanion
+    Function({
+  required String id,
+  required String businessId,
+  required String brandName,
+  required String category,
+  required String productName,
+  required String urduName,
+  Value<String> inventoryType,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariProductsTableUpdateCompanionBuilder = PansariProductsCompanion
+    Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> brandName,
+  Value<String> category,
+  Value<String> productName,
+  Value<String> urduName,
+  Value<String> inventoryType,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariProductsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariProductsTable, PansariProductEntry> {
+  $$PansariProductsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_products__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$PansariProductVariantsTable,
+      List<PansariVariantEntry>> _pansariProductVariantsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariProductVariants,
+          aliasName:
+              'pansari_products__id__pansari_product_variants__product_id');
+
+  $$PansariProductVariantsTableProcessedTableManager
+      get pansariProductVariantsRefs {
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariProductVariantsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PansariProductsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariProductsTable> {
+  $$PansariProductsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get brandName => $composableBuilder(
+      column: $table.brandName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get productName => $composableBuilder(
+      column: $table.productName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get urduName => $composableBuilder(
+      column: $table.urduName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get inventoryType => $composableBuilder(
+      column: $table.inventoryType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> pansariProductVariantsRefs(
+      Expression<bool> Function($$PansariProductVariantsTableFilterComposer f)
+          f) {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.productId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$PansariProductsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariProductsTable> {
+  $$PansariProductsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get brandName => $composableBuilder(
+      column: $table.brandName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get productName => $composableBuilder(
+      column: $table.productName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get urduName => $composableBuilder(
+      column: $table.urduName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get inventoryType => $composableBuilder(
+      column: $table.inventoryType,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariProductsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariProductsTable> {
+  $$PansariProductsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get brandName =>
+      $composableBuilder(column: $table.brandName, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get productName => $composableBuilder(
+      column: $table.productName, builder: (column) => column);
+
+  GeneratedColumn<String> get urduName =>
+      $composableBuilder(column: $table.urduName, builder: (column) => column);
+
+  GeneratedColumn<String> get inventoryType => $composableBuilder(
+      column: $table.inventoryType, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> pansariProductVariantsRefs<T extends Object>(
+      Expression<T> Function($$PansariProductVariantsTableAnnotationComposer a)
+          f) {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.productId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$PansariProductsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariProductsTable,
+    PansariProductEntry,
+    $$PansariProductsTableFilterComposer,
+    $$PansariProductsTableOrderingComposer,
+    $$PansariProductsTableAnnotationComposer,
+    $$PansariProductsTableCreateCompanionBuilder,
+    $$PansariProductsTableUpdateCompanionBuilder,
+    (PansariProductEntry, $$PansariProductsTableReferences),
+    PansariProductEntry,
+    PrefetchHooks Function(
+        {bool businessId, bool pansariProductVariantsRefs})> {
+  $$PansariProductsTableTableManager(
+      _$AppDatabase db, $PansariProductsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariProductsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariProductsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariProductsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> brandName = const Value.absent(),
+            Value<String> category = const Value.absent(),
+            Value<String> productName = const Value.absent(),
+            Value<String> urduName = const Value.absent(),
+            Value<String> inventoryType = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariProductsCompanion(
+            id: id,
+            businessId: businessId,
+            brandName: brandName,
+            category: category,
+            productName: productName,
+            urduName: urduName,
+            inventoryType: inventoryType,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String brandName,
+            required String category,
+            required String productName,
+            required String urduName,
+            Value<String> inventoryType = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariProductsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            brandName: brandName,
+            category: category,
+            productName: productName,
+            urduName: urduName,
+            inventoryType: inventoryType,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariProductsTable, PansariProductEntry>(
+                        table),
+                    $$PansariProductsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {businessId = false, pansariProductVariantsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (pansariProductVariantsRefs) db.pansariProductVariants
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable:
+                        $$PansariProductsTableReferences._businessIdTable(db),
+                    referencedColumn: $$PansariProductsTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (pansariProductVariantsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariProductEntry,
+                            $PansariProductsTable,
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariProductsTableReferences
+                            ._pansariProductVariantsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariProductsTableReferences(db, table, p0)
+                                .pansariProductVariantsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'product_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariProductsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariProductsTable,
+    PansariProductEntry,
+    $$PansariProductsTableFilterComposer,
+    $$PansariProductsTableOrderingComposer,
+    $$PansariProductsTableAnnotationComposer,
+    $$PansariProductsTableCreateCompanionBuilder,
+    $$PansariProductsTableUpdateCompanionBuilder,
+    (PansariProductEntry, $$PansariProductsTableReferences),
+    PansariProductEntry,
+    PrefetchHooks Function({bool businessId, bool pansariProductVariantsRefs})>;
+typedef $$PansariProductVariantsTableCreateCompanionBuilder
+    = PansariProductVariantsCompanion Function({
+  required String id,
+  required String productId,
+  required String businessId,
+  required String skuCode,
+  required String variantName,
+  required String sizeLabel,
+  required String unit,
+  Value<String?> barcode,
+  Value<double> cartonPackQty,
+  Value<double> cartonCost,
+  Value<double> purchasePrice,
+  Value<double> salePrice,
+  Value<double> currentStock,
+  Value<double> beginningStock,
+  Value<double> stockReceivedInPeriod,
+  Value<double> minReorderLevel,
+  Value<bool> isSachetFastBar,
+  Value<bool> isKeyStaple,
+  Value<bool> isSpeedDial,
+  Value<int> rowid,
+});
+typedef $$PansariProductVariantsTableUpdateCompanionBuilder
+    = PansariProductVariantsCompanion Function({
+  Value<String> id,
+  Value<String> productId,
+  Value<String> businessId,
+  Value<String> skuCode,
+  Value<String> variantName,
+  Value<String> sizeLabel,
+  Value<String> unit,
+  Value<String?> barcode,
+  Value<double> cartonPackQty,
+  Value<double> cartonCost,
+  Value<double> purchasePrice,
+  Value<double> salePrice,
+  Value<double> currentStock,
+  Value<double> beginningStock,
+  Value<double> stockReceivedInPeriod,
+  Value<double> minReorderLevel,
+  Value<bool> isSachetFastBar,
+  Value<bool> isKeyStaple,
+  Value<bool> isSpeedDial,
+  Value<int> rowid,
+});
+
+final class $$PansariProductVariantsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariProductVariantsTable, PansariVariantEntry> {
+  $$PansariProductVariantsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $PansariProductsTable _productIdTable(_$AppDatabase db) =>
+      db.pansariProducts.createAlias(
+          'pansari_product_variants__product_id__pansari_products__id');
+
+  $$PansariProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<String>('product_id')!;
+
+    final manager =
+        $$PansariProductsTableTableManager($_db, $_db.pansariProducts)
+            .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_product_variants__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$PansariDealsTable, List<PansariDealEntry>>
+      _pansariDealsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+          db.pansariDeals,
+          aliasName: 'pansari_product_variants__id__pansari_deals__variant_id');
+
+  $$PansariDealsTableProcessedTableManager get pansariDealsRefs {
+    final manager = $$PansariDealsTableTableManager($_db, $_db.pansariDeals)
+        .filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_pansariDealsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBundleItemsTable,
+      List<PansariBundleItemEntry>> _pansariBundleItemsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariBundleItems,
+          aliasName:
+              'pansari_product_variants__id__pansari_bundle_items__variant_id');
+
+  $$PansariBundleItemsTableProcessedTableManager get pansariBundleItemsRefs {
+    final manager = $$PansariBundleItemsTableTableManager(
+            $_db, $_db.pansariBundleItems)
+        .filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBundleItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBillItemsTable,
+      List<PansariBillItemEntry>> _pansariBillItemsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariBillItems,
+          aliasName:
+              'pansari_product_variants__id__pansari_bill_items__variant_id');
+
+  $$PansariBillItemsTableProcessedTableManager get pansariBillItemsRefs {
+    final manager = $$PansariBillItemsTableTableManager(
+            $_db, $_db.pansariBillItems)
+        .filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBillItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$PansariBuyListItemsTable,
+      List<PansariBuyListItemEntry>> _pansariBuyListItemsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariBuyListItems,
+          aliasName:
+              'pansari_product_variants__id__pansari_buy_list_items__variant_id');
+
+  $$PansariBuyListItemsTableProcessedTableManager get pansariBuyListItemsRefs {
+    final manager = $$PansariBuyListItemsTableTableManager(
+            $_db, $_db.pansariBuyListItems)
+        .filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBuyListItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PansariProductVariantsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariProductVariantsTable> {
+  $$PansariProductVariantsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get skuCode => $composableBuilder(
+      column: $table.skuCode, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get variantName => $composableBuilder(
+      column: $table.variantName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get sizeLabel => $composableBuilder(
+      column: $table.sizeLabel, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get barcode => $composableBuilder(
+      column: $table.barcode, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get cartonPackQty => $composableBuilder(
+      column: $table.cartonPackQty, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get cartonCost => $composableBuilder(
+      column: $table.cartonCost, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get purchasePrice => $composableBuilder(
+      column: $table.purchasePrice, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get salePrice => $composableBuilder(
+      column: $table.salePrice, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get currentStock => $composableBuilder(
+      column: $table.currentStock, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get beginningStock => $composableBuilder(
+      column: $table.beginningStock,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get stockReceivedInPeriod => $composableBuilder(
+      column: $table.stockReceivedInPeriod,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get minReorderLevel => $composableBuilder(
+      column: $table.minReorderLevel,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isSachetFastBar => $composableBuilder(
+      column: $table.isSachetFastBar,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isKeyStaple => $composableBuilder(
+      column: $table.isKeyStaple, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isSpeedDial => $composableBuilder(
+      column: $table.isSpeedDial, builder: (column) => ColumnFilters(column));
+
+  $$PansariProductsTableFilterComposer get productId {
+    final $$PansariProductsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.productId,
+        referencedTable: $db.pansariProducts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariProductsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariProducts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> pansariDealsRefs(
+      Expression<bool> Function($$PansariDealsTableFilterComposer f) f) {
+    final $$PansariDealsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBundleItemsRefs(
+      Expression<bool> Function($$PansariBundleItemsTableFilterComposer f) f) {
+    final $$PansariBundleItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBundleItems,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundleItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBundleItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBillItemsRefs(
+      Expression<bool> Function($$PansariBillItemsTableFilterComposer f) f) {
+    final $$PansariBillItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBillItems,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBillItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<bool> pansariBuyListItemsRefs(
+      Expression<bool> Function($$PansariBuyListItemsTableFilterComposer f) f) {
+    final $$PansariBuyListItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBuyListItems,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBuyListItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBuyListItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PansariProductVariantsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariProductVariantsTable> {
+  $$PansariProductVariantsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get skuCode => $composableBuilder(
+      column: $table.skuCode, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get variantName => $composableBuilder(
+      column: $table.variantName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get sizeLabel => $composableBuilder(
+      column: $table.sizeLabel, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get barcode => $composableBuilder(
+      column: $table.barcode, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get cartonPackQty => $composableBuilder(
+      column: $table.cartonPackQty,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get cartonCost => $composableBuilder(
+      column: $table.cartonCost, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get purchasePrice => $composableBuilder(
+      column: $table.purchasePrice,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get salePrice => $composableBuilder(
+      column: $table.salePrice, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get currentStock => $composableBuilder(
+      column: $table.currentStock,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get beginningStock => $composableBuilder(
+      column: $table.beginningStock,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get stockReceivedInPeriod => $composableBuilder(
+      column: $table.stockReceivedInPeriod,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get minReorderLevel => $composableBuilder(
+      column: $table.minReorderLevel,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isSachetFastBar => $composableBuilder(
+      column: $table.isSachetFastBar,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isKeyStaple => $composableBuilder(
+      column: $table.isKeyStaple, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isSpeedDial => $composableBuilder(
+      column: $table.isSpeedDial, builder: (column) => ColumnOrderings(column));
+
+  $$PansariProductsTableOrderingComposer get productId {
+    final $$PansariProductsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.productId,
+        referencedTable: $db.pansariProducts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariProductsTableOrderingComposer(
+              $db: $db,
+              $table: $db.pansariProducts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariProductVariantsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariProductVariantsTable> {
+  $$PansariProductVariantsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get skuCode =>
+      $composableBuilder(column: $table.skuCode, builder: (column) => column);
+
+  GeneratedColumn<String> get variantName => $composableBuilder(
+      column: $table.variantName, builder: (column) => column);
+
+  GeneratedColumn<String> get sizeLabel =>
+      $composableBuilder(column: $table.sizeLabel, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get barcode =>
+      $composableBuilder(column: $table.barcode, builder: (column) => column);
+
+  GeneratedColumn<double> get cartonPackQty => $composableBuilder(
+      column: $table.cartonPackQty, builder: (column) => column);
+
+  GeneratedColumn<double> get cartonCost => $composableBuilder(
+      column: $table.cartonCost, builder: (column) => column);
+
+  GeneratedColumn<double> get purchasePrice => $composableBuilder(
+      column: $table.purchasePrice, builder: (column) => column);
+
+  GeneratedColumn<double> get salePrice =>
+      $composableBuilder(column: $table.salePrice, builder: (column) => column);
+
+  GeneratedColumn<double> get currentStock => $composableBuilder(
+      column: $table.currentStock, builder: (column) => column);
+
+  GeneratedColumn<double> get beginningStock => $composableBuilder(
+      column: $table.beginningStock, builder: (column) => column);
+
+  GeneratedColumn<double> get stockReceivedInPeriod => $composableBuilder(
+      column: $table.stockReceivedInPeriod, builder: (column) => column);
+
+  GeneratedColumn<double> get minReorderLevel => $composableBuilder(
+      column: $table.minReorderLevel, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSachetFastBar => $composableBuilder(
+      column: $table.isSachetFastBar, builder: (column) => column);
+
+  GeneratedColumn<bool> get isKeyStaple => $composableBuilder(
+      column: $table.isKeyStaple, builder: (column) => column);
+
+  GeneratedColumn<bool> get isSpeedDial => $composableBuilder(
+      column: $table.isSpeedDial, builder: (column) => column);
+
+  $$PansariProductsTableAnnotationComposer get productId {
+    final $$PansariProductsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.productId,
+        referencedTable: $db.pansariProducts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariProductsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariProducts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> pansariDealsRefs<T extends Object>(
+      Expression<T> Function($$PansariDealsTableAnnotationComposer a) f) {
+    final $$PansariDealsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariDeals,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariDealsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariDeals,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBundleItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBundleItemsTableAnnotationComposer a) f) {
+    final $$PansariBundleItemsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariBundleItems,
+            getReferencedColumn: (t) => t.variantId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariBundleItemsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariBundleItems,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBillItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBillItemsTableAnnotationComposer a) f) {
+    final $$PansariBillItemsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBillItems,
+        getReferencedColumn: (t) => t.variantId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillItemsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBillItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+
+  Expression<T> pansariBuyListItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBuyListItemsTableAnnotationComposer a)
+          f) {
+    final $$PansariBuyListItemsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariBuyListItems,
+            getReferencedColumn: (t) => t.variantId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariBuyListItemsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariBuyListItems,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$PansariProductVariantsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariProductVariantsTable,
+    PansariVariantEntry,
+    $$PansariProductVariantsTableFilterComposer,
+    $$PansariProductVariantsTableOrderingComposer,
+    $$PansariProductVariantsTableAnnotationComposer,
+    $$PansariProductVariantsTableCreateCompanionBuilder,
+    $$PansariProductVariantsTableUpdateCompanionBuilder,
+    (PansariVariantEntry, $$PansariProductVariantsTableReferences),
+    PansariVariantEntry,
+    PrefetchHooks Function(
+        {bool productId,
+        bool businessId,
+        bool pansariDealsRefs,
+        bool pansariBundleItemsRefs,
+        bool pansariBillItemsRefs,
+        bool pansariBuyListItemsRefs})> {
+  $$PansariProductVariantsTableTableManager(
+      _$AppDatabase db, $PansariProductVariantsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariProductVariantsTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariProductVariantsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariProductVariantsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> productId = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> skuCode = const Value.absent(),
+            Value<String> variantName = const Value.absent(),
+            Value<String> sizeLabel = const Value.absent(),
+            Value<String> unit = const Value.absent(),
+            Value<String?> barcode = const Value.absent(),
+            Value<double> cartonPackQty = const Value.absent(),
+            Value<double> cartonCost = const Value.absent(),
+            Value<double> purchasePrice = const Value.absent(),
+            Value<double> salePrice = const Value.absent(),
+            Value<double> currentStock = const Value.absent(),
+            Value<double> beginningStock = const Value.absent(),
+            Value<double> stockReceivedInPeriod = const Value.absent(),
+            Value<double> minReorderLevel = const Value.absent(),
+            Value<bool> isSachetFastBar = const Value.absent(),
+            Value<bool> isKeyStaple = const Value.absent(),
+            Value<bool> isSpeedDial = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariProductVariantsCompanion(
+            id: id,
+            productId: productId,
+            businessId: businessId,
+            skuCode: skuCode,
+            variantName: variantName,
+            sizeLabel: sizeLabel,
+            unit: unit,
+            barcode: barcode,
+            cartonPackQty: cartonPackQty,
+            cartonCost: cartonCost,
+            purchasePrice: purchasePrice,
+            salePrice: salePrice,
+            currentStock: currentStock,
+            beginningStock: beginningStock,
+            stockReceivedInPeriod: stockReceivedInPeriod,
+            minReorderLevel: minReorderLevel,
+            isSachetFastBar: isSachetFastBar,
+            isKeyStaple: isKeyStaple,
+            isSpeedDial: isSpeedDial,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String productId,
+            required String businessId,
+            required String skuCode,
+            required String variantName,
+            required String sizeLabel,
+            required String unit,
+            Value<String?> barcode = const Value.absent(),
+            Value<double> cartonPackQty = const Value.absent(),
+            Value<double> cartonCost = const Value.absent(),
+            Value<double> purchasePrice = const Value.absent(),
+            Value<double> salePrice = const Value.absent(),
+            Value<double> currentStock = const Value.absent(),
+            Value<double> beginningStock = const Value.absent(),
+            Value<double> stockReceivedInPeriod = const Value.absent(),
+            Value<double> minReorderLevel = const Value.absent(),
+            Value<bool> isSachetFastBar = const Value.absent(),
+            Value<bool> isKeyStaple = const Value.absent(),
+            Value<bool> isSpeedDial = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariProductVariantsCompanion.insert(
+            id: id,
+            productId: productId,
+            businessId: businessId,
+            skuCode: skuCode,
+            variantName: variantName,
+            sizeLabel: sizeLabel,
+            unit: unit,
+            barcode: barcode,
+            cartonPackQty: cartonPackQty,
+            cartonCost: cartonCost,
+            purchasePrice: purchasePrice,
+            salePrice: salePrice,
+            currentStock: currentStock,
+            beginningStock: beginningStock,
+            stockReceivedInPeriod: stockReceivedInPeriod,
+            minReorderLevel: minReorderLevel,
+            isSachetFastBar: isSachetFastBar,
+            isKeyStaple: isKeyStaple,
+            isSpeedDial: isSpeedDial,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariProductVariantsTable,
+                        PansariVariantEntry>(table),
+                    $$PansariProductVariantsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {productId = false,
+              businessId = false,
+              pansariDealsRefs = false,
+              pansariBundleItemsRefs = false,
+              pansariBillItemsRefs = false,
+              pansariBuyListItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (pansariDealsRefs) db.pansariDeals,
+                if (pansariBundleItemsRefs) db.pansariBundleItems,
+                if (pansariBillItemsRefs) db.pansariBillItems,
+                if (pansariBuyListItemsRefs) db.pansariBuyListItems
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (productId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.productId,
+                    referencedTable: $$PansariProductVariantsTableReferences
+                        ._productIdTable(db),
+                    referencedColumn: $$PansariProductVariantsTableReferences
+                        ._productIdTable(db)
+                        .id,
+                  ) as T;
+                }
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable: $$PansariProductVariantsTableReferences
+                        ._businessIdTable(db),
+                    referencedColumn: $$PansariProductVariantsTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (pansariDealsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable,
+                            PansariDealEntry,
+                            $PansariDealsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariProductVariantsTableReferences
+                            ._pansariDealsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariProductVariantsTableReferences(
+                                    db, table, p0)
+                                .pansariDealsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'variant_id',
+                        typedResults: items),
+                  if (pansariBundleItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable,
+                            PansariBundleItemEntry,
+                            $PansariBundleItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariProductVariantsTableReferences
+                            ._pansariBundleItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariProductVariantsTableReferences(
+                                    db, table, p0)
+                                .pansariBundleItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'variant_id',
+                        typedResults: items),
+                  if (pansariBillItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable,
+                            PansariBillItemEntry,
+                            $PansariBillItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariProductVariantsTableReferences
+                            ._pansariBillItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariProductVariantsTableReferences(
+                                    db, table, p0)
+                                .pansariBillItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'variant_id',
+                        typedResults: items),
+                  if (pansariBuyListItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariVariantEntry,
+                            $PansariProductVariantsTable,
+                            PansariBuyListItemEntry,
+                            $PansariBuyListItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariProductVariantsTableReferences
+                            ._pansariBuyListItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariProductVariantsTableReferences(
+                                    db, table, p0)
+                                .pansariBuyListItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'variant_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariProductVariantsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $PansariProductVariantsTable,
+        PansariVariantEntry,
+        $$PansariProductVariantsTableFilterComposer,
+        $$PansariProductVariantsTableOrderingComposer,
+        $$PansariProductVariantsTableAnnotationComposer,
+        $$PansariProductVariantsTableCreateCompanionBuilder,
+        $$PansariProductVariantsTableUpdateCompanionBuilder,
+        (PansariVariantEntry, $$PansariProductVariantsTableReferences),
+        PansariVariantEntry,
+        PrefetchHooks Function(
+            {bool productId,
+            bool businessId,
+            bool pansariDealsRefs,
+            bool pansariBundleItemsRefs,
+            bool pansariBillItemsRefs,
+            bool pansariBuyListItemsRefs})>;
+typedef $$PansariDealsTableCreateCompanionBuilder = PansariDealsCompanion
+    Function({
+  required String id,
+  required String businessId,
+  required String variantId,
+  required String dealType,
+  Value<String?> contactId,
+  Value<double> minQuantity,
+  required double dealUnitPrice,
+  Value<double?> dealTotalPrice,
+  required String label,
+  Value<int> rowid,
+});
+typedef $$PansariDealsTableUpdateCompanionBuilder = PansariDealsCompanion
+    Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> variantId,
+  Value<String> dealType,
+  Value<String?> contactId,
+  Value<double> minQuantity,
+  Value<double> dealUnitPrice,
+  Value<double?> dealTotalPrice,
+  Value<String> label,
+  Value<int> rowid,
+});
+
+final class $$PansariDealsTableReferences extends BaseReferences<_$AppDatabase,
+    $PansariDealsTable, PansariDealEntry> {
+  $$PansariDealsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('pansari_deals__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PansariProductVariantsTable _variantIdTable(_$AppDatabase db) => db
+      .pansariProductVariants
+      .createAlias('pansari_deals__variant_id__pansari_product_variants__id');
+
+  $$PansariProductVariantsTableProcessedTableManager get variantId {
+    final $_column = $_itemColumn<String>('variant_id')!;
+
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ContactsTable _contactIdTable(_$AppDatabase db) =>
+      db.contacts.createAlias('pansari_deals__contact_id__contacts__id');
+
+  $$ContactsTableProcessedTableManager? get contactId {
+    final $_column = $_itemColumn<String>('contact_id');
+    if ($_column == null) return null;
+    final manager = $$ContactsTableTableManager($_db, $_db.contacts)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_contactIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariDealsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariDealsTable> {
+  $$PansariDealsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dealType => $composableBuilder(
+      column: $table.dealType, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get minQuantity => $composableBuilder(
+      column: $table.minQuantity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get dealUnitPrice => $composableBuilder(
+      column: $table.dealUnitPrice, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get dealTotalPrice => $composableBuilder(
+      column: $table.dealTotalPrice,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get label => $composableBuilder(
+      column: $table.label, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableFilterComposer get variantId {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+
+  $$ContactsTableFilterComposer get contactId {
+    final $$ContactsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.contactId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableFilterComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDealsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariDealsTable> {
+  $$PansariDealsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dealType => $composableBuilder(
+      column: $table.dealType, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get minQuantity => $composableBuilder(
+      column: $table.minQuantity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get dealUnitPrice => $composableBuilder(
+      column: $table.dealUnitPrice,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get dealTotalPrice => $composableBuilder(
+      column: $table.dealTotalPrice,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get label => $composableBuilder(
+      column: $table.label, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableOrderingComposer get variantId {
+    final $$PansariProductVariantsTableOrderingComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableOrderingComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+
+  $$ContactsTableOrderingComposer get contactId {
+    final $$ContactsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.contactId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableOrderingComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDealsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariDealsTable> {
+  $$PansariDealsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dealType =>
+      $composableBuilder(column: $table.dealType, builder: (column) => column);
+
+  GeneratedColumn<double> get minQuantity => $composableBuilder(
+      column: $table.minQuantity, builder: (column) => column);
+
+  GeneratedColumn<double> get dealUnitPrice => $composableBuilder(
+      column: $table.dealUnitPrice, builder: (column) => column);
+
+  GeneratedColumn<double> get dealTotalPrice => $composableBuilder(
+      column: $table.dealTotalPrice, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableAnnotationComposer get variantId {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+
+  $$ContactsTableAnnotationComposer get contactId {
+    final $$ContactsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.contactId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDealsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariDealsTable,
+    PansariDealEntry,
+    $$PansariDealsTableFilterComposer,
+    $$PansariDealsTableOrderingComposer,
+    $$PansariDealsTableAnnotationComposer,
+    $$PansariDealsTableCreateCompanionBuilder,
+    $$PansariDealsTableUpdateCompanionBuilder,
+    (PansariDealEntry, $$PansariDealsTableReferences),
+    PansariDealEntry,
+    PrefetchHooks Function({bool businessId, bool variantId, bool contactId})> {
+  $$PansariDealsTableTableManager(_$AppDatabase db, $PansariDealsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariDealsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariDealsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariDealsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> variantId = const Value.absent(),
+            Value<String> dealType = const Value.absent(),
+            Value<String?> contactId = const Value.absent(),
+            Value<double> minQuantity = const Value.absent(),
+            Value<double> dealUnitPrice = const Value.absent(),
+            Value<double?> dealTotalPrice = const Value.absent(),
+            Value<String> label = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDealsCompanion(
+            id: id,
+            businessId: businessId,
+            variantId: variantId,
+            dealType: dealType,
+            contactId: contactId,
+            minQuantity: minQuantity,
+            dealUnitPrice: dealUnitPrice,
+            dealTotalPrice: dealTotalPrice,
+            label: label,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String variantId,
+            required String dealType,
+            Value<String?> contactId = const Value.absent(),
+            Value<double> minQuantity = const Value.absent(),
+            required double dealUnitPrice,
+            Value<double?> dealTotalPrice = const Value.absent(),
+            required String label,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDealsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            variantId: variantId,
+            dealType: dealType,
+            contactId: contactId,
+            minQuantity: minQuantity,
+            dealUnitPrice: dealUnitPrice,
+            dealTotalPrice: dealTotalPrice,
+            label: label,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariDealsTable, PansariDealEntry>(table),
+                    $$PansariDealsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {businessId = false, variantId = false, contactId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable:
+                        $$PansariDealsTableReferences._businessIdTable(db),
+                    referencedColumn:
+                        $$PansariDealsTableReferences._businessIdTable(db).id,
+                  ) as T;
+                }
+                if (variantId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.variantId,
+                    referencedTable:
+                        $$PansariDealsTableReferences._variantIdTable(db),
+                    referencedColumn:
+                        $$PansariDealsTableReferences._variantIdTable(db).id,
+                  ) as T;
+                }
+                if (contactId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.contactId,
+                    referencedTable:
+                        $$PansariDealsTableReferences._contactIdTable(db),
+                    referencedColumn:
+                        $$PansariDealsTableReferences._contactIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariDealsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariDealsTable,
+    PansariDealEntry,
+    $$PansariDealsTableFilterComposer,
+    $$PansariDealsTableOrderingComposer,
+    $$PansariDealsTableAnnotationComposer,
+    $$PansariDealsTableCreateCompanionBuilder,
+    $$PansariDealsTableUpdateCompanionBuilder,
+    (PansariDealEntry, $$PansariDealsTableReferences),
+    PansariDealEntry,
+    PrefetchHooks Function({bool businessId, bool variantId, bool contactId})>;
+typedef $$PansariBundlesTableCreateCompanionBuilder = PansariBundlesCompanion
+    Function({
+  required String id,
+  required String businessId,
+  required String bundleName,
+  required String urduName,
+  required double bundlePrice,
+  required double retailTotal,
+  Value<bool> isActive,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariBundlesTableUpdateCompanionBuilder = PansariBundlesCompanion
+    Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> bundleName,
+  Value<String> urduName,
+  Value<double> bundlePrice,
+  Value<double> retailTotal,
+  Value<bool> isActive,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariBundlesTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariBundlesTable, PansariBundleEntry> {
+  $$PansariBundlesTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('pansari_bundles__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$PansariBundleItemsTable,
+      List<PansariBundleItemEntry>> _pansariBundleItemsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.pansariBundleItems,
+          aliasName: 'pansari_bundles__id__pansari_bundle_items__bundle_id');
+
+  $$PansariBundleItemsTableProcessedTableManager get pansariBundleItemsRefs {
+    final manager = $$PansariBundleItemsTableTableManager(
+            $_db, $_db.pansariBundleItems)
+        .filter((f) => f.bundleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBundleItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PansariBundlesTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariBundlesTable> {
+  $$PansariBundlesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get bundleName => $composableBuilder(
+      column: $table.bundleName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get urduName => $composableBuilder(
+      column: $table.urduName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get bundlePrice => $composableBuilder(
+      column: $table.bundlePrice, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get retailTotal => $composableBuilder(
+      column: $table.retailTotal, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+      column: $table.isActive, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> pansariBundleItemsRefs(
+      Expression<bool> Function($$PansariBundleItemsTableFilterComposer f) f) {
+    final $$PansariBundleItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBundleItems,
+        getReferencedColumn: (t) => t.bundleId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundleItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBundleItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PansariBundlesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariBundlesTable> {
+  $$PansariBundlesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get bundleName => $composableBuilder(
+      column: $table.bundleName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get urduName => $composableBuilder(
+      column: $table.urduName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get bundlePrice => $composableBuilder(
+      column: $table.bundlePrice, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get retailTotal => $composableBuilder(
+      column: $table.retailTotal, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+      column: $table.isActive, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariBundlesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariBundlesTable> {
+  $$PansariBundlesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get bundleName => $composableBuilder(
+      column: $table.bundleName, builder: (column) => column);
+
+  GeneratedColumn<String> get urduName =>
+      $composableBuilder(column: $table.urduName, builder: (column) => column);
+
+  GeneratedColumn<double> get bundlePrice => $composableBuilder(
+      column: $table.bundlePrice, builder: (column) => column);
+
+  GeneratedColumn<double> get retailTotal => $composableBuilder(
+      column: $table.retailTotal, builder: (column) => column);
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> pansariBundleItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBundleItemsTableAnnotationComposer a) f) {
+    final $$PansariBundleItemsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.id,
+            referencedTable: $db.pansariBundleItems,
+            getReferencedColumn: (t) => t.bundleId,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariBundleItemsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariBundleItems,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return f(composer);
+  }
+}
+
+class $$PansariBundlesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariBundlesTable,
+    PansariBundleEntry,
+    $$PansariBundlesTableFilterComposer,
+    $$PansariBundlesTableOrderingComposer,
+    $$PansariBundlesTableAnnotationComposer,
+    $$PansariBundlesTableCreateCompanionBuilder,
+    $$PansariBundlesTableUpdateCompanionBuilder,
+    (PansariBundleEntry, $$PansariBundlesTableReferences),
+    PansariBundleEntry,
+    PrefetchHooks Function({bool businessId, bool pansariBundleItemsRefs})> {
+  $$PansariBundlesTableTableManager(
+      _$AppDatabase db, $PansariBundlesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariBundlesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariBundlesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariBundlesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> bundleName = const Value.absent(),
+            Value<String> urduName = const Value.absent(),
+            Value<double> bundlePrice = const Value.absent(),
+            Value<double> retailTotal = const Value.absent(),
+            Value<bool> isActive = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBundlesCompanion(
+            id: id,
+            businessId: businessId,
+            bundleName: bundleName,
+            urduName: urduName,
+            bundlePrice: bundlePrice,
+            retailTotal: retailTotal,
+            isActive: isActive,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String bundleName,
+            required String urduName,
+            required double bundlePrice,
+            required double retailTotal,
+            Value<bool> isActive = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBundlesCompanion.insert(
+            id: id,
+            businessId: businessId,
+            bundleName: bundleName,
+            urduName: urduName,
+            bundlePrice: bundlePrice,
+            retailTotal: retailTotal,
+            isActive: isActive,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariBundlesTable, PansariBundleEntry>(
+                        table),
+                    $$PansariBundlesTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {businessId = false, pansariBundleItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (pansariBundleItemsRefs) db.pansariBundleItems
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable:
+                        $$PansariBundlesTableReferences._businessIdTable(db),
+                    referencedColumn:
+                        $$PansariBundlesTableReferences._businessIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (pansariBundleItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariBundleEntry,
+                            $PansariBundlesTable,
+                            PansariBundleItemEntry,
+                            $PansariBundleItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariBundlesTableReferences
+                            ._pansariBundleItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariBundlesTableReferences(db, table, p0)
+                                .pansariBundleItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'bundle_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariBundlesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariBundlesTable,
+    PansariBundleEntry,
+    $$PansariBundlesTableFilterComposer,
+    $$PansariBundlesTableOrderingComposer,
+    $$PansariBundlesTableAnnotationComposer,
+    $$PansariBundlesTableCreateCompanionBuilder,
+    $$PansariBundlesTableUpdateCompanionBuilder,
+    (PansariBundleEntry, $$PansariBundlesTableReferences),
+    PansariBundleEntry,
+    PrefetchHooks Function({bool businessId, bool pansariBundleItemsRefs})>;
+typedef $$PansariBundleItemsTableCreateCompanionBuilder
+    = PansariBundleItemsCompanion Function({
+  required String id,
+  required String bundleId,
+  required String variantId,
+  required double quantity,
+  Value<int> rowid,
+});
+typedef $$PansariBundleItemsTableUpdateCompanionBuilder
+    = PansariBundleItemsCompanion Function({
+  Value<String> id,
+  Value<String> bundleId,
+  Value<String> variantId,
+  Value<double> quantity,
+  Value<int> rowid,
+});
+
+final class $$PansariBundleItemsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariBundleItemsTable, PansariBundleItemEntry> {
+  $$PansariBundleItemsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $PansariBundlesTable _bundleIdTable(_$AppDatabase db) =>
+      db.pansariBundles
+          .createAlias('pansari_bundle_items__bundle_id__pansari_bundles__id');
+
+  $$PansariBundlesTableProcessedTableManager get bundleId {
+    final $_column = $_itemColumn<String>('bundle_id')!;
+
+    final manager = $$PansariBundlesTableTableManager($_db, $_db.pansariBundles)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_bundleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PansariProductVariantsTable _variantIdTable(_$AppDatabase db) =>
+      db.pansariProductVariants.createAlias(
+          'pansari_bundle_items__variant_id__pansari_product_variants__id');
+
+  $$PansariProductVariantsTableProcessedTableManager get variantId {
+    final $_column = $_itemColumn<String>('variant_id')!;
+
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariBundleItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariBundleItemsTable> {
+  $$PansariBundleItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnFilters(column));
+
+  $$PansariBundlesTableFilterComposer get bundleId {
+    final $$PansariBundlesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bundleId,
+        referencedTable: $db.pansariBundles,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundlesTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBundles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableFilterComposer get variantId {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBundleItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariBundleItemsTable> {
+  $$PansariBundleItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnOrderings(column));
+
+  $$PansariBundlesTableOrderingComposer get bundleId {
+    final $$PansariBundlesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bundleId,
+        referencedTable: $db.pansariBundles,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundlesTableOrderingComposer(
+              $db: $db,
+              $table: $db.pansariBundles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableOrderingComposer get variantId {
+    final $$PansariProductVariantsTableOrderingComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableOrderingComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBundleItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariBundleItemsTable> {
+  $$PansariBundleItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<double> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  $$PansariBundlesTableAnnotationComposer get bundleId {
+    final $$PansariBundlesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.bundleId,
+        referencedTable: $db.pansariBundles,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBundlesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBundles,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableAnnotationComposer get variantId {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBundleItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariBundleItemsTable,
+    PansariBundleItemEntry,
+    $$PansariBundleItemsTableFilterComposer,
+    $$PansariBundleItemsTableOrderingComposer,
+    $$PansariBundleItemsTableAnnotationComposer,
+    $$PansariBundleItemsTableCreateCompanionBuilder,
+    $$PansariBundleItemsTableUpdateCompanionBuilder,
+    (PansariBundleItemEntry, $$PansariBundleItemsTableReferences),
+    PansariBundleItemEntry,
+    PrefetchHooks Function({bool bundleId, bool variantId})> {
+  $$PansariBundleItemsTableTableManager(
+      _$AppDatabase db, $PansariBundleItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariBundleItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariBundleItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariBundleItemsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> bundleId = const Value.absent(),
+            Value<String> variantId = const Value.absent(),
+            Value<double> quantity = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBundleItemsCompanion(
+            id: id,
+            bundleId: bundleId,
+            variantId: variantId,
+            quantity: quantity,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String bundleId,
+            required String variantId,
+            required double quantity,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBundleItemsCompanion.insert(
+            id: id,
+            bundleId: bundleId,
+            variantId: variantId,
+            quantity: quantity,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariBundleItemsTable,
+                        PansariBundleItemEntry>(table),
+                    $$PansariBundleItemsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({bundleId = false, variantId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (bundleId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.bundleId,
+                    referencedTable:
+                        $$PansariBundleItemsTableReferences._bundleIdTable(db),
+                    referencedColumn: $$PansariBundleItemsTableReferences
+                        ._bundleIdTable(db)
+                        .id,
+                  ) as T;
+                }
+                if (variantId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.variantId,
+                    referencedTable:
+                        $$PansariBundleItemsTableReferences._variantIdTable(db),
+                    referencedColumn: $$PansariBundleItemsTableReferences
+                        ._variantIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariBundleItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariBundleItemsTable,
+    PansariBundleItemEntry,
+    $$PansariBundleItemsTableFilterComposer,
+    $$PansariBundleItemsTableOrderingComposer,
+    $$PansariBundleItemsTableAnnotationComposer,
+    $$PansariBundleItemsTableCreateCompanionBuilder,
+    $$PansariBundleItemsTableUpdateCompanionBuilder,
+    (PansariBundleItemEntry, $$PansariBundleItemsTableReferences),
+    PansariBundleItemEntry,
+    PrefetchHooks Function({bool bundleId, bool variantId})>;
+typedef $$PansariBillsTableCreateCompanionBuilder = PansariBillsCompanion
+    Function({
+  required String id,
+  required String businessId,
+  required String billNumber,
+  Value<String?> customerId,
+  Value<String?> customerNote,
+  Value<double> totalAmount,
+  Value<double> totalCost,
+  Value<double> grossProfit,
+  Value<String> paymentStatus,
+  Value<double> cashReceived,
+  Value<double> changeReturned,
+  Value<DateTime> createdAt,
+  Value<DateTime?> settledAt,
+  Value<int> rowid,
+});
+typedef $$PansariBillsTableUpdateCompanionBuilder = PansariBillsCompanion
+    Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> billNumber,
+  Value<String?> customerId,
+  Value<String?> customerNote,
+  Value<double> totalAmount,
+  Value<double> totalCost,
+  Value<double> grossProfit,
+  Value<String> paymentStatus,
+  Value<double> cashReceived,
+  Value<double> changeReturned,
+  Value<DateTime> createdAt,
+  Value<DateTime?> settledAt,
+  Value<int> rowid,
+});
+
+final class $$PansariBillsTableReferences extends BaseReferences<_$AppDatabase,
+    $PansariBillsTable, PansariBillEntry> {
+  $$PansariBillsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) =>
+      db.businesses.createAlias('pansari_bills__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ContactsTable _customerIdTable(_$AppDatabase db) =>
+      db.contacts.createAlias('pansari_bills__customer_id__contacts__id');
+
+  $$ContactsTableProcessedTableManager? get customerId {
+    final $_column = $_itemColumn<String>('customer_id');
+    if ($_column == null) return null;
+    final manager = $$ContactsTableTableManager($_db, $_db.contacts)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_customerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$PansariBillItemsTable, List<PansariBillItemEntry>>
+      _pansariBillItemsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.pansariBillItems,
+              aliasName: 'pansari_bills__id__pansari_bill_items__bill_id');
+
+  $$PansariBillItemsTableProcessedTableManager get pansariBillItemsRefs {
+    final manager =
+        $$PansariBillItemsTableTableManager($_db, $_db.pansariBillItems)
+            .filter((f) => f.billId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache =
+        $_typedResult.readTableOrNull(_pansariBillItemsRefsTable($_db));
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$PansariBillsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariBillsTable> {
+  $$PansariBillsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get billNumber => $composableBuilder(
+      column: $table.billNumber, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get customerNote => $composableBuilder(
+      column: $table.customerNote, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get totalAmount => $composableBuilder(
+      column: $table.totalAmount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get totalCost => $composableBuilder(
+      column: $table.totalCost, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get grossProfit => $composableBuilder(
+      column: $table.grossProfit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get paymentStatus => $composableBuilder(
+      column: $table.paymentStatus, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get cashReceived => $composableBuilder(
+      column: $table.cashReceived, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get changeReturned => $composableBuilder(
+      column: $table.changeReturned,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get settledAt => $composableBuilder(
+      column: $table.settledAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableFilterComposer get customerId {
+    final $$ContactsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.customerId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableFilterComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<bool> pansariBillItemsRefs(
+      Expression<bool> Function($$PansariBillItemsTableFilterComposer f) f) {
+    final $$PansariBillItemsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBillItems,
+        getReferencedColumn: (t) => t.billId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillItemsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBillItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PansariBillsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariBillsTable> {
+  $$PansariBillsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get billNumber => $composableBuilder(
+      column: $table.billNumber, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get customerNote => $composableBuilder(
+      column: $table.customerNote,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get totalAmount => $composableBuilder(
+      column: $table.totalAmount, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get totalCost => $composableBuilder(
+      column: $table.totalCost, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get grossProfit => $composableBuilder(
+      column: $table.grossProfit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get paymentStatus => $composableBuilder(
+      column: $table.paymentStatus,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get cashReceived => $composableBuilder(
+      column: $table.cashReceived,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get changeReturned => $composableBuilder(
+      column: $table.changeReturned,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get settledAt => $composableBuilder(
+      column: $table.settledAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableOrderingComposer get customerId {
+    final $$ContactsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.customerId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableOrderingComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariBillsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariBillsTable> {
+  $$PansariBillsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get billNumber => $composableBuilder(
+      column: $table.billNumber, builder: (column) => column);
+
+  GeneratedColumn<String> get customerNote => $composableBuilder(
+      column: $table.customerNote, builder: (column) => column);
+
+  GeneratedColumn<double> get totalAmount => $composableBuilder(
+      column: $table.totalAmount, builder: (column) => column);
+
+  GeneratedColumn<double> get totalCost =>
+      $composableBuilder(column: $table.totalCost, builder: (column) => column);
+
+  GeneratedColumn<double> get grossProfit => $composableBuilder(
+      column: $table.grossProfit, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentStatus => $composableBuilder(
+      column: $table.paymentStatus, builder: (column) => column);
+
+  GeneratedColumn<double> get cashReceived => $composableBuilder(
+      column: $table.cashReceived, builder: (column) => column);
+
+  GeneratedColumn<double> get changeReturned => $composableBuilder(
+      column: $table.changeReturned, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get settledAt =>
+      $composableBuilder(column: $table.settledAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableAnnotationComposer get customerId {
+    final $$ContactsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.customerId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  Expression<T> pansariBillItemsRefs<T extends Object>(
+      Expression<T> Function($$PansariBillItemsTableAnnotationComposer a) f) {
+    final $$PansariBillItemsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.id,
+        referencedTable: $db.pansariBillItems,
+        getReferencedColumn: (t) => t.billId,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillItemsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBillItems,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return f(composer);
+  }
+}
+
+class $$PansariBillsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariBillsTable,
+    PansariBillEntry,
+    $$PansariBillsTableFilterComposer,
+    $$PansariBillsTableOrderingComposer,
+    $$PansariBillsTableAnnotationComposer,
+    $$PansariBillsTableCreateCompanionBuilder,
+    $$PansariBillsTableUpdateCompanionBuilder,
+    (PansariBillEntry, $$PansariBillsTableReferences),
+    PansariBillEntry,
+    PrefetchHooks Function(
+        {bool businessId, bool customerId, bool pansariBillItemsRefs})> {
+  $$PansariBillsTableTableManager(_$AppDatabase db, $PansariBillsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariBillsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariBillsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariBillsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> billNumber = const Value.absent(),
+            Value<String?> customerId = const Value.absent(),
+            Value<String?> customerNote = const Value.absent(),
+            Value<double> totalAmount = const Value.absent(),
+            Value<double> totalCost = const Value.absent(),
+            Value<double> grossProfit = const Value.absent(),
+            Value<String> paymentStatus = const Value.absent(),
+            Value<double> cashReceived = const Value.absent(),
+            Value<double> changeReturned = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime?> settledAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBillsCompanion(
+            id: id,
+            businessId: businessId,
+            billNumber: billNumber,
+            customerId: customerId,
+            customerNote: customerNote,
+            totalAmount: totalAmount,
+            totalCost: totalCost,
+            grossProfit: grossProfit,
+            paymentStatus: paymentStatus,
+            cashReceived: cashReceived,
+            changeReturned: changeReturned,
+            createdAt: createdAt,
+            settledAt: settledAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String billNumber,
+            Value<String?> customerId = const Value.absent(),
+            Value<String?> customerNote = const Value.absent(),
+            Value<double> totalAmount = const Value.absent(),
+            Value<double> totalCost = const Value.absent(),
+            Value<double> grossProfit = const Value.absent(),
+            Value<String> paymentStatus = const Value.absent(),
+            Value<double> cashReceived = const Value.absent(),
+            Value<double> changeReturned = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<DateTime?> settledAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBillsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            billNumber: billNumber,
+            customerId: customerId,
+            customerNote: customerNote,
+            totalAmount: totalAmount,
+            totalCost: totalCost,
+            grossProfit: grossProfit,
+            paymentStatus: paymentStatus,
+            cashReceived: cashReceived,
+            changeReturned: changeReturned,
+            createdAt: createdAt,
+            settledAt: settledAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariBillsTable, PansariBillEntry>(table),
+                    $$PansariBillsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: (
+              {businessId = false,
+              customerId = false,
+              pansariBillItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (pansariBillItemsRefs) db.pansariBillItems
+              ],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable:
+                        $$PansariBillsTableReferences._businessIdTable(db),
+                    referencedColumn:
+                        $$PansariBillsTableReferences._businessIdTable(db).id,
+                  ) as T;
+                }
+                if (customerId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.customerId,
+                    referencedTable:
+                        $$PansariBillsTableReferences._customerIdTable(db),
+                    referencedColumn:
+                        $$PansariBillsTableReferences._customerIdTable(db).id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (pansariBillItemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                            PansariBillEntry,
+                            $PansariBillsTable,
+                            PansariBillItemEntry,
+                            $PansariBillItemsTable>(
+                        currentTable: table,
+                        referencedTable: $$PansariBillsTableReferences
+                            ._pansariBillItemsRefsTable(db),
+                        managerFromTypedResult: (p0) =>
+                            $$PansariBillsTableReferences(db, table, p0)
+                                .pansariBillItemsRefs,
+                        currentColumn: 'id',
+                        referencedColumn: 'bill_id',
+                        typedResults: items)
+                ];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariBillsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariBillsTable,
+    PansariBillEntry,
+    $$PansariBillsTableFilterComposer,
+    $$PansariBillsTableOrderingComposer,
+    $$PansariBillsTableAnnotationComposer,
+    $$PansariBillsTableCreateCompanionBuilder,
+    $$PansariBillsTableUpdateCompanionBuilder,
+    (PansariBillEntry, $$PansariBillsTableReferences),
+    PansariBillEntry,
+    PrefetchHooks Function(
+        {bool businessId, bool customerId, bool pansariBillItemsRefs})>;
+typedef $$PansariBillItemsTableCreateCompanionBuilder
+    = PansariBillItemsCompanion Function({
+  required String id,
+  required String billId,
+  Value<String?> variantId,
+  required String itemNameSnapshot,
+  required double quantity,
+  required String unitLabel,
+  required double unitCostSnapshot,
+  required double unitPrice,
+  required double lineTotal,
+  required double lineProfit,
+  Value<int> rowid,
+});
+typedef $$PansariBillItemsTableUpdateCompanionBuilder
+    = PansariBillItemsCompanion Function({
+  Value<String> id,
+  Value<String> billId,
+  Value<String?> variantId,
+  Value<String> itemNameSnapshot,
+  Value<double> quantity,
+  Value<String> unitLabel,
+  Value<double> unitCostSnapshot,
+  Value<double> unitPrice,
+  Value<double> lineTotal,
+  Value<double> lineProfit,
+  Value<int> rowid,
+});
+
+final class $$PansariBillItemsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariBillItemsTable, PansariBillItemEntry> {
+  $$PansariBillItemsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $PansariBillsTable _billIdTable(_$AppDatabase db) => db.pansariBills
+      .createAlias('pansari_bill_items__bill_id__pansari_bills__id');
+
+  $$PansariBillsTableProcessedTableManager get billId {
+    final $_column = $_itemColumn<String>('bill_id')!;
+
+    final manager = $$PansariBillsTableTableManager($_db, $_db.pansariBills)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_billIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PansariProductVariantsTable _variantIdTable(_$AppDatabase db) =>
+      db.pansariProductVariants.createAlias(
+          'pansari_bill_items__variant_id__pansari_product_variants__id');
+
+  $$PansariProductVariantsTableProcessedTableManager? get variantId {
+    final $_column = $_itemColumn<String>('variant_id');
+    if ($_column == null) return null;
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariBillItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariBillItemsTable> {
+  $$PansariBillItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get itemNameSnapshot => $composableBuilder(
+      column: $table.itemNameSnapshot,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get unitLabel => $composableBuilder(
+      column: $table.unitLabel, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get unitCostSnapshot => $composableBuilder(
+      column: $table.unitCostSnapshot,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get unitPrice => $composableBuilder(
+      column: $table.unitPrice, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get lineTotal => $composableBuilder(
+      column: $table.lineTotal, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get lineProfit => $composableBuilder(
+      column: $table.lineProfit, builder: (column) => ColumnFilters(column));
+
+  $$PansariBillsTableFilterComposer get billId {
+    final $$PansariBillsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.billId,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableFilterComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableFilterComposer get variantId {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBillItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariBillItemsTable> {
+  $$PansariBillItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get itemNameSnapshot => $composableBuilder(
+      column: $table.itemNameSnapshot,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unitLabel => $composableBuilder(
+      column: $table.unitLabel, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get unitCostSnapshot => $composableBuilder(
+      column: $table.unitCostSnapshot,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get unitPrice => $composableBuilder(
+      column: $table.unitPrice, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get lineTotal => $composableBuilder(
+      column: $table.lineTotal, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get lineProfit => $composableBuilder(
+      column: $table.lineProfit, builder: (column) => ColumnOrderings(column));
+
+  $$PansariBillsTableOrderingComposer get billId {
+    final $$PansariBillsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.billId,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableOrderingComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableOrderingComposer get variantId {
+    final $$PansariProductVariantsTableOrderingComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableOrderingComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBillItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariBillItemsTable> {
+  $$PansariBillItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get itemNameSnapshot => $composableBuilder(
+      column: $table.itemNameSnapshot, builder: (column) => column);
+
+  GeneratedColumn<double> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get unitLabel =>
+      $composableBuilder(column: $table.unitLabel, builder: (column) => column);
+
+  GeneratedColumn<double> get unitCostSnapshot => $composableBuilder(
+      column: $table.unitCostSnapshot, builder: (column) => column);
+
+  GeneratedColumn<double> get unitPrice =>
+      $composableBuilder(column: $table.unitPrice, builder: (column) => column);
+
+  GeneratedColumn<double> get lineTotal =>
+      $composableBuilder(column: $table.lineTotal, builder: (column) => column);
+
+  GeneratedColumn<double> get lineProfit => $composableBuilder(
+      column: $table.lineProfit, builder: (column) => column);
+
+  $$PansariBillsTableAnnotationComposer get billId {
+    final $$PansariBillsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.billId,
+        referencedTable: $db.pansariBills,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$PansariBillsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.pansariBills,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableAnnotationComposer get variantId {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBillItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariBillItemsTable,
+    PansariBillItemEntry,
+    $$PansariBillItemsTableFilterComposer,
+    $$PansariBillItemsTableOrderingComposer,
+    $$PansariBillItemsTableAnnotationComposer,
+    $$PansariBillItemsTableCreateCompanionBuilder,
+    $$PansariBillItemsTableUpdateCompanionBuilder,
+    (PansariBillItemEntry, $$PansariBillItemsTableReferences),
+    PansariBillItemEntry,
+    PrefetchHooks Function({bool billId, bool variantId})> {
+  $$PansariBillItemsTableTableManager(
+      _$AppDatabase db, $PansariBillItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariBillItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariBillItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariBillItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> billId = const Value.absent(),
+            Value<String?> variantId = const Value.absent(),
+            Value<String> itemNameSnapshot = const Value.absent(),
+            Value<double> quantity = const Value.absent(),
+            Value<String> unitLabel = const Value.absent(),
+            Value<double> unitCostSnapshot = const Value.absent(),
+            Value<double> unitPrice = const Value.absent(),
+            Value<double> lineTotal = const Value.absent(),
+            Value<double> lineProfit = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBillItemsCompanion(
+            id: id,
+            billId: billId,
+            variantId: variantId,
+            itemNameSnapshot: itemNameSnapshot,
+            quantity: quantity,
+            unitLabel: unitLabel,
+            unitCostSnapshot: unitCostSnapshot,
+            unitPrice: unitPrice,
+            lineTotal: lineTotal,
+            lineProfit: lineProfit,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String billId,
+            Value<String?> variantId = const Value.absent(),
+            required String itemNameSnapshot,
+            required double quantity,
+            required String unitLabel,
+            required double unitCostSnapshot,
+            required double unitPrice,
+            required double lineTotal,
+            required double lineProfit,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBillItemsCompanion.insert(
+            id: id,
+            billId: billId,
+            variantId: variantId,
+            itemNameSnapshot: itemNameSnapshot,
+            quantity: quantity,
+            unitLabel: unitLabel,
+            unitCostSnapshot: unitCostSnapshot,
+            unitPrice: unitPrice,
+            lineTotal: lineTotal,
+            lineProfit: lineProfit,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariBillItemsTable, PansariBillItemEntry>(
+                        table),
+                    $$PansariBillItemsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({billId = false, variantId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (billId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.billId,
+                    referencedTable:
+                        $$PansariBillItemsTableReferences._billIdTable(db),
+                    referencedColumn:
+                        $$PansariBillItemsTableReferences._billIdTable(db).id,
+                  ) as T;
+                }
+                if (variantId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.variantId,
+                    referencedTable:
+                        $$PansariBillItemsTableReferences._variantIdTable(db),
+                    referencedColumn: $$PansariBillItemsTableReferences
+                        ._variantIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariBillItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariBillItemsTable,
+    PansariBillItemEntry,
+    $$PansariBillItemsTableFilterComposer,
+    $$PansariBillItemsTableOrderingComposer,
+    $$PansariBillItemsTableAnnotationComposer,
+    $$PansariBillItemsTableCreateCompanionBuilder,
+    $$PansariBillItemsTableUpdateCompanionBuilder,
+    (PansariBillItemEntry, $$PansariBillItemsTableReferences),
+    PansariBillItemEntry,
+    PrefetchHooks Function({bool billId, bool variantId})>;
+typedef $$PansariDistributorClaimsTableCreateCompanionBuilder
+    = PansariDistributorClaimsCompanion Function({
+  required String id,
+  required String businessId,
+  required String supplierId,
+  required String invoiceNumber,
+  Value<int> paymentCycleDays,
+  Value<double> deliveryAmount,
+  Value<double> claimAmount,
+  Value<String?> claimNotes,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariDistributorClaimsTableUpdateCompanionBuilder
+    = PansariDistributorClaimsCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> supplierId,
+  Value<String> invoiceNumber,
+  Value<int> paymentCycleDays,
+  Value<double> deliveryAmount,
+  Value<double> claimAmount,
+  Value<String?> claimNotes,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariDistributorClaimsTableReferences extends BaseReferences<
+    _$AppDatabase,
+    $PansariDistributorClaimsTable,
+    PansariDistributorClaimEntry> {
+  $$PansariDistributorClaimsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_distributor_claims__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $ContactsTable _supplierIdTable(_$AppDatabase db) => db.contacts
+      .createAlias('pansari_distributor_claims__supplier_id__contacts__id');
+
+  $$ContactsTableProcessedTableManager get supplierId {
+    final $_column = $_itemColumn<String>('supplier_id')!;
+
+    final manager = $$ContactsTableTableManager($_db, $_db.contacts)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplierIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariDistributorClaimsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariDistributorClaimsTable> {
+  $$PansariDistributorClaimsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get invoiceNumber => $composableBuilder(
+      column: $table.invoiceNumber, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get paymentCycleDays => $composableBuilder(
+      column: $table.paymentCycleDays,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get deliveryAmount => $composableBuilder(
+      column: $table.deliveryAmount,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get claimAmount => $composableBuilder(
+      column: $table.claimAmount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get claimNotes => $composableBuilder(
+      column: $table.claimNotes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableFilterComposer get supplierId {
+    final $$ContactsTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.supplierId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableFilterComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDistributorClaimsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariDistributorClaimsTable> {
+  $$PansariDistributorClaimsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get invoiceNumber => $composableBuilder(
+      column: $table.invoiceNumber,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get paymentCycleDays => $composableBuilder(
+      column: $table.paymentCycleDays,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get deliveryAmount => $composableBuilder(
+      column: $table.deliveryAmount,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get claimAmount => $composableBuilder(
+      column: $table.claimAmount, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get claimNotes => $composableBuilder(
+      column: $table.claimNotes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableOrderingComposer get supplierId {
+    final $$ContactsTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.supplierId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableOrderingComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDistributorClaimsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariDistributorClaimsTable> {
+  $$PansariDistributorClaimsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceNumber => $composableBuilder(
+      column: $table.invoiceNumber, builder: (column) => column);
+
+  GeneratedColumn<int> get paymentCycleDays => $composableBuilder(
+      column: $table.paymentCycleDays, builder: (column) => column);
+
+  GeneratedColumn<double> get deliveryAmount => $composableBuilder(
+      column: $table.deliveryAmount, builder: (column) => column);
+
+  GeneratedColumn<double> get claimAmount => $composableBuilder(
+      column: $table.claimAmount, builder: (column) => column);
+
+  GeneratedColumn<String> get claimNotes => $composableBuilder(
+      column: $table.claimNotes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$ContactsTableAnnotationComposer get supplierId {
+    final $$ContactsTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.supplierId,
+        referencedTable: $db.contacts,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$ContactsTableAnnotationComposer(
+              $db: $db,
+              $table: $db.contacts,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDistributorClaimsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariDistributorClaimsTable,
+    PansariDistributorClaimEntry,
+    $$PansariDistributorClaimsTableFilterComposer,
+    $$PansariDistributorClaimsTableOrderingComposer,
+    $$PansariDistributorClaimsTableAnnotationComposer,
+    $$PansariDistributorClaimsTableCreateCompanionBuilder,
+    $$PansariDistributorClaimsTableUpdateCompanionBuilder,
+    (PansariDistributorClaimEntry, $$PansariDistributorClaimsTableReferences),
+    PansariDistributorClaimEntry,
+    PrefetchHooks Function({bool businessId, bool supplierId})> {
+  $$PansariDistributorClaimsTableTableManager(
+      _$AppDatabase db, $PansariDistributorClaimsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariDistributorClaimsTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariDistributorClaimsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariDistributorClaimsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> supplierId = const Value.absent(),
+            Value<String> invoiceNumber = const Value.absent(),
+            Value<int> paymentCycleDays = const Value.absent(),
+            Value<double> deliveryAmount = const Value.absent(),
+            Value<double> claimAmount = const Value.absent(),
+            Value<String?> claimNotes = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDistributorClaimsCompanion(
+            id: id,
+            businessId: businessId,
+            supplierId: supplierId,
+            invoiceNumber: invoiceNumber,
+            paymentCycleDays: paymentCycleDays,
+            deliveryAmount: deliveryAmount,
+            claimAmount: claimAmount,
+            claimNotes: claimNotes,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String supplierId,
+            required String invoiceNumber,
+            Value<int> paymentCycleDays = const Value.absent(),
+            Value<double> deliveryAmount = const Value.absent(),
+            Value<double> claimAmount = const Value.absent(),
+            Value<String?> claimNotes = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDistributorClaimsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            supplierId: supplierId,
+            invoiceNumber: invoiceNumber,
+            paymentCycleDays: paymentCycleDays,
+            deliveryAmount: deliveryAmount,
+            claimAmount: claimAmount,
+            claimNotes: claimNotes,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariDistributorClaimsTable,
+                        PansariDistributorClaimEntry>(table),
+                    $$PansariDistributorClaimsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({businessId = false, supplierId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable: $$PansariDistributorClaimsTableReferences
+                        ._businessIdTable(db),
+                    referencedColumn: $$PansariDistributorClaimsTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+                if (supplierId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.supplierId,
+                    referencedTable: $$PansariDistributorClaimsTableReferences
+                        ._supplierIdTable(db),
+                    referencedColumn: $$PansariDistributorClaimsTableReferences
+                        ._supplierIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariDistributorClaimsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $PansariDistributorClaimsTable,
+        PansariDistributorClaimEntry,
+        $$PansariDistributorClaimsTableFilterComposer,
+        $$PansariDistributorClaimsTableOrderingComposer,
+        $$PansariDistributorClaimsTableAnnotationComposer,
+        $$PansariDistributorClaimsTableCreateCompanionBuilder,
+        $$PansariDistributorClaimsTableUpdateCompanionBuilder,
+        (
+          PansariDistributorClaimEntry,
+          $$PansariDistributorClaimsTableReferences
+        ),
+        PansariDistributorClaimEntry,
+        PrefetchHooks Function({bool businessId, bool supplierId})>;
+typedef $$PansariBuyListItemsTableCreateCompanionBuilder
+    = PansariBuyListItemsCompanion Function({
+  required String id,
+  required String businessId,
+  Value<String?> variantId,
+  required String itemName,
+  Value<String?> supplierName,
+  required String neededQtyLabel,
+  Value<bool> isOrdered,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariBuyListItemsTableUpdateCompanionBuilder
+    = PansariBuyListItemsCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String?> variantId,
+  Value<String> itemName,
+  Value<String?> supplierName,
+  Value<String> neededQtyLabel,
+  Value<bool> isOrdered,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariBuyListItemsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariBuyListItemsTable, PansariBuyListItemEntry> {
+  $$PansariBuyListItemsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_buy_list_items__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static $PansariProductVariantsTable _variantIdTable(_$AppDatabase db) =>
+      db.pansariProductVariants.createAlias(
+          'pansari_buy_list_items__variant_id__pansari_product_variants__id');
+
+  $$PansariProductVariantsTableProcessedTableManager? get variantId {
+    final $_column = $_itemColumn<String>('variant_id');
+    if ($_column == null) return null;
+    final manager = $$PansariProductVariantsTableTableManager(
+            $_db, $_db.pansariProductVariants)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariBuyListItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariBuyListItemsTable> {
+  $$PansariBuyListItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get itemName => $composableBuilder(
+      column: $table.itemName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get supplierName => $composableBuilder(
+      column: $table.supplierName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get neededQtyLabel => $composableBuilder(
+      column: $table.neededQtyLabel,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isOrdered => $composableBuilder(
+      column: $table.isOrdered, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableFilterComposer get variantId {
+    final $$PansariProductVariantsTableFilterComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableFilterComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBuyListItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariBuyListItemsTable> {
+  $$PansariBuyListItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get itemName => $composableBuilder(
+      column: $table.itemName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get supplierName => $composableBuilder(
+      column: $table.supplierName,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get neededQtyLabel => $composableBuilder(
+      column: $table.neededQtyLabel,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isOrdered => $composableBuilder(
+      column: $table.isOrdered, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableOrderingComposer get variantId {
+    final $$PansariProductVariantsTableOrderingComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableOrderingComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBuyListItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariBuyListItemsTable> {
+  $$PansariBuyListItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get itemName =>
+      $composableBuilder(column: $table.itemName, builder: (column) => column);
+
+  GeneratedColumn<String> get supplierName => $composableBuilder(
+      column: $table.supplierName, builder: (column) => column);
+
+  GeneratedColumn<String> get neededQtyLabel => $composableBuilder(
+      column: $table.neededQtyLabel, builder: (column) => column);
+
+  GeneratedColumn<bool> get isOrdered =>
+      $composableBuilder(column: $table.isOrdered, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+
+  $$PansariProductVariantsTableAnnotationComposer get variantId {
+    final $$PansariProductVariantsTableAnnotationComposer composer =
+        $composerBuilder(
+            composer: this,
+            getCurrentColumn: (t) => t.variantId,
+            referencedTable: $db.pansariProductVariants,
+            getReferencedColumn: (t) => t.id,
+            builder: (joinBuilder,
+                    {$addJoinBuilderToRootComposer,
+                    $removeJoinBuilderFromRootComposer}) =>
+                $$PansariProductVariantsTableAnnotationComposer(
+                  $db: $db,
+                  $table: $db.pansariProductVariants,
+                  $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                  joinBuilder: joinBuilder,
+                  $removeJoinBuilderFromRootComposer:
+                      $removeJoinBuilderFromRootComposer,
+                ));
+    return composer;
+  }
+}
+
+class $$PansariBuyListItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariBuyListItemsTable,
+    PansariBuyListItemEntry,
+    $$PansariBuyListItemsTableFilterComposer,
+    $$PansariBuyListItemsTableOrderingComposer,
+    $$PansariBuyListItemsTableAnnotationComposer,
+    $$PansariBuyListItemsTableCreateCompanionBuilder,
+    $$PansariBuyListItemsTableUpdateCompanionBuilder,
+    (PansariBuyListItemEntry, $$PansariBuyListItemsTableReferences),
+    PansariBuyListItemEntry,
+    PrefetchHooks Function({bool businessId, bool variantId})> {
+  $$PansariBuyListItemsTableTableManager(
+      _$AppDatabase db, $PansariBuyListItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariBuyListItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariBuyListItemsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariBuyListItemsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String?> variantId = const Value.absent(),
+            Value<String> itemName = const Value.absent(),
+            Value<String?> supplierName = const Value.absent(),
+            Value<String> neededQtyLabel = const Value.absent(),
+            Value<bool> isOrdered = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBuyListItemsCompanion(
+            id: id,
+            businessId: businessId,
+            variantId: variantId,
+            itemName: itemName,
+            supplierName: supplierName,
+            neededQtyLabel: neededQtyLabel,
+            isOrdered: isOrdered,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            Value<String?> variantId = const Value.absent(),
+            required String itemName,
+            Value<String?> supplierName = const Value.absent(),
+            required String neededQtyLabel,
+            Value<bool> isOrdered = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariBuyListItemsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            variantId: variantId,
+            itemName: itemName,
+            supplierName: supplierName,
+            neededQtyLabel: neededQtyLabel,
+            isOrdered: isOrdered,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariBuyListItemsTable,
+                        PansariBuyListItemEntry>(table),
+                    $$PansariBuyListItemsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({businessId = false, variantId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable: $$PansariBuyListItemsTableReferences
+                        ._businessIdTable(db),
+                    referencedColumn: $$PansariBuyListItemsTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+                if (variantId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.variantId,
+                    referencedTable: $$PansariBuyListItemsTableReferences
+                        ._variantIdTable(db),
+                    referencedColumn: $$PansariBuyListItemsTableReferences
+                        ._variantIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariBuyListItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariBuyListItemsTable,
+    PansariBuyListItemEntry,
+    $$PansariBuyListItemsTableFilterComposer,
+    $$PansariBuyListItemsTableOrderingComposer,
+    $$PansariBuyListItemsTableAnnotationComposer,
+    $$PansariBuyListItemsTableCreateCompanionBuilder,
+    $$PansariBuyListItemsTableUpdateCompanionBuilder,
+    (PansariBuyListItemEntry, $$PansariBuyListItemsTableReferences),
+    PansariBuyListItemEntry,
+    PrefetchHooks Function({bool businessId, bool variantId})>;
+typedef $$PansariExpensesTableCreateCompanionBuilder = PansariExpensesCompanion
+    Function({
+  required String id,
+  required String businessId,
+  required String category,
+  required String title,
+  required double amount,
+  Value<bool> deductsFromGalla,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariExpensesTableUpdateCompanionBuilder = PansariExpensesCompanion
+    Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> category,
+  Value<String> title,
+  Value<double> amount,
+  Value<bool> deductsFromGalla,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariExpensesTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariExpensesTable, PansariExpenseEntry> {
+  $$PansariExpensesTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_expenses__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariExpensesTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariExpensesTable> {
+  $$PansariExpensesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get deductsFromGalla => $composableBuilder(
+      column: $table.deductsFromGalla,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariExpensesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariExpensesTable> {
+  $$PansariExpensesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title => $composableBuilder(
+      column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+      column: $table.amount, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get deductsFromGalla => $composableBuilder(
+      column: $table.deductsFromGalla,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariExpensesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariExpensesTable> {
+  $$PansariExpensesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<bool> get deductsFromGalla => $composableBuilder(
+      column: $table.deductsFromGalla, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariExpensesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariExpensesTable,
+    PansariExpenseEntry,
+    $$PansariExpensesTableFilterComposer,
+    $$PansariExpensesTableOrderingComposer,
+    $$PansariExpensesTableAnnotationComposer,
+    $$PansariExpensesTableCreateCompanionBuilder,
+    $$PansariExpensesTableUpdateCompanionBuilder,
+    (PansariExpenseEntry, $$PansariExpensesTableReferences),
+    PansariExpenseEntry,
+    PrefetchHooks Function({bool businessId})> {
+  $$PansariExpensesTableTableManager(
+      _$AppDatabase db, $PansariExpensesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariExpensesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariExpensesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariExpensesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> category = const Value.absent(),
+            Value<String> title = const Value.absent(),
+            Value<double> amount = const Value.absent(),
+            Value<bool> deductsFromGalla = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariExpensesCompanion(
+            id: id,
+            businessId: businessId,
+            category: category,
+            title: title,
+            amount: amount,
+            deductsFromGalla: deductsFromGalla,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String category,
+            required String title,
+            required double amount,
+            Value<bool> deductsFromGalla = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariExpensesCompanion.insert(
+            id: id,
+            businessId: businessId,
+            category: category,
+            title: title,
+            amount: amount,
+            deductsFromGalla: deductsFromGalla,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariExpensesTable, PansariExpenseEntry>(
+                        table),
+                    $$PansariExpensesTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable:
+                        $$PansariExpensesTableReferences._businessIdTable(db),
+                    referencedColumn: $$PansariExpensesTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariExpensesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $PansariExpensesTable,
+    PansariExpenseEntry,
+    $$PansariExpensesTableFilterComposer,
+    $$PansariExpensesTableOrderingComposer,
+    $$PansariExpensesTableAnnotationComposer,
+    $$PansariExpensesTableCreateCompanionBuilder,
+    $$PansariExpensesTableUpdateCompanionBuilder,
+    (PansariExpenseEntry, $$PansariExpensesTableReferences),
+    PansariExpenseEntry,
+    PrefetchHooks Function({bool businessId})>;
+typedef $$PansariOverheadConfigTableCreateCompanionBuilder
+    = PansariOverheadConfigCompanion Function({
+  required String id,
+  required String businessId,
+  Value<double> monthlyRent,
+  Value<double> monthlyElectricity,
+  Value<double> monthlyCommitteeAndEquip,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+typedef $$PansariOverheadConfigTableUpdateCompanionBuilder
+    = PansariOverheadConfigCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<double> monthlyRent,
+  Value<double> monthlyElectricity,
+  Value<double> monthlyCommitteeAndEquip,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$PansariOverheadConfigTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariOverheadConfigTable, PansariOverheadConfigEntry> {
+  $$PansariOverheadConfigTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_overhead_config__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariOverheadConfigTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariOverheadConfigTable> {
+  $$PansariOverheadConfigTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get monthlyRent => $composableBuilder(
+      column: $table.monthlyRent, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get monthlyElectricity => $composableBuilder(
+      column: $table.monthlyElectricity,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get monthlyCommitteeAndEquip => $composableBuilder(
+      column: $table.monthlyCommitteeAndEquip,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariOverheadConfigTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariOverheadConfigTable> {
+  $$PansariOverheadConfigTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get monthlyRent => $composableBuilder(
+      column: $table.monthlyRent, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get monthlyElectricity => $composableBuilder(
+      column: $table.monthlyElectricity,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get monthlyCommitteeAndEquip => $composableBuilder(
+      column: $table.monthlyCommitteeAndEquip,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariOverheadConfigTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariOverheadConfigTable> {
+  $$PansariOverheadConfigTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<double> get monthlyRent => $composableBuilder(
+      column: $table.monthlyRent, builder: (column) => column);
+
+  GeneratedColumn<double> get monthlyElectricity => $composableBuilder(
+      column: $table.monthlyElectricity, builder: (column) => column);
+
+  GeneratedColumn<double> get monthlyCommitteeAndEquip => $composableBuilder(
+      column: $table.monthlyCommitteeAndEquip, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariOverheadConfigTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariOverheadConfigTable,
+    PansariOverheadConfigEntry,
+    $$PansariOverheadConfigTableFilterComposer,
+    $$PansariOverheadConfigTableOrderingComposer,
+    $$PansariOverheadConfigTableAnnotationComposer,
+    $$PansariOverheadConfigTableCreateCompanionBuilder,
+    $$PansariOverheadConfigTableUpdateCompanionBuilder,
+    (PansariOverheadConfigEntry, $$PansariOverheadConfigTableReferences),
+    PansariOverheadConfigEntry,
+    PrefetchHooks Function({bool businessId})> {
+  $$PansariOverheadConfigTableTableManager(
+      _$AppDatabase db, $PansariOverheadConfigTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariOverheadConfigTableFilterComposer(
+                  $db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariOverheadConfigTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariOverheadConfigTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<double> monthlyRent = const Value.absent(),
+            Value<double> monthlyElectricity = const Value.absent(),
+            Value<double> monthlyCommitteeAndEquip = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariOverheadConfigCompanion(
+            id: id,
+            businessId: businessId,
+            monthlyRent: monthlyRent,
+            monthlyElectricity: monthlyElectricity,
+            monthlyCommitteeAndEquip: monthlyCommitteeAndEquip,
+            updatedAt: updatedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            Value<double> monthlyRent = const Value.absent(),
+            Value<double> monthlyElectricity = const Value.absent(),
+            Value<double> monthlyCommitteeAndEquip = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariOverheadConfigCompanion.insert(
+            id: id,
+            businessId: businessId,
+            monthlyRent: monthlyRent,
+            monthlyElectricity: monthlyElectricity,
+            monthlyCommitteeAndEquip: monthlyCommitteeAndEquip,
+            updatedAt: updatedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariOverheadConfigTable,
+                        PansariOverheadConfigEntry>(table),
+                    $$PansariOverheadConfigTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable: $$PansariOverheadConfigTableReferences
+                        ._businessIdTable(db),
+                    referencedColumn: $$PansariOverheadConfigTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariOverheadConfigTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $PansariOverheadConfigTable,
+        PansariOverheadConfigEntry,
+        $$PansariOverheadConfigTableFilterComposer,
+        $$PansariOverheadConfigTableOrderingComposer,
+        $$PansariOverheadConfigTableAnnotationComposer,
+        $$PansariOverheadConfigTableCreateCompanionBuilder,
+        $$PansariOverheadConfigTableUpdateCompanionBuilder,
+        (PansariOverheadConfigEntry, $$PansariOverheadConfigTableReferences),
+        PansariOverheadConfigEntry,
+        PrefetchHooks Function({bool businessId})>;
+typedef $$PansariDailyClosingsTableCreateCompanionBuilder
+    = PansariDailyClosingsCompanion Function({
+  required String id,
+  required String businessId,
+  required String dateStr,
+  Value<double> openingGalla,
+  Value<double> closingPhysicalCash,
+  Value<double> expectedCash,
+  Value<double> variance,
+  Value<double> totalSales,
+  Value<double> totalCogs,
+  Value<double> pettyOpEx,
+  Value<double> proratedOverhead,
+  Value<double> netProfit,
+  Value<bool> isLocked,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+typedef $$PansariDailyClosingsTableUpdateCompanionBuilder
+    = PansariDailyClosingsCompanion Function({
+  Value<String> id,
+  Value<String> businessId,
+  Value<String> dateStr,
+  Value<double> openingGalla,
+  Value<double> closingPhysicalCash,
+  Value<double> expectedCash,
+  Value<double> variance,
+  Value<double> totalSales,
+  Value<double> totalCogs,
+  Value<double> pettyOpEx,
+  Value<double> proratedOverhead,
+  Value<double> netProfit,
+  Value<bool> isLocked,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PansariDailyClosingsTableReferences extends BaseReferences<
+    _$AppDatabase, $PansariDailyClosingsTable, PansariDailyClosingEntry> {
+  $$PansariDailyClosingsTableReferences(
+      super.$_db, super.$_table, super.$_typedResult);
+
+  static $BusinessesTable _businessIdTable(_$AppDatabase db) => db.businesses
+      .createAlias('pansari_daily_closings__business_id__businesses__id');
+
+  $$BusinessesTableProcessedTableManager get businessId {
+    final $_column = $_itemColumn<String>('business_id')!;
+
+    final manager = $$BusinessesTableTableManager($_db, $_db.businesses)
+        .filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_businessIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+        manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$PansariDailyClosingsTableFilterComposer
+    extends Composer<_$AppDatabase, $PansariDailyClosingsTable> {
+  $$PansariDailyClosingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dateStr => $composableBuilder(
+      column: $table.dateStr, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get openingGalla => $composableBuilder(
+      column: $table.openingGalla, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get closingPhysicalCash => $composableBuilder(
+      column: $table.closingPhysicalCash,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get expectedCash => $composableBuilder(
+      column: $table.expectedCash, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get variance => $composableBuilder(
+      column: $table.variance, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get totalSales => $composableBuilder(
+      column: $table.totalSales, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get totalCogs => $composableBuilder(
+      column: $table.totalCogs, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get pettyOpEx => $composableBuilder(
+      column: $table.pettyOpEx, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get proratedOverhead => $composableBuilder(
+      column: $table.proratedOverhead,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get netProfit => $composableBuilder(
+      column: $table.netProfit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isLocked => $composableBuilder(
+      column: $table.isLocked, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  $$BusinessesTableFilterComposer get businessId {
+    final $$BusinessesTableFilterComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableFilterComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDailyClosingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PansariDailyClosingsTable> {
+  $$PansariDailyClosingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dateStr => $composableBuilder(
+      column: $table.dateStr, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get openingGalla => $composableBuilder(
+      column: $table.openingGalla,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get closingPhysicalCash => $composableBuilder(
+      column: $table.closingPhysicalCash,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get expectedCash => $composableBuilder(
+      column: $table.expectedCash,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get variance => $composableBuilder(
+      column: $table.variance, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get totalSales => $composableBuilder(
+      column: $table.totalSales, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get totalCogs => $composableBuilder(
+      column: $table.totalCogs, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get pettyOpEx => $composableBuilder(
+      column: $table.pettyOpEx, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get proratedOverhead => $composableBuilder(
+      column: $table.proratedOverhead,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get netProfit => $composableBuilder(
+      column: $table.netProfit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isLocked => $composableBuilder(
+      column: $table.isLocked, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+      column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  $$BusinessesTableOrderingComposer get businessId {
+    final $$BusinessesTableOrderingComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableOrderingComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDailyClosingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PansariDailyClosingsTable> {
+  $$PansariDailyClosingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get dateStr =>
+      $composableBuilder(column: $table.dateStr, builder: (column) => column);
+
+  GeneratedColumn<double> get openingGalla => $composableBuilder(
+      column: $table.openingGalla, builder: (column) => column);
+
+  GeneratedColumn<double> get closingPhysicalCash => $composableBuilder(
+      column: $table.closingPhysicalCash, builder: (column) => column);
+
+  GeneratedColumn<double> get expectedCash => $composableBuilder(
+      column: $table.expectedCash, builder: (column) => column);
+
+  GeneratedColumn<double> get variance =>
+      $composableBuilder(column: $table.variance, builder: (column) => column);
+
+  GeneratedColumn<double> get totalSales => $composableBuilder(
+      column: $table.totalSales, builder: (column) => column);
+
+  GeneratedColumn<double> get totalCogs =>
+      $composableBuilder(column: $table.totalCogs, builder: (column) => column);
+
+  GeneratedColumn<double> get pettyOpEx =>
+      $composableBuilder(column: $table.pettyOpEx, builder: (column) => column);
+
+  GeneratedColumn<double> get proratedOverhead => $composableBuilder(
+      column: $table.proratedOverhead, builder: (column) => column);
+
+  GeneratedColumn<double> get netProfit =>
+      $composableBuilder(column: $table.netProfit, builder: (column) => column);
+
+  GeneratedColumn<bool> get isLocked =>
+      $composableBuilder(column: $table.isLocked, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BusinessesTableAnnotationComposer get businessId {
+    final $$BusinessesTableAnnotationComposer composer = $composerBuilder(
+        composer: this,
+        getCurrentColumn: (t) => t.businessId,
+        referencedTable: $db.businesses,
+        getReferencedColumn: (t) => t.id,
+        builder: (joinBuilder,
+                {$addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer}) =>
+            $$BusinessesTableAnnotationComposer(
+              $db: $db,
+              $table: $db.businesses,
+              $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+              joinBuilder: joinBuilder,
+              $removeJoinBuilderFromRootComposer:
+                  $removeJoinBuilderFromRootComposer,
+            ));
+    return composer;
+  }
+}
+
+class $$PansariDailyClosingsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $PansariDailyClosingsTable,
+    PansariDailyClosingEntry,
+    $$PansariDailyClosingsTableFilterComposer,
+    $$PansariDailyClosingsTableOrderingComposer,
+    $$PansariDailyClosingsTableAnnotationComposer,
+    $$PansariDailyClosingsTableCreateCompanionBuilder,
+    $$PansariDailyClosingsTableUpdateCompanionBuilder,
+    (PansariDailyClosingEntry, $$PansariDailyClosingsTableReferences),
+    PansariDailyClosingEntry,
+    PrefetchHooks Function({bool businessId})> {
+  $$PansariDailyClosingsTableTableManager(
+      _$AppDatabase db, $PansariDailyClosingsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PansariDailyClosingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PansariDailyClosingsTableOrderingComposer(
+                  $db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PansariDailyClosingsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> businessId = const Value.absent(),
+            Value<String> dateStr = const Value.absent(),
+            Value<double> openingGalla = const Value.absent(),
+            Value<double> closingPhysicalCash = const Value.absent(),
+            Value<double> expectedCash = const Value.absent(),
+            Value<double> variance = const Value.absent(),
+            Value<double> totalSales = const Value.absent(),
+            Value<double> totalCogs = const Value.absent(),
+            Value<double> pettyOpEx = const Value.absent(),
+            Value<double> proratedOverhead = const Value.absent(),
+            Value<double> netProfit = const Value.absent(),
+            Value<bool> isLocked = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDailyClosingsCompanion(
+            id: id,
+            businessId: businessId,
+            dateStr: dateStr,
+            openingGalla: openingGalla,
+            closingPhysicalCash: closingPhysicalCash,
+            expectedCash: expectedCash,
+            variance: variance,
+            totalSales: totalSales,
+            totalCogs: totalCogs,
+            pettyOpEx: pettyOpEx,
+            proratedOverhead: proratedOverhead,
+            netProfit: netProfit,
+            isLocked: isLocked,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String businessId,
+            required String dateStr,
+            Value<double> openingGalla = const Value.absent(),
+            Value<double> closingPhysicalCash = const Value.absent(),
+            Value<double> expectedCash = const Value.absent(),
+            Value<double> variance = const Value.absent(),
+            Value<double> totalSales = const Value.absent(),
+            Value<double> totalCogs = const Value.absent(),
+            Value<double> pettyOpEx = const Value.absent(),
+            Value<double> proratedOverhead = const Value.absent(),
+            Value<double> netProfit = const Value.absent(),
+            Value<bool> isLocked = const Value.absent(),
+            Value<DateTime> createdAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              PansariDailyClosingsCompanion.insert(
+            id: id,
+            businessId: businessId,
+            dateStr: dateStr,
+            openingGalla: openingGalla,
+            closingPhysicalCash: closingPhysicalCash,
+            expectedCash: expectedCash,
+            variance: variance,
+            totalSales: totalSales,
+            totalCogs: totalCogs,
+            pettyOpEx: pettyOpEx,
+            proratedOverhead: proratedOverhead,
+            netProfit: netProfit,
+            isLocked: isLocked,
+            createdAt: createdAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (
+                    e.readTable<$PansariDailyClosingsTable,
+                        PansariDailyClosingEntry>(table),
+                    $$PansariDailyClosingsTableReferences(db, table, e)
+                  ))
+              .toList(),
+          prefetchHooksCallback: ({businessId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins: <
+                  T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic>>(state) {
+                if (businessId) {
+                  state = state.withJoin(
+                    currentTable: table,
+                    currentColumn: table.businessId,
+                    referencedTable: $$PansariDailyClosingsTableReferences
+                        ._businessIdTable(db),
+                    referencedColumn: $$PansariDailyClosingsTableReferences
+                        ._businessIdTable(db)
+                        .id,
+                  ) as T;
+                }
+
+                return state;
+              },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ));
+}
+
+typedef $$PansariDailyClosingsTableProcessedTableManager
+    = ProcessedTableManager<
+        _$AppDatabase,
+        $PansariDailyClosingsTable,
+        PansariDailyClosingEntry,
+        $$PansariDailyClosingsTableFilterComposer,
+        $$PansariDailyClosingsTableOrderingComposer,
+        $$PansariDailyClosingsTableAnnotationComposer,
+        $$PansariDailyClosingsTableCreateCompanionBuilder,
+        $$PansariDailyClosingsTableUpdateCompanionBuilder,
+        (PansariDailyClosingEntry, $$PansariDailyClosingsTableReferences),
+        PansariDailyClosingEntry,
+        PrefetchHooks Function({bool businessId})>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -16595,4 +29276,30 @@ class $AppDatabaseManager {
       $$AssetLossLogsTableTableManager(_db, _db.assetLossLogs);
   $$DailyGallaBandiTableTableManager get dailyGallaBandi =>
       $$DailyGallaBandiTableTableManager(_db, _db.dailyGallaBandi);
+  $$PansariProductsTableTableManager get pansariProducts =>
+      $$PansariProductsTableTableManager(_db, _db.pansariProducts);
+  $$PansariProductVariantsTableTableManager get pansariProductVariants =>
+      $$PansariProductVariantsTableTableManager(
+          _db, _db.pansariProductVariants);
+  $$PansariDealsTableTableManager get pansariDeals =>
+      $$PansariDealsTableTableManager(_db, _db.pansariDeals);
+  $$PansariBundlesTableTableManager get pansariBundles =>
+      $$PansariBundlesTableTableManager(_db, _db.pansariBundles);
+  $$PansariBundleItemsTableTableManager get pansariBundleItems =>
+      $$PansariBundleItemsTableTableManager(_db, _db.pansariBundleItems);
+  $$PansariBillsTableTableManager get pansariBills =>
+      $$PansariBillsTableTableManager(_db, _db.pansariBills);
+  $$PansariBillItemsTableTableManager get pansariBillItems =>
+      $$PansariBillItemsTableTableManager(_db, _db.pansariBillItems);
+  $$PansariDistributorClaimsTableTableManager get pansariDistributorClaims =>
+      $$PansariDistributorClaimsTableTableManager(
+          _db, _db.pansariDistributorClaims);
+  $$PansariBuyListItemsTableTableManager get pansariBuyListItems =>
+      $$PansariBuyListItemsTableTableManager(_db, _db.pansariBuyListItems);
+  $$PansariExpensesTableTableManager get pansariExpenses =>
+      $$PansariExpensesTableTableManager(_db, _db.pansariExpenses);
+  $$PansariOverheadConfigTableTableManager get pansariOverheadConfig =>
+      $$PansariOverheadConfigTableTableManager(_db, _db.pansariOverheadConfig);
+  $$PansariDailyClosingsTableTableManager get pansariDailyClosings =>
+      $$PansariDailyClosingsTableTableManager(_db, _db.pansariDailyClosings);
 }

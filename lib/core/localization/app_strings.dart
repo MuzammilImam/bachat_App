@@ -1087,6 +1087,113 @@ class AppStrings {
         'Auto Loss (@ Rs. ${rate.toStringAsFixed(0)}/$unit): Rs. ${loss.toStringAsFixed(0)}',
       );
   static String ingCategorySummaryTitle(AppLanguage lang) => pick(lang, 'کل کیٹیگری حساب (صبح آمد بمقابلہ استعمال)', 'Category Daily Summary (In vs Used)');
+
+  // ==========================================
+  // PANSARI & GROCERY STORE MODULE
+  // ==========================================
+  static String pansariTabPos(AppLanguage lang) => pick(lang, 'کاؤنٹر POS', 'Counter POS');
+  static String pansariTabStockVan(AppLanguage lang) => pick(lang, 'اسٹاک و وین', 'Van & Deals');
+  static String pansariTabKhata(AppLanguage lang) => pick(lang, 'سودا کھاتہ', 'Sauda Khata');
+  static String pansariTabAudit(AppLanguage lang) => pick(lang, 'منڈی و آڈٹ', 'Buy & Audit');
+
+  static String pansariLoadStarterBtn(AppLanguage lang) =>
+      pick(lang, 'پاکستانی اسٹارٹر کیٹلاگ لوڈ کریں', 'Load Pakistani Starter Catalog');
+  static String pansariStarterLoadedMsg(AppLanguage lang) =>
+      pick(lang, 'اسٹارٹر کیٹلاگ لوڈ ہو گیا', 'Pakistani starter catalog loaded');
+  static String pansariSpeedDialTitle(AppLanguage lang) =>
+      pick(lang, 'تیز رفتار آئٹمز (1 ٹیپ)', 'Speed-Dial (1-Tap)');
+  static String pansariSachetBarTitle(AppLanguage lang) =>
+      pick(lang, 'ساشے و لٹکن پٹی', 'Sachet Fast Bar');
+  static String pansariActiveBillTitle(AppLanguage lang) =>
+      pick(lang, 'موجودہ بل', 'Active Bill');
+  static String pansariEmptyCartHint(AppLanguage lang) =>
+      pick(lang, 'اوپر سے آئٹم یا بنڈل منتخب کریں', 'Tap any item, sachet or bundle to bill');
+  static String pansariTotalPayable(AppLanguage lang) =>
+      pick(lang, 'کل بل:', 'Total:');
+  static String pansariCashGivenLabel(AppLanguage lang) =>
+      pick(lang, 'گاہک نے دیے (Rs)', 'Cash Given (Rs)');
+  static String pansariBaqayaLabel(AppLanguage lang, double amt) =>
+      pick(lang, 'بقایا واپس (Baqaya): Rs. ${amt.toStringAsFixed(0)}', 'Change (Baqaya): Rs. ${amt.toStringAsFixed(0)}');
+  static String pansariModeRs(AppLanguage lang) => pick(lang, 'روپے موڈ', 'Rs. Mode');
+  static String pansariModeGrams(AppLanguage lang) => pick(lang, 'گرام', 'Grams');
+  static String pansariModeKg(AppLanguage lang) => pick(lang, 'کلو', 'Kg');
+  static String pansari1PaaoBtn(AppLanguage lang) => pick(lang, '1 پاؤ (250g)', '1 Paao');
+  static String pansari500gBtn(AppLanguage lang) => pick(lang, 'آدھا کلو', '500g');
+  static String pansari1KgBtn(AppLanguage lang) => pick(lang, '1 کلو', '1 Kg');
+  static String pansariEnterBtn(AppLanguage lang) => pick(lang, '+ شامل کریں', '+ ENTER');
+  static String pansariCustomBypassBtn(AppLanguage lang) =>
+      pick(lang, '+ کھلا / متفرق آئٹم', '+ Custom Item');
+  static String pansariToalGuideLabel(AppLanguage lang, double grams) =>
+      pick(lang, '👉 تول گائیڈ: ${grams.toStringAsFixed(0)} گرام', '👉 TOAL GUIDE: ${grams.toStringAsFixed(0)} GRAMS');
+  static String pansariCashBtn(AppLanguage lang) => pick(lang, 'نقد بل', 'Cash');
+  static String pansariUdhaarBtn(AppLanguage lang) => pick(lang, 'سودا کھاتہ', 'Khata / Udhaar');
+  static String pansariHoldBtn(AppLanguage lang) => pick(lang, 'ہولڈ / اگلا گاہک', 'Hold / Park');
+  static String pansariParkedTitle(AppLanguage lang, int count) =>
+      pick(lang, 'روکے گئے بل ($count)', 'Parked Bills ($count)');
+  static String pansariExpenseQuickBtn(AppLanguage lang) =>
+      pick(lang, 'خرچہ گلہ', 'Expense Out');
+  static String pansariBarcodeHint(AppLanguage lang) =>
+      pick(lang, 'نام، اردو یا بارکوڈ تلاش کریں...', 'Search item, brand or barcode...');
+  static String pansariNegativeStockWarn(AppLanguage lang) =>
+      pick(lang, 'تنبیہ: کچھ آئٹم کا اسٹاک صفر/منفی ہے — جلد وین انٹری کریں', 'Low/Negative stock notice — reconcile on next delivery');
+
+  static String pansariVanInwardTitle(AppLanguage lang) =>
+      pick(lang, 'کمپنی وین آمد (برینڈ کے مطابق)', 'Brand-First Delivery Van Inward');
+  static String pansariAddProductBtn(AppLanguage lang) =>
+      pick(lang, '+ نیا آئٹم / ویرینٹ', '+ Add SKU / Product');
+  static String pansariUnpackCtnBtn(AppLanguage lang) =>
+      pick(lang, '+ 1 کارٹن کھولیں', '+ 1 Ctn');
+  static String pansariFreeBonusBtn(AppLanguage lang) =>
+      pick(lang, '+ فری بونس (Rs.0)', '+ Free Bonus');
+  static String pansariDealsTitle(AppLanguage lang) =>
+      pick(lang, 'ہول سیل و خاص گاہک ڈیلز', 'Wholesale & Khas Ghaak Deals');
+  static String pansariAddDealBtn(AppLanguage lang) =>
+      pick(lang, '+ نئی ڈیل', '+ Add Deal');
+  static String pansariBundlesTitle(AppLanguage lang) =>
+      pick(lang, 'بچت راشن بنڈلز', 'Bachat Rashan Bundles');
+  static String pansariAddBundleBtn(AppLanguage lang) =>
+      pick(lang, '+ نیا راشن بنڈل', '+ Add Bundle');
+
+  static String pansariCustomersTab(AppLanguage lang) =>
+      pick(lang, 'گاہک سودا کھاتہ', 'Customer Sauda Khata');
+  static String pansariDistributorsTab(AppLanguage lang) =>
+      pick(lang, 'ڈسٹریبیوٹر و واپسی', 'Distributors & Claims');
+  static String pansariQuickAddCustBtn(AppLanguage lang) =>
+      pick(lang, '+ 3 سیکنڈ نیا گاہک', '+ Quick Add Customer');
+  static String pansariCreditLimitLabel(AppLanguage lang) =>
+      pick(lang, 'ادھار حد (اختیاری Rs)', 'Credit Limit (Optional Rs)');
+  static String pansariStreetLabel(AppLanguage lang) =>
+      pick(lang, 'گلی / مکان نمبر (اختیاری)', 'Street / House Ref (Optional)');
+  static String pansariOverLimitWarn(AppLanguage lang, String name, double bal, double lim) =>
+      pick(
+        lang,
+        '⚠️ خبردار! $name کا ادھار Rs. ${bal.toStringAsFixed(0)} ہو گیا ہے (حد: Rs. ${lim.toStringAsFixed(0)})۔',
+        '⚠️ Over Limit! $name balance is Rs. ${bal.toStringAsFixed(0)} (Limit: Rs. ${lim.toStringAsFixed(0)}).',
+      );
+  static String pansariAgingAll(AppLanguage lang) => pick(lang, 'سب', 'All');
+  static String pansariAging30(AppLanguage lang) => pick(lang, '30+ دن', '30+ Days');
+  static String pansariAging60(AppLanguage lang) => pick(lang, '60+ دن', '60+ Days');
+  static String pansariAging90(AppLanguage lang) => pick(lang, '90+ دن', '90+ Days');
+  static String pansariAgingOverLimit(AppLanguage lang) => pick(lang, 'حد سے زائد', 'Over Limit');
+  static String pansariRecordClaimBtn(AppLanguage lang) =>
+      pick(lang, 'واپسی / ٹوٹ پھوٹ کلیم', 'Log Expiry / Damage Claim');
+  static String pansariWhatsAppRemindBtn(AppLanguage lang) =>
+      pick(lang, 'واٹس ایپ یاددہانی', 'WhatsApp Reminder');
+
+  static String pansariBuyListTitle(AppLanguage lang) =>
+      pick(lang, 'اسمارٹ منڈی / خریداری لسٹ', 'Smart Buy List (Mandi / Van)');
+  static String pansariPeriodicAuditTitle(AppLanguage lang) =>
+      pick(lang, 'دورانیہ اسٹاک آڈٹ (شروع + آمد - باقی)', 'Periodic Stock Audit (Begin + In - Left)');
+  static String pansariClosingAuditTitle(AppLanguage lang) =>
+      pick(lang, 'روزانہ شام کا 3 منٹ آڈٹ', '3-Minute Daily Closing Audit');
+  static String pansariOverheadTitle(AppLanguage lang) =>
+      pick(lang, 'ماہانہ کرایہ و بل (روزانہ تقسیم / 30)', 'Monthly Fixed Costs (Prorated / 30)');
+  static String pansariLockDayBtn(AppLanguage lang) =>
+      pick(lang, 'دکان بند اور دن لاک کریں', 'Close Shop & Lock Day');
+  static String pansariWhatsAppAuditBtn(AppLanguage lang) =>
+      pick(lang, 'واٹس ایپ آڈٹ پرچی', 'WhatsApp Daily Audit Slip');
+  static String pansariWhatsAppOrderBtn(AppLanguage lang) =>
+      pick(lang, 'واٹس ایپ منڈی آرڈر', 'WhatsApp Order');
 }
 
 /// Formatter ensuring pasted/typed Pakistani mobile numbers normalize to clean `03XXXXXXXXX` (max 11 digits).

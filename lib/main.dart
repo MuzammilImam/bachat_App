@@ -14,6 +14,8 @@ import 'features/multi_karobar/presentation/screens/general_karobar_screen.dart'
 import 'features/multi_karobar/presentation/screens/portfolio_dashboard_screen.dart';
 import 'features/chai_hotel/presentation/chai_hotel_provider.dart';
 import 'features/chai_hotel/presentation/screens/chai_hotel_screen.dart';
+import 'features/pansari/presentation/pansari_viewmodel.dart';
+import 'features/pansari/presentation/screens/pansari_screen.dart';
 import 'features/onboarding/presentation/splash_screen.dart';
 import 'features/onboarding/presentation/language_selection_screen.dart';
 import 'features/onboarding/presentation/shop_setup_screen.dart';
@@ -25,6 +27,7 @@ void main() async {
   final database = AppDatabase();
   final karobarProvider = KarobarProvider(database: database);
   final chaiProvider = ChaiHotelProvider(database);
+  final pansariViewModel = PansariViewModel(database);
 
   // Composition Root wiring (keeps all feature modules 100% decoupled)
   karobarProvider.registerSyncModuleMetrics(
@@ -38,6 +41,24 @@ void main() async {
         totalOpEx: expenses,
         bookedNetProfit: chaiProvider.todayGrossProfit - expenses,
         cashInDrawer: chaiProvider.todayCashSales - expenses,
+      );
+    },
+  );
+  karobarProvider.registerSyncModuleMetrics(
+    'GROCERY',
+    (bizId) {
+      if (pansariViewModel.businessId != bizId) return null;
+      final sales = pansariViewModel.todayBilledSales;
+      final gross = sales - pansariViewModel.todayBilledCogs;
+      final opEx = pansariViewModel.todayPettyExpenses +
+          pansariViewModel.todayProratedOverhead;
+      return BusinessLiveMetrics(
+        bookedRevenue: sales,
+        bookedGrossProfit: gross,
+        totalOpEx: opEx,
+        bookedNetProfit: gross - opEx,
+        cashInDrawer:
+            pansariViewModel.todayCashSales - pansariViewModel.todayPettyExpenses,
       );
     },
   );
@@ -62,6 +83,9 @@ void main() async {
         ),
         ChangeNotifierProvider.value(
           value: chaiProvider,
+        ),
+        ChangeNotifierProvider.value(
+          value: pansariViewModel,
         ),
       ],
       child: const BachatApp(),
@@ -198,6 +222,9 @@ class _AppEntryRouterState extends State<AppEntryRouter> {
     final activeType = (karobarProvider.activeBusiness?.businessType ?? '').toUpperCase();
     if (activeType.contains('CHAI')) {
       return const ChaiHotelScreen();
+    }
+    if (activeType.contains('GROCERY') || activeType.contains('PANSARI')) {
+      return const PansariScreen();
     }
     return const GeneralKarobarScreen();
   }

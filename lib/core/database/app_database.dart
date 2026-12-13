@@ -13,6 +13,8 @@ import '../../features/chai_hotel/tables/raw_materials_tables.dart';
 import '../../features/chai_hotel/tables/operating_expenses_tables.dart';
 import '../../features/chai_hotel/tables/fixed_assets_tables.dart';
 import '../../features/chai_hotel/tables/galla_bandi_tables.dart';
+import '../../features/pansari/data/tables/pansari_tables.dart';
+import '../../features/pansari/data/pansari_dao.dart';
 import 'connection/connection.dart' as impl;
 
 part 'app_database.g.dart';
@@ -41,6 +43,20 @@ typedef PortfolioMetricsCalculator = Future<Map<String, double>> Function(String
   HotelFixedAssets,
   AssetLossLogs,
   DailyGallaBandi,
+  PansariProducts,
+  PansariProductVariants,
+  PansariDeals,
+  PansariBundles,
+  PansariBundleItems,
+  PansariBills,
+  PansariBillItems,
+  PansariDistributorClaims,
+  PansariBuyListItems,
+  PansariExpenses,
+  PansariOverheadConfig,
+  PansariDailyClosings,
+], daos: [
+  PansariDao,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e]) : super(e ?? impl.openConnection());
@@ -58,12 +74,28 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
           await m.createAll();
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(pansariProducts);
+            await m.createTable(pansariProductVariants);
+            await m.createTable(pansariDeals);
+            await m.createTable(pansariBundles);
+            await m.createTable(pansariBundleItems);
+            await m.createTable(pansariBills);
+            await m.createTable(pansariBillItems);
+            await m.createTable(pansariDistributorClaims);
+            await m.createTable(pansariBuyListItems);
+            await m.createTable(pansariExpenses);
+            await m.createTable(pansariOverheadConfig);
+            await m.createTable(pansariDailyClosings);
+          }
         },
         beforeOpen: (details) async {
           // Enable foreign keys for complete relational integrity

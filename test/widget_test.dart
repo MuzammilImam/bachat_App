@@ -22,6 +22,8 @@ import 'package:bachat_app/features/chai_hotel/presentation/chai_hotel_provider.
 import 'package:bachat_app/features/chai_hotel/presentation/screens/chai_hotel_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/screens/udhaar_list_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/widgets/overdue_blink_badge.dart';
+import 'package:bachat_app/features/pansari/presentation/pansari_viewmodel.dart';
+import 'package:bachat_app/features/pansari/presentation/screens/pansari_screen.dart';
 import 'package:bachat_app/features/onboarding/presentation/language_selection_screen.dart';
 import 'package:bachat_app/features/onboarding/presentation/shop_setup_screen.dart';
 import 'package:bachat_app/main.dart';
@@ -34,6 +36,7 @@ void main() {
   late AppLanguageProvider langProvider;
   late AppThemeProvider themeProvider;
   late ChaiHotelProvider chaiProvider;
+  late PansariViewModel pansariViewModel;
 
   setUp(() async {
     AppFonts.useSystemFonts = true;
@@ -45,6 +48,7 @@ void main() {
     langProvider = AppLanguageProvider();
     themeProvider = AppThemeProvider();
     chaiProvider = ChaiHotelProvider(db);
+    pansariViewModel = PansariViewModel(db);
     karobarProvider.registerSyncModuleMetrics(
       'CHAI',
       (bizId) {
@@ -71,6 +75,7 @@ void main() {
     AppFonts.useSystemFonts = false;
     karobarProvider.dispose();
     chaiProvider.dispose();
+    pansariViewModel.dispose();
     await db.close();
   });
 
@@ -82,6 +87,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     karobarProvider.dispose();
     chaiProvider.dispose();
+    pansariViewModel.dispose();
     await tester.pump(const Duration(milliseconds: 50));
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
   }
@@ -93,6 +99,7 @@ void main() {
         ChangeNotifierProvider.value(value: langProvider),
         ChangeNotifierProvider.value(value: karobarProvider),
         ChangeNotifierProvider.value(value: chaiProvider),
+        ChangeNotifierProvider.value(value: pansariViewModel),
       ],
       child: MaterialApp(
         home: child,
@@ -116,6 +123,7 @@ void main() {
           ChangeNotifierProvider.value(value: langProvider),
           ChangeNotifierProvider.value(value: karobarProvider),
           ChangeNotifierProvider.value(value: chaiProvider),
+          ChangeNotifierProvider.value(value: pansariViewModel),
         ],
         child: const BachatApp(),
       ),
@@ -471,7 +479,7 @@ void main() {
     await cleanupTestTree(tester);
   });
 
-  testWidgets('7. Category-Aware UI Routing switches dynamically between ChaiHotelScreen and GeneralKarobarScreen',
+  testWidgets('7. Category-Aware UI Routing switches dynamically between ChaiHotelScreen, PansariScreen and GeneralKarobarScreen',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.0;
@@ -482,9 +490,11 @@ void main() {
 
     late final BusinessEntry chaiShop;
     late final BusinessEntry pansariShop;
+    late final BusinessEntry bookShop;
     await tester.runAsync(() async {
       chaiShop = await db.createNewBusiness(name: 'Chai Junction', businessType: 'CHAI_HOTEL');
       pansariShop = await db.createNewBusiness(name: 'Bismillah Pansari', businessType: 'GROCERY_PANSARI');
+      bookShop = await db.createNewBusiness(name: 'Ilmi Bookshop', businessType: 'BOOKSHOP_UNIFORM');
     });
 
     karobarProvider.selectBusiness(chaiShop);
@@ -494,23 +504,36 @@ void main() {
     await tester.pump();
 
     expect(find.byType(ChaiHotelScreen), findsOneWidget);
+    expect(find.byType(PansariScreen), findsNothing);
     expect(find.byType(GeneralKarobarScreen), findsNothing);
 
-    // Switch dynamically to Grocery / Pansari shop -> routes to GeneralKarobarScreen!
+    // Switch dynamically to Grocery / Pansari shop -> routes to PansariScreen!
     karobarProvider.selectBusiness(pansariShop);
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 80)));
     await tester.pump();
 
-    expect(find.byType(GeneralKarobarScreen), findsOneWidget);
+    expect(find.byType(PansariScreen), findsOneWidget);
     expect(find.byType(ChaiHotelScreen), findsNothing);
+    expect(find.byType(GeneralKarobarScreen), findsNothing);
     expect(find.text('Bismillah Pansari'), findsAtLeastNWidgets(1));
 
-    // Navigate to PortfolioDashboardScreen -> shows both shops cleanly
+    // Switch dynamically to Bookshop -> routes to GeneralKarobarScreen!
+    karobarProvider.selectBusiness(bookShop);
+    await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 80)));
+    await tester.pump();
+
+    expect(find.byType(GeneralKarobarScreen), findsOneWidget);
+    expect(find.byType(PansariScreen), findsNothing);
+    expect(find.byType(ChaiHotelScreen), findsNothing);
+    expect(find.text('Ilmi Bookshop'), findsAtLeastNWidgets(1));
+
+    // Navigate to PortfolioDashboardScreen -> shows all shops cleanly
     await tester.pumpWidget(createTestWidget(const PortfolioDashboardScreen()));
     await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 80)));
     await tester.pump();
     expect(find.text('Chai Junction'), findsAtLeastNWidgets(1));
     expect(find.text('Bismillah Pansari'), findsAtLeastNWidgets(1));
+    expect(find.text('Ilmi Bookshop'), findsAtLeastNWidgets(1));
 
     // Unmount widget tree and cancel all provider streams while FakeAsync is still pumping
     await cleanupTestTree(tester);
