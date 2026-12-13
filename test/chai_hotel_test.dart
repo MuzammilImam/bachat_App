@@ -9,6 +9,7 @@ import 'package:bachat_app/core/localization/bilingual_translator.dart';
 import 'package:bachat_app/core/services/share_service.dart';
 import 'package:bachat_app/core/services/voice_input_service.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/chai_hotel_provider.dart';
+import 'package:bachat_app/features/chai_hotel/presentation/widgets/ingredient_unit_helper.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -1370,6 +1371,113 @@ void main() {
       expect(provider.staff.length, 2);
       expect(provider.attendanceHistoryForStaff(ali.id), isEmpty);
       expect(provider.advancesForStaff(ali.id), isEmpty);
+    });
+
+    test('26. Ingredient & Category Soft-Delete Record Preservation + Unit Verification & Egg Carton', () async {
+      final shop = await db.createNewBusiness(
+        name: 'Ingredient Unit Test Chai',
+        businessType: 'CHAI_HOTEL',
+      );
+      provider.init(shop.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+
+      // 1. Unit verification & strict non-numeric string rejection
+      expect(IngredientUnitHelper.tryNormalizeUnit('invalid_text'), isNull);
+      expect(IngredientUnitHelper.isValidUnit('abc'), false);
+      expect(IngredientUnitHelper.tryNormalizeUnit('litre'), 'liters');
+      expect(IngredientUnitHelper.tryNormalizeUnit('peti'), 'carton');
+      expect(IngredientUnitHelper.parseStrictPositiveDouble('abc'), isNull);
+      expect(IngredientUnitHelper.parseStrictPositiveDouble('12kg'), isNull);
+      expect(IngredientUnitHelper.parseStrictPositiveDouble('5.5'), 5.5);
+
+      expect(
+        IngredientUnitHelper.verificationSummary(
+          AppLanguage.english,
+          unit: 'kg',
+          qty: 2,
+          totalCost: 500,
+        ),
+        contains('2 kg = 2000 g'),
+      );
+      expect(
+        IngredientUnitHelper.verificationSummary(
+          AppLanguage.english,
+          unit: 'dozen',
+          qty: 3,
+          totalCost: 1080,
+        ),
+        contains('3 dozen = 36 pcs'),
+      );
+      expect(
+        IngredientUnitHelper.verificationSummary(
+          AppLanguage.english,
+          unit: 'carton',
+          qty: 1,
+          totalCost: 5400,
+          customPackSize: 180,
+        ),
+        contains('1 carton = 180 pcs'),
+      );
+
+      // 2. Add Custom Category + Eggs Carton + Record Purchase & Consumption Expense
+      final customCat = await provider.addCustomIngredientCategory('Omelette Corner');
+      await provider.addRawMaterial(
+        name: 'Eggs',
+        urduName: 'انڈے',
+        unit: 'carton',
+        currentStock: 2.0,
+        pricePerUnit: 5400.0,
+        minThreshold: 1.0,
+      );
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      final eggs = provider.rawMaterials.firstWhere((m) => m.name == 'Eggs');
+      await provider.setMaterialCategory(eggs.id, customCat.id);
+      await provider.setMaterialPackSize(eggs.id, 180);
+      await provider.recordMaterialPurchase(
+        materialId: eggs.id,
+        quantityBought: 1.0,
+        pricePerUnit: 5500.0,
+      );
+      await Future.delayed(const Duration(milliseconds: 40));
+      await provider.recordIngredientClosing(
+        materialId: eggs.id,
+        eveningLeftoverQty: 2.0,
+        logAsExpense: true,
+        materialLabel: 'Eggs',
+      );
+      await Future.delayed(const Duration(milliseconds: 50));
+
+      expect(provider.packSizeForMaterial(eggs.id, eggs.unit), 180);
+      expect(provider.priceHistory.length, 1);
+      expect(provider.auditLogs.length, 1);
+      expect(provider.operatingExpenses.length, 1);
+
+      // 3. Soft-delete Ingredient: hidden from active lists, ALL historical records preserved!
+      await provider.archiveRawMaterial(eggs.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+
+      expect(provider.rawMaterials, isEmpty);
+      expect(provider.archivedRawMaterials.length, 1);
+      expect(provider.materialByIdAny(eggs.id)?.name, 'Eggs');
+      expect(provider.priceHistory.length, 1);
+      expect(provider.auditLogs.length, 1);
+      expect(provider.operatingExpenses.length, 1);
+      expect((provider.todayIngredientExpenseByCategory[customCat.id] ?? 0.0) > 0, true);
+
+      // 4. Delete Category: category chip removed, historical records & expenses still preserved!
+      await provider.deleteIngredientCategory(customCat.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+      expect(provider.ingredientCategories.any((c) => c.id == customCat.id), false);
+      expect(provider.priceHistory.length, 1);
+      expect(provider.operatingExpenses.length, 1);
+      expect((provider.todayIngredientExpenseByCategory[customCat.id] ?? 0.0) > 0, true);
+
+      // 5. Restore archived ingredient cleanly
+      await provider.restoreRawMaterial(eggs.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+      expect(provider.rawMaterials.length, 1);
+      expect(provider.archivedRawMaterials, isEmpty);
     });
   });
 }

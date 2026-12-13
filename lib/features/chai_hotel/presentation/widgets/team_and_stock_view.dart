@@ -14,6 +14,7 @@ import '../chai_hotel_strings.dart';
 import '../screens/staff_attendance_screen.dart';
 import '../screens/staff_detail_screen.dart';
 import '../screens/staff_list_screen.dart';
+import 'ingredient_unit_helper.dart';
 import 'staff_dialogs.dart';
 
 /// Team (Attendance + Peshgi + Settlement), Stock (Low-Stock, Buy List, Inflation, Audit) & Equipment View
@@ -295,6 +296,13 @@ class TeamAndStockView extends StatelessWidget {
                       );
                       final isLow = mat.currentStock <= mat.minThreshold;
                       final inf = inflationMap[mat.id]?.inflationDeltaPct ?? 0.0;
+                      final customPack = provider.packSizeForMaterial(mat.id, mat.unit);
+                      final verifyText = IngredientUnitHelper.verificationSummary(
+                        lang,
+                        unit: mat.unit,
+                        qty: mat.currentStock > 0 ? mat.currentStock : 1.0,
+                        customPackSize: customPack,
+                      );
                       return Container(
                         margin: const EdgeInsets.only(top: 10),
                         padding: const EdgeInsets.all(12),
@@ -343,12 +351,25 @@ class TeamAndStockView extends StatelessWidget {
                                       style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.warmAmber),
                                     ),
                                   ),
+                                IconButton(
+                                  key: Key('stock_delete_${mat.id}'),
+                                  tooltip: ChaiHotelStrings.deleteIngredientBtn(lang),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+                                  icon: const Icon(Icons.delete_outline_rounded, size: 19, color: AppColors.negative),
+                                  onPressed: () => _confirmArchiveMaterial(context, provider, mat, matTitle, lang),
+                                ),
                               ],
                             ),
                             const SizedBox(height: 4),
                             Text(
                               '${mat.currentStock.toStringAsFixed(1)} ${mat.unit} • Rs. ${mat.latestPurchasePrice.toStringAsFixed(0)}/${mat.unit}',
                               style: AppFonts.body(context).copyWith(fontSize: 12),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              verifyText,
+                              style: const TextStyle(fontSize: 10, color: AppColors.info, fontWeight: FontWeight.w600),
                             ),
                             const SizedBox(height: 10),
                             Row(
@@ -438,92 +459,232 @@ class TeamAndStockView extends StatelessWidget {
     }
   }
 
+  Future<void> _confirmArchiveMaterial(
+    BuildContext context,
+    ChaiHotelProvider provider,
+    RawMaterialEntry mat,
+    String title,
+    AppLanguage lang,
+  ) async {
+    final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(ChaiHotelStrings.confirmDeleteIngredientTitle(lang)),
+            content: Text(ChaiHotelStrings.confirmDeleteIngredientBody(lang, title)),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(AppStrings.cancel(lang))),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.negative, foregroundColor: Colors.white),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(ChaiHotelStrings.deleteIngredientBtn(lang)),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed) return;
+    await provider.archiveRawMaterial(mat.id);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(ChaiHotelStrings.ingredientArchivedMsg(lang, title)),
+          backgroundColor: AppColors.warmAmber,
+        ),
+      );
+    }
+  }
+
   void _showAddStockDialog(
     BuildContext context,
     ChaiHotelProvider provider,
     AppLanguage lang,
   ) {
     final nameCtrl = TextEditingController();
-    final unitCtrl = TextEditingController();
     final qtyCtrl = TextEditingController();
-    final minCtrl = TextEditingController();
+    final minCtrl = TextEditingController(text: '2');
     final priceCtrl = TextEditingController();
+    final packSizeCtrl = TextEditingController(text: '180');
+    String selectedUnit = 'kg';
+    String? errorMsg;
 
-    showDialog(
+    showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text(AppStrings.addStockBtn(lang)),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: InputDecoration(
-                  labelText: AppStrings.materialNameLabel(lang),
-                  hintText: AppStrings.materialNameHint(lang),
-                  suffixIcon: VoiceMicSuffixButton(
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setModalState) {
+          final qty = IngredientUnitHelper.parseStrictNonNegativeDouble(qtyCtrl.text) ?? 1.0;
+          final price = IngredientUnitHelper.parseStrictPositiveDouble(priceCtrl.text) ?? 0.0;
+          final packSize = IngredientUnitHelper.parseStrictPositiveInt(packSizeCtrl.text) ??
+              IngredientUnitHelper.defaultPackSizeForUnit(selectedUnit);
+          final verifyLine = IngredientUnitHelper.verificationSummary(
+            lang,
+            unit: selectedUnit,
+            qty: qty > 0 ? qty : 1.0,
+            totalCost: price > 0 ? price * (qty > 0 ? qty : 1.0) : 0.0,
+            customPackSize: packSize,
+          );
+
+          return AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(AppStrings.addStockBtn(lang)),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    key: const Key('stock_name_input'),
                     controller: nameCtrl,
-                    prompt: AppStrings.speakHintLabel(lang),
+                    decoration: InputDecoration(
+                      labelText: AppStrings.materialNameLabel(lang),
+                      hintText: AppStrings.materialNameHint(lang),
+                      suffixIcon: VoiceMicSuffixButton(
+                        controller: nameCtrl,
+                        prompt: AppStrings.speakHintLabel(lang),
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 10),
+                  DropdownButtonFormField<String>(
+                    key: const Key('stock_unit_dropdown'),
+                    initialValue: selectedUnit,
+                    isExpanded: true,
+                    decoration: InputDecoration(labelText: ChaiHotelStrings.unitLabel(lang)),
+                    items: IngredientUnitHelper.supportedUnits
+                        .map(
+                          (u) => DropdownMenuItem(
+                            value: u.code,
+                            child: Text(IngredientUnitHelper.dropdownLabel(lang, u)),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) {
+                        setModalState(() {
+                          selectedUnit = v;
+                          errorMsg = null;
+                        });
+                      }
+                    },
+                  ),
+                  if (selectedUnit == 'carton') ...[
+                    const SizedBox(height: 10),
+                    TextField(
+                      key: const Key('stock_carton_pcs_input'),
+                      controller: packSizeCtrl,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [IngredientUnitHelper.integerInputFormatter],
+                      onChanged: (_) => setModalState(() => errorMsg = null),
+                      decoration: InputDecoration(
+                        labelText: ChaiHotelStrings.piecesPerCartonLabel(lang),
+                        hintText: '180',
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 10),
+                  TextField(
+                    key: const Key('stock_qty_input'),
+                    controller: qtyCtrl,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: [IngredientUnitHelper.decimalInputFormatter],
+                    onChanged: (_) => setModalState(() => errorMsg = null),
+                    decoration: InputDecoration(labelText: AppStrings.currentQtyLabel(lang)),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    key: const Key('stock_min_input'),
+                    controller: minCtrl,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: [IngredientUnitHelper.decimalInputFormatter],
+                    onChanged: (_) => setModalState(() => errorMsg = null),
+                    decoration: InputDecoration(labelText: AppStrings.minThresholdLabel(lang)),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    key: const Key('stock_price_input'),
+                    controller: priceCtrl,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: [IngredientUnitHelper.decimalInputFormatter],
+                    onChanged: (_) => setModalState(() => errorMsg = null),
+                    decoration: InputDecoration(labelText: AppStrings.unitPriceLabel(lang), prefixText: 'Rs. '),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      verifyLine,
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primary),
+                    ),
+                  ),
+                  if (errorMsg != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      errorMsg!,
+                      style: const TextStyle(fontSize: 11, color: AppColors.negative, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ],
               ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: unitCtrl,
-                decoration: InputDecoration(
-                  labelText: AppStrings.unitLabel(lang),
-                  hintText: 'kg',
-                ),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: qtyCtrl,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: AppStrings.currentQtyLabel(lang)),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: minCtrl,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: AppStrings.minThresholdLabel(lang)),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: priceCtrl,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: AppStrings.unitPriceLabel(lang), prefixText: 'Rs. '),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppStrings.cancel(lang))),
+              ElevatedButton(
+                key: const Key('stock_save_btn'),
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
+                onPressed: () async {
+                  final name = nameCtrl.text.trim();
+                  final normUnit = IngredientUnitHelper.tryNormalizeUnit(selectedUnit);
+                  final validQty = IngredientUnitHelper.parseStrictNonNegativeDouble(qtyCtrl.text);
+                  final validMin = IngredientUnitHelper.parseStrictNonNegativeDouble(minCtrl.text);
+                  final validPrice = IngredientUnitHelper.parseStrictNonNegativeDouble(priceCtrl.text);
+                  final validPack = selectedUnit == 'carton'
+                      ? IngredientUnitHelper.parseStrictPositiveInt(packSizeCtrl.text)
+                      : IngredientUnitHelper.defaultPackSizeForUnit(selectedUnit);
+
+                  if (name.isEmpty ||
+                      normUnit == null ||
+                      validQty == null ||
+                      validMin == null ||
+                      validPrice == null ||
+                      validPack == null) {
+                    setModalState(() => errorMsg = ChaiHotelStrings.invalidUnitOrNumberMsg(lang));
+                    return;
+                  }
+                  final enName = BilingualTranslator.toEnglish(name);
+                  await provider.addRawMaterial(
+                    name: enName,
+                    urduName: BilingualTranslator.toUrdu(name),
+                    unit: normUnit,
+                    currentStock: validQty,
+                    pricePerUnit: validPrice,
+                    minThreshold: validMin,
+                  );
+                  if (normUnit == 'carton') {
+                    await Future.delayed(const Duration(milliseconds: 20));
+                    final createdMat = provider.rawMaterials.where((m) => m.name == enName).lastOrNull;
+                    if (createdMat != null) {
+                      await provider.setMaterialPackSize(createdMat.id, validPack);
+                    }
+                  }
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+                child: Text(AppStrings.save(lang)),
               ),
             ],
-          ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppStrings.cancel(lang))),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
-            onPressed: () async {
-              final name = nameCtrl.text.trim();
-              final unit = unitCtrl.text.trim().isNotEmpty ? unitCtrl.text.trim() : 'kg';
-              final qty = double.tryParse(qtyCtrl.text.trim()) ?? 0.0;
-              final minLevel = double.tryParse(minCtrl.text.trim()) ?? 2.0;
-              final price = double.tryParse(priceCtrl.text.trim()) ?? 0.0;
-              if (name.isEmpty || qty < 0) return;
-              await provider.addRawMaterial(
-                name: BilingualTranslator.toEnglish(name),
-                urduName: BilingualTranslator.toUrdu(name),
-                unit: unit,
-                currentStock: qty,
-                pricePerUnit: price,
-                minThreshold: minLevel,
-              );
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            child: Text(AppStrings.save(lang)),
-          ),
-        ],
+          );
+        },
       ),
-    );
+    ).whenComplete(() {
+      nameCtrl.dispose();
+      qtyCtrl.dispose();
+      minCtrl.dispose();
+      priceCtrl.dispose();
+      packSizeCtrl.dispose();
+    });
   }
 
   void _showRestockDialog(
@@ -822,7 +983,7 @@ class TeamAndStockView extends StatelessWidget {
     AppLanguage lang,
     bool isUrdu,
   ) {
-    final matById = {for (final m in provider.rawMaterials) m.id: m};
+    final matById = {for (final m in provider.allRawMaterialsIncludingArchived) m.id: m};
     final entries = provider.priceHistory;
 
     showModalBottomSheet(
@@ -856,7 +1017,11 @@ class TeamAndStockView extends StatelessWidget {
                       itemBuilder: (c, i) {
                         final item = entries[i];
                         final mat = matById[item.materialId];
-                        final matTitle = mat == null ? item.materialId : (isUrdu ? mat.urduName : mat.name);
+                        final isArchived = mat != null && provider.isMaterialArchived(mat.id);
+                        final baseTitle = mat == null ? item.materialId : (isUrdu ? mat.urduName : mat.name);
+                        final matTitle = isArchived
+                            ? '$baseTitle (${ChaiHotelStrings.archivedBadge(lang)})'
+                            : baseTitle;
                         final dateStr = item.purchaseDate.toIso8601String().substring(0, 10);
                         final win = mat == null ? null : provider.inflationWindowFor(mat);
                         return ListTile(

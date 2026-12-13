@@ -24,6 +24,7 @@ import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_attend
 import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_detail_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_list_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/screens/udhaar_list_screen.dart';
+import 'package:bachat_app/features/chai_hotel/presentation/widgets/daily_ingredients_card.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/widgets/overdue_blink_badge.dart';
 import 'package:bachat_app/features/onboarding/presentation/language_selection_screen.dart';
 import 'package:bachat_app/features/onboarding/presentation/shop_setup_screen.dart';
@@ -1533,6 +1534,87 @@ void main() {
     expect(find.byType(StaffListScreen), findsOneWidget);
     expect(find.text('Nadeem'), findsNothing);
     expect(chaiProvider.staff.length, 1);
+
+    await cleanupTestTree(tester);
+  });
+
+  testWidgets('17. Daily Ingredients Egg Carton Preset, Unit Verification, Soft-Delete & Record Preservation UI',
+      (tester) async {
+    await langProvider.setLanguage(AppLanguage.english);
+    late BusinessEntry shop;
+    await tester.runAsync(() async {
+      shop = await db.createNewBusiness(
+        name: 'Egg Carton Test Chai',
+        businessType: 'CHAI_HOTEL',
+      );
+      chaiProvider.init(shop.id);
+      await Future.delayed(const Duration(milliseconds: 40));
+    });
+    karobarProvider.selectBusiness(shop);
+
+    await tester.pumpWidget(
+      createTestWidget(
+        const Scaffold(
+          body: SingleChildScrollView(child: DailyIngredientsCard()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Open Add Ingredient Dialog
+    await tester.tap(find.byKey(const Key('daily_ingredient_add_btn')));
+    await tester.pumpAndSettle();
+
+    // Attempt invalid save without numeric inputs -> rejected with error message
+    await tester.enterText(find.byKey(const Key('ingredient_name_input')), 'Eggs');
+    await tester.tap(find.byKey(const Key('ingredient_save_btn')));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Please enter valid numbers'),
+      findsOneWidget,
+    );
+    expect(chaiProvider.rawMaterials, isEmpty);
+
+    // Select Eggs (Carton) preset -> reveals Pieces per Carton (180) + unit verification text
+    await tester.tap(find.text('Eggs (Carton)'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ingredient_carton_pcs_input')), findsOneWidget);
+    expect(find.textContaining('1 carton = 180 pcs'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('ingredient_qty_input')), '1');
+    await tester.enterText(find.byKey(const Key('ingredient_total_cost_input')), '5400');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ingredient_save_btn')));
+
+    for (int i = 0; i < 10 && chaiProvider.rawMaterials.isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 40)));
+    }
+    await tester.pumpAndSettle();
+
+    expect(chaiProvider.rawMaterials.length, 1);
+    final eggsId = chaiProvider.rawMaterials.first.id;
+    expect(find.textContaining('1 carton = 180 pcs'), findsOneWidget);
+
+    // Soft-delete Eggs ingredient -> removed from active list, preserved in Archived
+    await tester.tap(find.byKey(Key('ingredient_delete_$eggsId')));
+    await tester.pumpAndSettle();
+    expect(find.text('Remove Ingredient?'), findsOneWidget);
+    await tester.tap(find.text('Delete Ingredient'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 4));
+
+    expect(chaiProvider.rawMaterials, isEmpty);
+    expect(chaiProvider.archivedRawMaterials.length, 1);
+    expect(find.byKey(const Key('daily_ingredient_archived_btn')), findsOneWidget);
+
+    // Open Archived sheet and restore Eggs cleanly
+    await tester.tap(find.byKey(const Key('daily_ingredient_archived_btn')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key('restore_archived_$eggsId')));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 4));
+    expect(chaiProvider.rawMaterials.length, 1);
 
     await cleanupTestTree(tester);
   });

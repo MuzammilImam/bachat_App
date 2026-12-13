@@ -285,6 +285,9 @@ class ChaiHotelProvider extends ChangeNotifier {
   List<IngredientCategoryMeta> _customIngredientCategories = [];
   Map<String, String> _materialCategoryMap = {};
   Map<String, IngredientDailyRecord> _ingredientDailyRecords = {};
+  Set<String> _archivedMaterialIds = {};
+  Set<String> _archivedCategoryIds = {};
+  Map<String, int> _materialPackSizes = {};
 
   final Set<String> _selectedCategories = <String>{};
   String _searchQuery = '';
@@ -345,7 +348,30 @@ class ChaiHotelProvider extends ChangeNotifier {
   List<HotelStaffAttendanceEntry> get staffAttendance => _staffAttendance;
   List<HotelStaffAdvanceEntry> get staffAdvances => _staffAdvances;
   bool get autoPresentAttendanceEnabled => _autoPresentAttendanceEnabled;
-  List<RawMaterialEntry> get rawMaterials => _rawMaterials;
+  List<RawMaterialEntry> get allRawMaterialsIncludingArchived => _rawMaterials;
+  List<RawMaterialEntry> get rawMaterials =>
+      _rawMaterials.where((m) => !_archivedMaterialIds.contains(m.id)).toList();
+  List<RawMaterialEntry> get archivedRawMaterials =>
+      _rawMaterials.where((m) => _archivedMaterialIds.contains(m.id)).toList();
+
+  bool isMaterialArchived(String materialId) => _archivedMaterialIds.contains(materialId);
+
+  RawMaterialEntry? materialByIdAny(String materialId) {
+    for (final m in _rawMaterials) {
+      if (m.id == materialId) return m;
+    }
+    return null;
+  }
+
+  int packSizeForMaterial(String materialId, String unit) {
+    final stored = _materialPackSizes[materialId];
+    if (stored != null && stored > 0) return stored;
+    final clean = unit.trim().toLowerCase();
+    if (clean == 'dozen') return 12;
+    if (clean == 'tray') return 30;
+    if (clean == 'carton' || clean == 'crates' || clean == 'crate' || clean == 'peti') return 180;
+    return 1;
+  }
   List<StockAuditLogEntry> get auditLogs => _auditLogs;
   List<PriceHistoryEntry> get priceHistory => _priceHistory;
   List<HotelOperatingExpenseEntry> get operatingExpenses => _operatingExpenses;
@@ -542,7 +568,7 @@ class ChaiHotelProvider extends ChangeNotifier {
 
   /// Low-stock raw materials & Smart Buy List (§5.4)
   List<RawMaterialEntry> get lowStockMaterials =>
-      _rawMaterials.where((m) => m.currentStock <= m.minThreshold).toList();
+      rawMaterials.where((m) => m.currentStock <= m.minThreshold).toList();
 
   List<SmartBuySuggestion> get smartBuyList {
     return lowStockMaterials.map((m) {
@@ -572,7 +598,7 @@ class ChaiHotelProvider extends ChangeNotifier {
   /// Computes Weighted Food Cost Inflation Index & beverage margin erosion alert (§5.5).
   ChaiInflationReport analyzeInflation({required bool isUrdu}) =>
       InflationAnalyzer.analyze(
-        materials: _rawMaterials,
+        materials: rawMaterials,
         priceHistoryDesc: _priceHistory,
         menuItems: _menuItems,
         isUrdu: isUrdu,
@@ -631,6 +657,9 @@ class ChaiHotelProvider extends ChangeNotifier {
     _customIngredientCategories = [];
     _materialCategoryMap = {};
     _ingredientDailyRecords = {};
+    _archivedMaterialIds = {};
+    _archivedCategoryIds = {};
+    _materialPackSizes = {};
 
     _disposeSubscriptions();
     _loadRotiPreference(businessId);
@@ -640,6 +669,7 @@ class ChaiHotelProvider extends ChangeNotifier {
     _loadRecipeSettings(businessId);
     _loadIngredientCategories(businessId);
     _loadIngredientDailyRecords(businessId);
+    _loadArchivedAndPackPrefs(businessId);
 
     _contactsSub = _db.watchContacts().listen((rows) {
       _contacts = rows;
@@ -1855,7 +1885,7 @@ class ChaiHotelProvider extends ChangeNotifier {
     double totalSpoiledLoss = 0.0;
     double totalConsumedCost = 0.0;
 
-    for (final mat in _rawMaterials) {
+    for (final mat in rawMaterials) {
       if (categoryId != 'all' && categoryIdForMaterial(mat.id) != categoryId) continue;
       final rec = dailyRecordForMaterial(mat);
       final rate = rec.ratePerUnit > 0 ? rec.ratePerUnit : mat.latestPurchasePrice;
@@ -2014,11 +2044,88 @@ class ChaiHotelProvider extends ChangeNotifier {
     return loss;
   }
 
-  /// Dynamic list of built-in + owner-created Ingredient Categories
+  /// Dynamic list of active built-in + owner-created Ingredient Categories
   List<IngredientCategoryMeta> get ingredientCategories => [
         ...defaultIngredientCategories,
         ..._customIngredientCategories,
-      ];
+      ].where((c) => !_archivedCategoryIds.contains(c.id)).toList();
+
+  Future<void> _loadArchivedAndPackPrefs(String businessId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final archivedMats = prefs.getStringList('archived_mats_$businessId') ?? const <String>[];
+      final archivedCats = prefs.getStringList('archived_ing_cats_$businessId') ?? const <String>[];
+      final rawPackSizes = prefs.getString('ing_pack_sizes_$businessId');
+      final loadedPacks = <String, int>{};
+      if (rawPackSizes != null && rawPackSizes.isNotEmpty) {
+        final decoded = jsonDecode(rawPackSizes) as Map<String, dynamic>;
+        decoded.forEach((k, v) {
+          final parsed = int.tryParse(v.toString());
+          if (parsed != null && parsed > 0) loadedPacks[k] = parsed;
+        });
+      }
+      if (_isDisposed || _businessId != businessId) return;
+      _archivedMaterialIds = {...archivedMats, ..._archivedMaterialIds};
+      _archivedCategoryIds = {...archivedCats, ..._archivedCategoryIds};
+      _materialPackSizes = {...loadedPacks, ..._materialPackSizes};
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  /// Soft-delete (archive) a raw material / kitchen ingredient from active lists while
+  /// preserving all SQLite purchase history, audit logs, and daily expense records.
+  Future<void> archiveRawMaterial(String materialId) async {
+    _archivedMaterialIds = {..._archivedMaterialIds, materialId};
+    notifyListeners();
+    if (_businessId != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setStringList('archived_mats_${_businessId!}', _archivedMaterialIds.toList());
+      } catch (_) {}
+    }
+  }
+
+  /// Restore an archived raw material back to active lists.
+  Future<void> restoreRawMaterial(String materialId) async {
+    _archivedMaterialIds = _archivedMaterialIds.where((id) => id != materialId).toSet();
+    notifyListeners();
+    if (_businessId != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setStringList('archived_mats_${_businessId!}', _archivedMaterialIds.toList());
+      } catch (_) {}
+    }
+  }
+
+  /// Delete an ingredient category from active chips while preserving all ingredients,
+  /// historical expenses, audits, and price history records.
+  Future<void> deleteIngredientCategory(String categoryId) async {
+    _archivedCategoryIds = {..._archivedCategoryIds, categoryId};
+    _customIngredientCategories = _customIngredientCategories.where((c) => c.id != categoryId).toList();
+    notifyListeners();
+    if (_businessId != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setStringList('archived_ing_cats_${_businessId!}', _archivedCategoryIds.toList());
+        await prefs.setString(
+          'ing_cats_${_businessId!}',
+          jsonEncode(_customIngredientCategories.map((c) => c.toJson()).toList()),
+        );
+      } catch (_) {}
+    }
+  }
+
+  Future<void> setMaterialPackSize(String materialId, int packSize) async {
+    if (packSize <= 0) return;
+    _materialPackSizes = {..._materialPackSizes, materialId: packSize};
+    notifyListeners();
+    if (_businessId != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('ing_pack_sizes_${_businessId!}', jsonEncode(_materialPackSizes));
+      } catch (_) {}
+    }
+  }
 
   /// Resolves the category id assigned to a material (falling back cleanly by name keywords)
   String categoryIdForMaterial(String materialId) {

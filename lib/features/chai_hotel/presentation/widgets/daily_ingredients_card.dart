@@ -9,6 +9,8 @@ import '../../../../core/services/voice_input_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 import '../chai_hotel_provider.dart';
+import '../chai_hotel_strings.dart';
+import 'ingredient_unit_helper.dart';
 
 /// Milk-Style Dynamic Daily Kitchen Ingredients Calculator for Milk & Roti Tab:
 /// - Owner creates custom categories (e.g. Paratha, Omelette, Pakora) to calculate & group expenses
@@ -40,6 +42,151 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
     }
   }
 
+  Future<void> _confirmDeleteCategory(
+    BuildContext context,
+    ChaiHotelProvider provider,
+    IngredientCategoryMeta cat,
+    String catTitle,
+    AppLanguage lang,
+  ) async {
+    final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(ChaiHotelStrings.confirmDeleteCategoryTitle(lang)),
+            content: Text(ChaiHotelStrings.confirmDeleteCategoryBody(lang, catTitle)),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(AppStrings.cancel(lang))),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.negative, foregroundColor: Colors.white),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(ChaiHotelStrings.deleteIngredientBtn(lang).split(' ').first),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed) return;
+    await provider.deleteIngredientCategory(cat.id);
+    if (mounted && _selectedCatId == cat.id) {
+      setState(() => _selectedCatId = 'all');
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(ChaiHotelStrings.categoryDeletedPreservedMsg(lang, catTitle)),
+          backgroundColor: AppColors.warmAmber,
+        ),
+      );
+    }
+  }
+
+  Future<void> _confirmArchiveIngredient(
+    BuildContext context,
+    ChaiHotelProvider provider,
+    RawMaterialEntry mat,
+    String title,
+    AppLanguage lang,
+  ) async {
+    final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            title: Text(ChaiHotelStrings.confirmDeleteIngredientTitle(lang)),
+            content: Text(ChaiHotelStrings.confirmDeleteIngredientBody(lang, title)),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(AppStrings.cancel(lang))),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.negative, foregroundColor: Colors.white),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(ChaiHotelStrings.deleteIngredientBtn(lang)),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed) return;
+    await provider.archiveRawMaterial(mat.id);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(ChaiHotelStrings.ingredientArchivedMsg(lang, title)),
+          backgroundColor: AppColors.warmAmber,
+        ),
+      );
+    }
+  }
+
+  void _showArchivedIngredientsSheet(
+    BuildContext context,
+    ChaiHotelProvider provider,
+    AppLanguage lang,
+    bool isUrdu,
+  ) {
+    final archived = provider.archivedRawMaterials;
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: AppColors.surfaceCard,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              ChaiHotelStrings.archivedHistoryBtn(lang, archived.length),
+              style: AppFonts.headline(context).copyWith(fontSize: 18),
+            ),
+            const Divider(),
+            if (archived.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(AppStrings.ingredientNoItemsYet(lang), textAlign: TextAlign.center),
+              )
+            else
+              Flexible(
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: archived.length,
+                  separatorBuilder: (_, __) => const Divider(),
+                  itemBuilder: (_, idx) {
+                    final mat = archived[idx];
+                    final name = BilingualTranslator.display(en: mat.name, ur: mat.urduName, isUrdu: isUrdu);
+                    final rec = provider.dailyRecordForMaterial(mat);
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(name, style: AppFonts.title(context, weight: FontWeight.bold).copyWith(fontSize: 14)),
+                      subtitle: Text(
+                        '${mat.unit} • Rs. ${mat.latestPurchasePrice.toStringAsFixed(0)}/${mat.unit}'
+                        '${rec.morningInCost > 0 ? ' • Today In: Rs. ${rec.morningInCost.toStringAsFixed(0)}' : ''}',
+                      ),
+                      trailing: TextButton(
+                        key: Key('restore_archived_${mat.id}'),
+                        onPressed: () async {
+                          await provider.restoreRawMaterial(mat.id);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(ChaiHotelStrings.restoredMsg(lang, name)),
+                                backgroundColor: AppColors.positive,
+                              ),
+                            );
+                          }
+                        },
+                        child: Text(ChaiHotelStrings.restoreBtn(lang)),
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<ChaiHotelProvider>();
@@ -48,17 +195,20 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
     final isUrdu = langProvider.isUrdu;
 
     final categories = provider.ingredientCategories;
+    final activeCatId = (_selectedCatId == 'all' || categories.any((c) => c.id == _selectedCatId))
+        ? _selectedCatId
+        : 'all';
     final catById = {for (final c in categories) c.id: c};
     final catExpenses = provider.todayIngredientExpenseByCategory;
     final totalAllExpense = catExpenses.values.fold<double>(0.0, (s, v) => s + v);
 
-    final filteredMaterials = _selectedCatId == 'all'
+    final filteredMaterials = activeCatId == 'all'
         ? provider.rawMaterials
         : provider.rawMaterials
-            .where((m) => provider.categoryIdForMaterial(m.id) == _selectedCatId)
+            .where((m) => provider.categoryIdForMaterial(m.id) == activeCatId)
             .toList();
 
-    final summary = provider.getCategoryDailySummary(_selectedCatId);
+    final summary = provider.getCategoryDailySummary(activeCatId);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -140,8 +290,8 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
                     isUrdu: isUrdu,
                   );
                   final catCost = catExpenses[cat.id] ?? 0.0;
-                  final isSel = _selectedCatId == cat.id;
-                  return ChoiceChip(
+                  final isSel = activeCatId == cat.id;
+                  return InputChip(
                     key: Key('ing_cat_chip_${cat.id}'),
                     label: Text(
                       catCost > 0 ? '$catTitle (Rs. ${catCost.toStringAsFixed(0)})' : catTitle,
@@ -154,6 +304,15 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
                     selected: isSel,
                     selectedColor: AppColors.primary,
                     backgroundColor: AppColors.surfaceBackground,
+                    showCheckmark: false,
+                    deleteIcon: Icon(
+                      Icons.close_rounded,
+                      size: 14,
+                      color: isSel ? Colors.white : AppColors.textSecondary,
+                    ),
+                    onDeleted: cat.isCustom
+                        ? () => _confirmDeleteCategory(context, provider, cat, catTitle, lang)
+                        : null,
                     onSelected: (_) => setState(() => _selectedCatId = cat.id),
                   );
                 }),
@@ -166,6 +325,16 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
                   ),
                   onPressed: () => _showAddCategoryDialog(context, provider, lang),
                 ),
+                if (provider.archivedRawMaterials.isNotEmpty)
+                  ActionChip(
+                    key: const Key('daily_ingredient_archived_btn'),
+                    backgroundColor: AppColors.warmAmberLight,
+                    label: Text(
+                      ChaiHotelStrings.archivedHistoryBtn(lang, provider.archivedRawMaterials.length),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warmAmber),
+                    ),
+                    onPressed: () => _showArchivedIngredientsSheet(context, provider, lang, isUrdu),
+                  ),
               ],
             ),
             if (filteredMaterials.isNotEmpty) ...[
@@ -234,6 +403,14 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
 
                 final rec = provider.dailyRecordForMaterial(mat);
                 final rate = rec.ratePerUnit > 0 ? rec.ratePerUnit : mat.latestPurchasePrice;
+                final customPack = provider.packSizeForMaterial(mat.id, mat.unit);
+                final verifyQty = rec.morningInQty > 0 ? rec.morningInQty : mat.currentStock;
+                final verifyLine = IngredientUnitHelper.verificationSummary(
+                  lang,
+                  unit: mat.unit,
+                  qty: verifyQty,
+                  customPackSize: customPack,
+                );
 
                 return Container(
                   margin: const EdgeInsets.only(bottom: 10),
@@ -261,6 +438,10 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
                                     matCatLabel,
                                     style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
                                   ),
+                                Text(
+                                  verifyLine,
+                                  style: const TextStyle(fontSize: 10, color: AppColors.info, fontWeight: FontWeight.w600),
+                                ),
                               ],
                             ),
                           ),
@@ -280,6 +461,14 @@ class _DailyIngredientsCardState extends State<DailyIngredientsCard> {
                                 ),
                               ),
                             ),
+                          IconButton(
+                            key: Key('ingredient_delete_${mat.id}'),
+                            tooltip: ChaiHotelStrings.deleteIngredientBtn(lang),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
+                            icon: const Icon(Icons.delete_outline_rounded, size: 19, color: AppColors.negative),
+                            onPressed: () => _confirmArchiveIngredient(context, provider, mat, title, lang),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -535,9 +724,11 @@ class _AddDailyIngredientDialog extends StatefulWidget {
 
 class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
   final _nameCtrl = TextEditingController();
-  final _unitCtrl = TextEditingController(text: 'kg');
   final _qtyCtrl = TextEditingController();
   final _totalPriceCtrl = TextEditingController();
+  final _packSizeCtrl = TextEditingController(text: '180');
+  String _selectedUnit = 'kg';
+  String? _validationError;
   late String _categoryId;
 
   @override
@@ -549,17 +740,21 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
   @override
   void dispose() {
     _nameCtrl.dispose();
-    _unitCtrl.dispose();
     _qtyCtrl.dispose();
     _totalPriceCtrl.dispose();
+    _packSizeCtrl.dispose();
     super.dispose();
   }
 
-  void _applyPreset(String name, String unit, String catId) {
+  void _applyPreset(String name, String unit, String catId, {int? packSize}) {
     setState(() {
       _nameCtrl.text = name;
-      _unitCtrl.text = unit;
+      _selectedUnit = IngredientUnitHelper.tryNormalizeUnit(unit) ?? 'kg';
       _categoryId = catId;
+      if (packSize != null) {
+        _packSizeCtrl.text = packSize.toString();
+      }
+      _validationError = null;
     });
   }
 
@@ -573,9 +768,17 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
       _categoryId = categories.first.id;
     }
 
-    final qty = double.tryParse(_qtyCtrl.text.trim()) ?? 0.0;
-    final totalCost = double.tryParse(_totalPriceCtrl.text.trim()) ?? 0.0;
-    final unitRate = qty > 0 && totalCost > 0 ? totalCost / qty : 0.0;
+    final qty = IngredientUnitHelper.parseStrictPositiveDouble(_qtyCtrl.text) ?? 0.0;
+    final totalCost = IngredientUnitHelper.parseStrictPositiveDouble(_totalPriceCtrl.text) ?? 0.0;
+    final packSize = IngredientUnitHelper.parseStrictPositiveInt(_packSizeCtrl.text) ??
+        IngredientUnitHelper.defaultPackSizeForUnit(_selectedUnit);
+    final verifySummary = IngredientUnitHelper.verificationSummary(
+      lang,
+      unit: _selectedUnit,
+      qty: qty > 0 ? qty : 1.0,
+      totalCost: qty > 0 && totalCost > 0 ? totalCost : 0.0,
+      customPackSize: packSize,
+    );
 
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -610,12 +813,21 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
                   label: Text(AppStrings.sugarPreset(lang), style: const TextStyle(fontSize: 11)),
                   onPressed: () => _applyPreset(AppStrings.sugarPreset(lang), 'kg', 'tea_making'),
                 ),
+                ActionChip(
+                  label: Text(ChaiHotelStrings.eggsDozenPreset(lang), style: const TextStyle(fontSize: 11)),
+                  onPressed: () => _applyPreset(ChaiHotelStrings.eggsDozenPreset(lang), 'dozen', 'salan_kitchen'),
+                ),
+                ActionChip(
+                  label: Text(ChaiHotelStrings.eggsCartonPreset(lang), style: const TextStyle(fontSize: 11)),
+                  onPressed: () =>
+                      _applyPreset(ChaiHotelStrings.eggsCartonPreset(lang), 'carton', 'salan_kitchen', packSize: 180),
+                ),
               ],
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               key: const Key('ingredient_category_dropdown'),
-              value: _categoryId,
+              initialValue: _categoryId,
               isExpanded: true,
               decoration: InputDecoration(labelText: AppStrings.categoryLabel(lang)),
               items: categories
@@ -651,36 +863,96 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
                     key: const Key('ingredient_qty_input'),
                     controller: _qtyCtrl,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    onChanged: (_) => setState(() {}),
+                    inputFormatters: [IngredientUnitHelper.decimalInputFormatter],
+                    onChanged: (_) => setState(() => _validationError = null),
                     decoration: InputDecoration(labelText: AppStrings.currentQtyLabel(lang)),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: TextField(
+                  flex: 3,
+                  child: DropdownButtonFormField<String>(
                     key: const Key('ingredient_unit_input'),
-                    controller: _unitCtrl,
-                    decoration: InputDecoration(labelText: isUrdu ? 'یونٹ' : 'Unit'),
+                    initialValue: _selectedUnit,
+                    isExpanded: true,
+                    decoration: InputDecoration(labelText: ChaiHotelStrings.unitLabel(lang)),
+                    items: IngredientUnitHelper.supportedUnits
+                        .map(
+                          (u) => DropdownMenuItem(
+                            value: u.code,
+                            child: Text(
+                              IngredientUnitHelper.dropdownLabel(lang, u),
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) {
+                        setState(() {
+                          _selectedUnit = v;
+                          _validationError = null;
+                        });
+                      }
+                    },
                   ),
                 ),
               ],
             ),
+            if (_selectedUnit == 'carton') ...[
+              const SizedBox(height: 10),
+              TextField(
+                key: const Key('ingredient_carton_pcs_input'),
+                controller: _packSizeCtrl,
+                keyboardType: TextInputType.number,
+                inputFormatters: [IngredientUnitHelper.integerInputFormatter],
+                onChanged: (_) => setState(() => _validationError = null),
+                decoration: InputDecoration(
+                  labelText: ChaiHotelStrings.piecesPerCartonLabel(lang),
+                  hintText: '180',
+                ),
+              ),
+            ],
             const SizedBox(height: 10),
             TextField(
               key: const Key('ingredient_total_cost_input'),
               controller: _totalPriceCtrl,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              onChanged: (_) => setState(() {}),
+              inputFormatters: [IngredientUnitHelper.decimalInputFormatter],
+              onChanged: (_) => setState(() => _validationError = null),
               decoration: InputDecoration(
                 labelText: AppStrings.totalPurchaseCostLabel(lang),
                 prefixText: 'Rs. ',
               ),
             ),
-            if (unitRate > 0) ...[
-              const SizedBox(height: 6),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ChaiHotelStrings.unitVerificationTitle(lang),
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    verifySummary,
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primary),
+                  ),
+                ],
+              ),
+            ),
+            if (_validationError != null) ...[
+              const SizedBox(height: 8),
               Text(
-                'Rs. ${unitRate.toStringAsFixed(0)} / ${_unitCtrl.text.trim().isNotEmpty ? _unitCtrl.text.trim() : 'kg'}',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary),
+                _validationError!,
+                style: const TextStyle(fontSize: 11, color: AppColors.negative, fontWeight: FontWeight.w600),
               ),
             ],
           ],
@@ -693,13 +965,15 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
           style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
           onPressed: () async {
             final rawName = _nameCtrl.text.trim();
-            final unit = _unitCtrl.text.trim().isNotEmpty ? _unitCtrl.text.trim() : 'kg';
-            final q = double.tryParse(_qtyCtrl.text.trim()) ?? 0.0;
-            final total = double.tryParse(_totalPriceCtrl.text.trim()) ?? 0.0;
-            if (rawName.isEmpty || q <= 0 || total <= 0) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(AppStrings.invalidInputMsg(lang)), backgroundColor: AppColors.negative),
-              );
+            final normalizedUnit = IngredientUnitHelper.tryNormalizeUnit(_selectedUnit);
+            final q = IngredientUnitHelper.parseStrictPositiveDouble(_qtyCtrl.text);
+            final total = IngredientUnitHelper.parseStrictPositiveDouble(_totalPriceCtrl.text);
+            final parsedPack = _selectedUnit == 'carton'
+                ? IngredientUnitHelper.parseStrictPositiveInt(_packSizeCtrl.text)
+                : IngredientUnitHelper.defaultPackSizeForUnit(_selectedUnit);
+
+            if (rawName.isEmpty || normalizedUnit == null || q == null || total == null || parsedPack == null) {
+              setState(() => _validationError = ChaiHotelStrings.invalidUnitOrNumberMsg(lang));
               return;
             }
             final enName = BilingualTranslator.toEnglish(rawName);
@@ -708,7 +982,7 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
             await prov.addRawMaterial(
               name: enName,
               urduName: BilingualTranslator.toUrdu(rawName),
-              unit: unit,
+              unit: normalizedUnit,
               currentStock: q,
               pricePerUnit: perUnitPrice,
               minThreshold: (q * 0.2).clamp(1.0, 5.0),
@@ -717,6 +991,9 @@ class _AddDailyIngredientDialogState extends State<_AddDailyIngredientDialog> {
             final createdMat = prov.rawMaterials.where((m) => m.name == enName).lastOrNull;
             if (createdMat != null) {
               await prov.setMaterialCategory(createdMat.id, _categoryId);
+              if (normalizedUnit == 'carton') {
+                await prov.setMaterialPackSize(createdMat.id, parsedPack);
+              }
               await prov.recordIngredientMorningIn(
                 materialId: createdMat.id,
                 qty: q,

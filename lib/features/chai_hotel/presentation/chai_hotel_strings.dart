@@ -176,4 +176,66 @@ class ChaiHotelStrings {
         return lang == AppLanguage.urdu ? 'ہیلپر / چھوٹا' : 'Helper';
     }
   }
+
+  // Ingredient Soft-Delete, Category Preservation & Unit Verification Strings
+  static String unitLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'پیمائش یونٹ' : 'Unit';
+
+  static String unitVerificationTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'یونٹ کی تصدیق' : 'Unit Verification';
+
+  static String piecesPerCartonLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'فی کارٹن تعداد (عدد)' : 'Pieces per Carton / Peti';
+
+  static String eggsDozenPreset(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'انڈے (درجن)' : 'Eggs (Dozen)';
+
+  static String eggsCartonPreset(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'انڈے (کارٹن/پیٹی)' : 'Eggs (Carton)';
+
+  static String invalidUnitOrNumberMsg(AppLanguage lang) =>
+      lang == AppLanguage.urdu
+          ? 'براہِ کرم مقدار، قیمت اور کارٹن تعداد میں صرف درست نمبر اور معتبر یونٹ درج کریں'
+          : 'Please enter valid numbers (not text strings) and select a valid unit';
+
+  static String deleteIngredientBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'اجزاء حذف کریں' : 'Delete Ingredient';
+
+  static String confirmDeleteIngredientTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'اجزاء لسٹ سے ہٹائیں؟' : 'Remove Ingredient?';
+
+  static String confirmDeleteIngredientBody(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu
+          ? '"$name" فعال لسٹ سے ہٹ جائے گا، لیکن اس کی پرانی خریداری، آڈٹ اور اخراجات کا ریکارڈ محفوظ رہے گا۔'
+          : 'Remove "$name" from active list? All historical purchases, audit logs, and expenses will remain preserved.';
+
+  static String ingredientArchivedMsg(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu
+          ? '$name ہٹایا گیا (پرانا ریکارڈ محفوظ ہے)'
+          : '$name removed (historical records preserved)';
+
+  static String confirmDeleteCategoryTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'کیٹیگری حذف کریں؟' : 'Delete Category?';
+
+  static String confirmDeleteCategoryBody(AppLanguage lang, String catName) =>
+      lang == AppLanguage.urdu
+          ? 'کیٹیگری "$catName" ہٹ جائے گی، لیکن پرانے اخراجات اور تمام اجزاء کا ریکارڈ محفوظ رہے گا۔'
+          : 'Delete category "$catName"? All existing ingredients and past expense records will be preserved.';
+
+  static String categoryDeletedPreservedMsg(AppLanguage lang, String catName) =>
+      lang == AppLanguage.urdu
+          ? '$catName حذف ہو گئی (ریکارڈ محفوظ ہیں)'
+          : '$catName deleted (records preserved)';
+
+  static String archivedHistoryBtn(AppLanguage lang, int count) =>
+      lang == AppLanguage.urdu ? 'محفوظ پرانا ریکارڈ ($count)' : 'Archived ($count)';
+
+  static String archivedBadge(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'حذف شدہ / محفوظ' : 'Deleted (Preserved)';
+
+  static String restoreBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'بحال کریں' : 'Restore';
+
+  static String restoredMsg(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu ? '$name بحال ہو گیا' : '$name restored';
 }
