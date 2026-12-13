@@ -11,6 +11,10 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
 import '../chai_hotel_provider.dart';
 import '../chai_hotel_strings.dart';
+import '../screens/staff_attendance_screen.dart';
+import '../screens/staff_detail_screen.dart';
+import '../screens/staff_list_screen.dart';
+import 'staff_dialogs.dart';
 
 /// Team (Attendance + Peshgi + Settlement), Stock (Low-Stock, Buy List, Inflation, Audit) & Equipment View
 class TeamAndStockView extends StatelessWidget {
@@ -106,11 +110,40 @@ class TeamAndStockView extends StatelessWidget {
             icon: AdaptiveIcons.teamStockActive(context),
             title: AppStrings.staffSectionTitle(lang),
             actionLabel: AppStrings.addStaffBtn(lang),
-            onAction: () => _showAddStaffDialog(context, provider, lang),
+            onAction: () => StaffUiHelpers.showAddOrEditStaffDialog(
+              context,
+              provider: provider,
+              lang: lang,
+            ),
+            secondaryActionLabel:
+                '${ChaiHotelStrings.attendanceBtn(lang)} (${provider.markedStaffCountForDate(DateTime.now())}/${provider.staff.length})',
+            secondaryActionIcon: Icons.fact_check_outlined,
+            onSecondaryAction: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: provider,
+                  child: const StaffAttendanceScreen(),
+                ),
+              ),
+            ),
+            tertiaryActionLabel: ChaiHotelStrings.viewAllEmployeesBtn(lang),
+            tertiaryActionIcon: Icons.groups_outlined,
+            onTertiaryAction: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: provider,
+                  child: const StaffListScreen(),
+                ),
+              ),
+            ),
             child: provider.staff.isEmpty
                 ? _EmptyLine(text: AppStrings.noStaffYet(lang))
                 : Column(
                     children: provider.staff.map((member) {
+                      final todayAtt = provider.todayAttendanceFor(member.id);
+                      final salary = provider.salaryBreakdownFor(member);
                       return Container(
                         margin: const EdgeInsets.only(top: 10),
                         padding: const EdgeInsets.all(12),
@@ -123,13 +156,35 @@ class TeamAndStockView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
-                                  child: Text(
-                                    BilingualTranslator.localize(member.name, isUrdu: isUrdu),
-                                    style: AppFonts.title(context, weight: FontWeight.bold),
-                                    overflow: TextOverflow.ellipsis,
+                                  child: InkWell(
+                                    onTap: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => ChangeNotifierProvider.value(
+                                          value: provider,
+                                          child: StaffDetailScreen(staffId: member.id),
+                                        ),
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          BilingualTranslator.localize(member.name, isUrdu: isUrdu),
+                                          style: AppFonts.title(context, weight: FontWeight.bold),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '${ChaiHotelStrings.roleDisplay(lang, member.role)} • ${AppStrings.daysWorkedLabel(lang)}: ${salary.totalDaysWorked.toStringAsFixed(1)} • ${ChaiHotelStrings.netSalaryLabel(lang)}: Rs. ${salary.netPayable.toStringAsFixed(0)}',
+                                          style: AppFonts.body(context, color: AppColors.textSecondary)
+                                              .copyWith(fontSize: 11),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                                 Text(
@@ -140,7 +195,26 @@ class TeamAndStockView extends StatelessWidget {
                                     color: AppColors.primary,
                                   ),
                                 ),
+                                IconButton(
+                                  tooltip: ChaiHotelStrings.deleteEmployeeBtn(lang),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                  icon: const Icon(Icons.delete_outline_rounded, size: 19, color: AppColors.negative),
+                                  onPressed: () => StaffUiHelpers.confirmAndDeleteStaff(
+                                    context,
+                                    provider: provider,
+                                    member: member,
+                                    lang: lang,
+                                    isUrdu: isUrdu,
+                                  ),
+                                ),
                               ],
+                            ),
+                            const SizedBox(height: 6),
+                            StaffUiHelpers.buildAttendanceStatusBadge(
+                              context,
+                              lang: lang,
+                              attendance: todayAtt,
                             ),
                             const SizedBox(height: 10),
                             Wrap(
@@ -164,18 +238,28 @@ class TeamAndStockView extends StatelessWidget {
                                 ),
                                 _MiniBtn(
                                   label: AppStrings.absentBtn(lang),
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.negative,
                                   onTap: () => _markAttendance(context, provider, member, 'absent', lang),
                                 ),
                                 _MiniBtn(
                                   label: AppStrings.peshgiBtn(lang),
                                   color: AppColors.warmAmber,
-                                  onTap: () => _showPeshgiDialog(context, provider, member, lang),
+                                  onTap: () => StaffUiHelpers.showPeshgiDialog(
+                                    context,
+                                    provider: provider,
+                                    member: member,
+                                    lang: lang,
+                                  ),
                                 ),
                                 _MiniBtn(
                                   label: AppStrings.settlementBtn(lang),
                                   color: AppColors.primary,
-                                  onTap: () => _showSettlementDialog(context, provider, member, lang),
+                                  onTap: () => StaffUiHelpers.showSettlementDialog(
+                                    context,
+                                    provider: provider,
+                                    member: member,
+                                    lang: lang,
+                                  ),
                                 ),
                               ],
                             ),
@@ -343,195 +427,15 @@ class TeamAndStockView extends StatelessWidget {
     String status,
     AppLanguage lang,
   ) async {
-    await provider.recordStaffAttendance(staffId: member.id, status: status);
+    await provider.markDailyStaffAttendance(staffId: member.id, status: status);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppStrings.attendanceMarkedMsg(lang, member.name)),
-          backgroundColor: AppColors.positive,
+          backgroundColor: StaffUiHelpers.statusColor(status),
         ),
       );
     }
-  }
-
-  void _showAddStaffDialog(BuildContext context, ChaiHotelProvider provider, AppLanguage lang) {
-    final nameCtrl = TextEditingController();
-    final wageCtrl = TextEditingController();
-    String role = 'karigar';
-
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (context, setModalState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(AppStrings.addStaffBtn(lang), style: AppFonts.title(context, weight: FontWeight.bold)),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameCtrl,
-                decoration: InputDecoration(
-                  labelText: AppStrings.staffNameLabel(lang),
-                  hintText: AppStrings.staffNameHint(lang),
-                  suffixIcon: VoiceMicSuffixButton(
-                    controller: nameCtrl,
-                    prompt: AppStrings.speakHintLabel(lang),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                value: role,
-                decoration: InputDecoration(labelText: AppStrings.staffRoleLabel(lang)),
-                items: [
-                  DropdownMenuItem(value: 'karigar', child: Text(AppStrings.staffRoleKarigar(lang))),
-                  DropdownMenuItem(value: 'helper', child: Text(AppStrings.staffRoleHelper(lang))),
-                  DropdownMenuItem(value: 'cook', child: Text(AppStrings.staffRoleCook(lang))),
-                ],
-                onChanged: (v) {
-                  if (v != null) setModalState(() => role = v);
-                },
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: wageCtrl,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: AppStrings.dailyWageLabel(lang),
-                  hintText: AppStrings.priceHint(lang),
-                  prefixText: 'Rs. ',
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppStrings.cancel(lang))),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
-              onPressed: () async {
-                final name = nameCtrl.text.trim();
-                final wage = double.tryParse(wageCtrl.text.trim()) ?? 0.0;
-                if (name.isEmpty || wage <= 0) return;
-                await provider.addStaffMember(name: name, role: role, wageRate: wage);
-                if (ctx.mounted) Navigator.pop(ctx);
-              },
-              child: Text(AppStrings.save(lang)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showPeshgiDialog(
-    BuildContext context,
-    ChaiHotelProvider provider,
-    HotelStaffEntry member,
-    AppLanguage lang,
-  ) {
-    final amountCtrl = TextEditingController();
-    final reasonCtrl = TextEditingController();
-
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('${AppStrings.peshgiDialogTitle(lang)} (${member.name})'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: amountCtrl,
-              keyboardType: TextInputType.number,
-              autofocus: true,
-              decoration: InputDecoration(labelText: AppStrings.amountLabel(lang), prefixText: 'Rs. '),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: reasonCtrl,
-              decoration: InputDecoration(labelText: AppStrings.peshgiReasonLabel(lang)),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppStrings.cancel(lang))),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.warmAmber, foregroundColor: Colors.white),
-            onPressed: () async {
-              final amt = double.tryParse(amountCtrl.text.trim()) ?? 0.0;
-              if (amt <= 0) return;
-              await provider.recordStaffAdvance(
-                staffId: member.id,
-                amount: amt,
-                reason: reasonCtrl.text.trim().isNotEmpty ? reasonCtrl.text.trim() : null,
-              );
-              if (ctx.mounted) Navigator.pop(ctx);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(AppStrings.peshgiSavedMsg(lang)), backgroundColor: AppColors.warmAmber),
-                );
-              }
-            },
-            child: Text(AppStrings.save(lang)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _showSettlementDialog(
-    BuildContext context,
-    ChaiHotelProvider provider,
-    HotelStaffEntry member,
-    AppLanguage lang,
-  ) async {
-    final data = await provider.getStaffSettlement(member.id);
-    if (!context.mounted) return;
-    final net = data['netPayout'] ?? 0.0;
-
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('${AppStrings.salarySummaryTitle(lang)} • ${member.name}'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _SummaryRow(label: AppStrings.daysWorkedLabel(lang), value: (data['totalDays'] ?? 0).toStringAsFixed(1)),
-            _SummaryRow(label: AppStrings.grossEarnedLabel(lang), value: 'Rs. ${(data['grossEarned'] ?? 0).toStringAsFixed(0)}'),
-            _SummaryRow(label: AppStrings.advanceDeductedLabel(lang), value: '- Rs. ${(data['totalPeshgi'] ?? 0).toStringAsFixed(0)}'),
-            const Divider(),
-            _SummaryRow(
-              label: AppStrings.netPayableLabel(lang),
-              value: 'Rs. ${net.toStringAsFixed(0)}',
-              highlight: true,
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppStrings.close(lang))),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: Colors.white),
-            onPressed: () async {
-              final paid = await provider.settleAndClearStaffSalary(
-                staffId: member.id,
-                staffName: member.name,
-              );
-              if (ctx.mounted) Navigator.pop(ctx);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(AppStrings.salaryPaidMsg(lang, member.name, paid)),
-                    backgroundColor: AppColors.positive,
-                  ),
-                );
-              }
-            },
-            child: Text(AppStrings.confirmPayoutBtn(lang)),
-          ),
-        ],
-      ),
-    );
   }
 
   void _showAddStockDialog(
@@ -1010,8 +914,10 @@ class _SectionCard extends StatelessWidget {
   final String actionLabel;
   final VoidCallback onAction;
   final String? secondaryActionLabel;
+  final IconData? secondaryActionIcon;
   final VoidCallback? onSecondaryAction;
   final String? tertiaryActionLabel;
+  final IconData? tertiaryActionIcon;
   final VoidCallback? onTertiaryAction;
   final Widget child;
 
@@ -1021,8 +927,10 @@ class _SectionCard extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.secondaryActionLabel,
+    this.secondaryActionIcon,
     this.onSecondaryAction,
     this.tertiaryActionLabel,
+    this.tertiaryActionIcon,
     this.onTertiaryAction,
     required this.child,
   });
@@ -1057,7 +965,7 @@ class _SectionCard extends StatelessWidget {
                   if (secondaryActionLabel != null && onSecondaryAction != null)
                     TextButton.icon(
                       onPressed: onSecondaryAction,
-                      icon: Icon(Icons.shopping_bag_outlined, size: 17, color: AppColors.warmAmber),
+                      icon: Icon(secondaryActionIcon ?? Icons.shopping_bag_outlined, size: 17, color: AppColors.warmAmber),
                       label: Text(
                         secondaryActionLabel!,
                         style: TextStyle(color: AppColors.warmAmber, fontWeight: FontWeight.bold),
@@ -1066,7 +974,7 @@ class _SectionCard extends StatelessWidget {
                   if (tertiaryActionLabel != null && onTertiaryAction != null)
                     TextButton.icon(
                       onPressed: onTertiaryAction,
-                      icon: Icon(Icons.timeline_rounded, size: 17, color: AppColors.primary),
+                      icon: Icon(tertiaryActionIcon ?? Icons.timeline_rounded, size: 17, color: AppColors.primary),
                       label: Text(
                         tertiaryActionLabel!,
                         style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
@@ -1127,44 +1035,6 @@ class _MiniBtn extends StatelessWidget {
           label,
           style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: color),
         ),
-      ),
-    );
-  }
-}
-
-class _SummaryRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final bool highlight;
-
-  const _SummaryRow({
-    required this.label,
-    required this.value,
-    this.highlight = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontWeight: highlight ? FontWeight.bold : FontWeight.normal,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: highlight ? AppColors.positive : AppColors.textPrimary,
-            ),
-          ),
-        ],
       ),
     );
   }

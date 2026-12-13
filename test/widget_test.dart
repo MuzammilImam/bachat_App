@@ -20,6 +20,9 @@ import 'package:bachat_app/features/multi_karobar/presentation/screens/general_k
 import 'package:bachat_app/features/multi_karobar/presentation/screens/portfolio_dashboard_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/chai_hotel_provider.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/screens/chai_hotel_screen.dart';
+import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_attendance_screen.dart';
+import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_detail_screen.dart';
+import 'package:bachat_app/features/chai_hotel/presentation/screens/staff_list_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/screens/udhaar_list_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/widgets/overdue_blink_badge.dart';
 import 'package:bachat_app/features/onboarding/presentation/language_selection_screen.dart';
@@ -1459,6 +1462,77 @@ void main() {
     final oilMat = chaiProvider.rawMaterials.first;
     expect(chaiProvider.dailyRecordForMaterial(oilMat).spoilageLossAmount, 500.0);
     expect(chaiProvider.dailyRecordForMaterial(oilMat).eveningLeftQty, 3.0);
+
+    await cleanupTestTree(tester);
+  });
+
+  testWidgets('16. Staff List, Daily Attendance Auto-Present, Employee Detail Salary & Delete flow',
+      (tester) async {
+    await langProvider.setLanguage(AppLanguage.english);
+    late BusinessEntry shop;
+    await tester.runAsync(() async {
+      shop = await db.createNewBusiness(
+        name: 'Quetta Chai Hub',
+        businessType: 'CHAI_HOTEL',
+      );
+      chaiProvider.init(shop.id);
+      await chaiProvider.addStaffMember(name: 'Kamran', role: 'karigar', wageRate: 1500.0);
+      await chaiProvider.addStaffMember(name: 'Nadeem', role: 'helper', wageRate: 1000.0);
+      await Future.delayed(const Duration(milliseconds: 60));
+    });
+    karobarProvider.selectBusiness(shop);
+
+    await tester.pumpWidget(createTestWidget(const StaffListScreen()));
+    await tester.pumpAndSettle();
+
+    // Verify list renders both employees and shows "Not Marked" initially
+    expect(find.text('Kamran'), findsOneWidget);
+    expect(find.text('Nadeem'), findsOneWidget);
+    expect(find.textContaining('Not Marked'), findsNWidgets(2));
+    expect(find.textContaining('Marked: 0 / 2'), findsOneWidget);
+
+    // Open Attendance page
+    await tester.tap(find.text('Attendance'));
+    await tester.pumpAndSettle();
+    expect(find.byType(StaffAttendanceScreen), findsOneWidget);
+
+    // Mark Kamran Absent -> Nadeem auto-marked Present
+    await tester.tap(find.text('Absent').first);
+    for (int i = 0; i < 10 && chaiProvider.markedStaffCountForDate(DateTime.now()) < 2; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 40)));
+    }
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+
+    expect(find.textContaining('Marked: 2 / 2'), findsOneWidget);
+    expect(find.text('Marked: Absent (0.0)'), findsOneWidget);
+    expect(find.textContaining('Marked: Present (1.0)'), findsOneWidget);
+
+    // Return to Staff List and open Nadeem's Detail & Salary screen
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nadeem'));
+    await tester.pumpAndSettle();
+    expect(find.byType(StaffDetailScreen), findsOneWidget);
+    expect(find.textContaining('Salary Breakdown'), findsOneWidget);
+    expect(find.textContaining('Rs. 1000'), findsWidgets);
+
+    // Delete Nadeem via confirmation dialog
+    await tester.tap(find.byIcon(Icons.delete_outline_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete Employee?'), findsOneWidget);
+    await tester.tap(find.text('Delete Employee'));
+    for (int i = 0; i < 10 && chaiProvider.staff.length > 1; i++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 40)));
+    }
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+
+    expect(find.byType(StaffListScreen), findsOneWidget);
+    expect(find.text('Nadeem'), findsNothing);
+    expect(chaiProvider.staff.length, 1);
 
     await cleanupTestTree(tester);
   });

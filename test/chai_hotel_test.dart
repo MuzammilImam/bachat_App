@@ -1294,5 +1294,82 @@ void main() {
       final win = provider.inflationWindowFor(updatedMilk);
       expect(win.delta30DaysPct, 20.0);
     });
+
+    test('25. Staff Delete, Same-Day Upsert, Auto-Present Absent-Only Mode & Salary Breakdown', () async {
+      final shop = await db.createNewBusiness(
+        name: 'Staff Test Chai',
+        businessType: 'CHAI_HOTEL',
+      );
+      provider.init(shop.id);
+      await Future.delayed(const Duration(milliseconds: 30));
+
+      await provider.addStaffMember(name: 'Ali', role: 'karigar', wageRate: 1500.0);
+      await provider.addStaffMember(name: 'Bilal', role: 'helper', wageRate: 1000.0);
+      await provider.addStaffMember(name: 'Usman', role: 'cook', wageRate: 1200.0);
+      await Future.delayed(const Duration(milliseconds: 40));
+      expect(provider.staff.length, 3);
+
+      final today = DateTime.now();
+      expect(provider.markedStaffCountForDate(today), 0);
+      final ali = provider.staff.firstWhere((s) => s.name == 'Ali');
+      final bilal = provider.staff.firstWhere((s) => s.name == 'Bilal');
+      final usman = provider.staff.firstWhere((s) => s.name == 'Usman');
+
+      expect(provider.isAttendanceMarkedForDate(ali.id, today), false);
+      expect(provider.autoPresentAttendanceEnabled, true);
+
+      // Marking Ali Absent automatically marks remaining active staff (Bilal & Usman) Present
+      await provider.markDailyStaffAttendance(staffId: ali.id, status: 'absent', date: today);
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      expect(provider.markedStaffCountForDate(today), 3);
+      expect(provider.todayAttendanceFor(ali.id)?.status, 'absent');
+      expect(provider.todayAttendanceFor(ali.id)?.units, 0.0);
+      expect(provider.todayAttendanceFor(bilal.id)?.status, 'present');
+      expect(provider.todayAttendanceFor(bilal.id)?.notes, 'auto_present');
+      expect(provider.todayAttendanceFor(usman.id)?.status, 'present');
+
+      // Upsert same-day update for Bilal: changing Present -> Half-Day keeps single row for Today
+      await provider.markDailyStaffAttendance(staffId: bilal.id, status: 'half_day', date: today);
+      await Future.delayed(const Duration(milliseconds: 40));
+      final bilalLogs = provider.attendanceHistoryForStaff(bilal.id);
+      expect(bilalLogs.length, 1);
+      expect(bilalLogs.first.status, 'half_day');
+      expect(bilalLogs.first.units, 0.5);
+
+      // Give Usman Peshgi Rs. 300 & check synchronous salaryBreakdownFor
+      await provider.recordStaffAdvance(staffId: usman.id, amount: 300.0, reason: 'Chai & travel');
+      await Future.delayed(const Duration(milliseconds: 40));
+      final usmanSalary = provider.salaryBreakdownFor(usman);
+      expect(usmanSalary.totalDaysWorked, 1.0);
+      expect(usmanSalary.presentDays, 1);
+      expect(usmanSalary.grossEarned, 1200.0);
+      expect(usmanSalary.pendingPeshgi, 300.0);
+      expect(usmanSalary.netPayable, 900.0);
+
+      // Update staff details
+      await provider.updateStaffMember(
+        staffId: usman.id,
+        name: 'Usman Khan',
+        role: 'cook',
+        wageRate: 1400.0,
+        phone: '03001234567',
+      );
+      await Future.delayed(const Duration(milliseconds: 40));
+      final updatedUsman = provider.staff.firstWhere((s) => s.id == usman.id);
+      expect(updatedUsman.name, 'Usman Khan');
+      expect(updatedUsman.wageRate, 1400.0);
+
+      // Delete Ali (cascade deletes Ali's attendance & advance records)
+      await provider.recordStaffAdvance(staffId: ali.id, amount: 250.0);
+      await Future.delayed(const Duration(milliseconds: 30));
+      await provider.deleteStaffMember(ali.id);
+      await Future.delayed(const Duration(milliseconds: 40));
+
+      expect(provider.staff.any((s) => s.id == ali.id), false);
+      expect(provider.staff.length, 2);
+      expect(provider.attendanceHistoryForStaff(ali.id), isEmpty);
+      expect(provider.advancesForStaff(ali.id), isEmpty);
+    });
   });
 }

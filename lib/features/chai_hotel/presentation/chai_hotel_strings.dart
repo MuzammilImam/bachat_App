@@ -34,4 +34,146 @@ class ChaiHotelStrings {
 
   static String _fmtPct(double v) =>
       '${v >= 0 ? '+' : ''}${v.toStringAsFixed(1)}%';
+
+  // Staff List, Detail & Daily Attendance Strings (Chai Hotel scoped)
+  static String employeesListTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ملازمین کی فہرست' : 'Employees List';
+
+  static String viewAllEmployeesBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'سب ملازمین' : 'Employees List';
+
+  static String dailyAttendanceTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'روزانہ حاضری' : 'Daily Attendance';
+
+  static String attendanceBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'حاضری' : 'Attendance';
+
+  static String staffDetailTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ملازم کی تفصیل اور تنخواہ' : 'Employee Detail & Salary';
+
+  static String deleteEmployeeBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ملازم حذف کریں' : 'Delete Employee';
+
+  static String editEmployeeBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ترمیم کریں' : 'Edit';
+
+  static String confirmDeleteStaffTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ملازم حذف کریں؟' : 'Delete Employee?';
+
+  static String confirmDeleteStaffBody(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu
+          ? 'کیا آپ واقعی "$name" اور ان کا حاضری و پیشگی ریکارڈ مستقل طور پر حذف کرنا چاہتے ہیں؟'
+          : 'Permanently delete "$name" along with their attendance and advance history?';
+
+  static String employeeDeletedMsg(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu ? '$name کو حذف کر دیا گیا' : '$name deleted';
+
+  static String employeeUpdatedMsg(AppLanguage lang, String name) =>
+      lang == AppLanguage.urdu ? '$name کی تفصیل اپڈیٹ ہو گئی' : '$name updated';
+
+  static String markedStatusCount(AppLanguage lang, int marked, int total) =>
+      lang == AppLanguage.urdu
+          ? 'حاضری لگ چکی: $marked / $total'
+          : 'Marked: $marked / $total';
+
+  static String notMarkedYetBadge(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'حاضری باقی ہے' : 'Not Marked';
+
+  static String markedBadgePrefix(AppLanguage lang, String statusText) =>
+      lang == AppLanguage.urdu ? 'حاضری: $statusText' : 'Marked: $statusText';
+
+  static String autoMarkedTag(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'آٹو حاضر' : 'Auto';
+
+  static String autoPresentSwitchTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu
+          ? 'غیر حاضری پر باقی سب خودکار حاضر'
+          : 'Auto-Present on Marking Absent';
+
+  static String autoPresentSwitchSubtitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu
+          ? 'صرف غیر حاضر ملازم نشان زد کریں، باقی فعال عملہ خود بخود حاضر ہو جائے گا'
+          : 'Just mark absent/half-day staff — remaining active employees are marked present automatically';
+
+  static String markRemainingPresentBtn(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'باقی سب حاضر کریں' : 'Mark Remaining Present';
+
+  static String remainingMarkedPresentMsg(AppLanguage lang, int count) =>
+      lang == AppLanguage.urdu
+          ? '$count ملازمین کو حاضر نشان زد کر دیا گیا'
+          : 'Marked $count remaining employees as Present';
+
+  static String noRemainingUnmarkedMsg(AppLanguage lang) =>
+      lang == AppLanguage.urdu
+          ? 'اس تاریخ کے تمام ملازمین کی حاضری پہلے ہی لگ چکی ہے'
+          : 'All employees already have attendance marked for this date';
+
+  static String attendanceStatusLabel(AppLanguage lang, String status) {
+    switch (status) {
+      case 'present':
+        return lang == AppLanguage.urdu ? 'حاضر (1.0)' : 'Present (1.0)';
+      case 'half_day':
+        return lang == AppLanguage.urdu ? 'آدھا دن (0.5)' : 'Half-Day (0.5)';
+      case 'paid_leave':
+        return lang == AppLanguage.urdu ? 'ادائیگی چھٹی (1.0)' : 'Paid Leave (1.0)';
+      case 'absent':
+      case 'leave':
+        return lang == AppLanguage.urdu ? 'غیر حاضر (0.0)' : 'Absent (0.0)';
+      default:
+        return status;
+    }
+  }
+
+  static String todayChipLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'آج' : 'Today';
+
+  static String attendanceHistoryTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'حاضری کی تاریخ' : 'Attendance History';
+
+  static String advancesHistoryTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'پیشگی (ایڈوانس) ریکارڈ' : 'Peshgi Advances';
+
+  static String noAttendanceHistory(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'ابھی تک حاضری کا کوئی ریکارڈ نہیں' : 'No attendance records yet';
+
+  static String noAdvancesHistory(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'کوئی پیشگی ریکارڈ نہیں' : 'No advances recorded';
+
+  static String salaryBreakdownTitle(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'تنخواہ کا حساب' : 'Salary Breakdown';
+
+  static String dailyWagePerDay(AppLanguage lang, double wage) =>
+      lang == AppLanguage.urdu
+          ? 'Rs. ${wage.toStringAsFixed(0)} / دن'
+          : 'Rs. ${wage.toStringAsFixed(0)} / day';
+
+  static String netSalaryLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'واجب الادا تنخواہ' : 'Net Salary';
+
+  static String totalPayrollPendingLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'کل واجب الادا تنخواہیں' : 'Total Net Payroll';
+
+  static String allRolesFilter(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'تمام' : 'All';
+
+  static String pendingDeductionChip(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'کٹوتی باقی' : 'Pending';
+
+  static String deductedChip(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'منہا شدہ' : 'Deducted';
+
+  static String phoneOptionalLabel(AppLanguage lang) =>
+      lang == AppLanguage.urdu ? 'فون نمبر (اختیاری)' : 'Phone (Optional)';
+
+  static String roleDisplay(AppLanguage lang, String role) {
+    switch (role) {
+      case 'karigar':
+        return lang == AppLanguage.urdu ? 'کاریگر' : 'Karigar';
+      case 'cook':
+        return lang == AppLanguage.urdu ? 'کک / تندورچی' : 'Cook';
+      case 'helper':
+      default:
+        return lang == AppLanguage.urdu ? 'ہیلپر / چھوٹا' : 'Helper';
+    }
+  }
 }

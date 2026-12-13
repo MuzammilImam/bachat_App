@@ -352,6 +352,22 @@ class AppDatabase extends _$AppDatabase {
         .watch();
   }
 
+  /// Stream staff attendance logs (newest first)
+  Stream<List<HotelStaffAttendanceEntry>> watchStaffAttendance(String businessId) {
+    return (select(hotelStaffAttendance)
+          ..where((tbl) => tbl.businessId.equals(businessId))
+          ..orderBy([(t) => OrderingTerm.desc(t.date)]))
+        .watch();
+  }
+
+  /// Stream staff Peshgi advance ledger (newest first)
+  Stream<List<HotelStaffAdvanceEntry>> watchStaffAdvances(String businessId) {
+    return (select(hotelStaffAdvances)
+          ..where((tbl) => tbl.businessId.equals(businessId))
+          ..orderBy([(t) => OrderingTerm.desc(t.date)]))
+        .watch();
+  }
+
   // ==========================================
   // RAW MATERIAL & PHYSICAL COUNT AUDIT QUERIES
   // ==========================================
@@ -485,17 +501,49 @@ class AppDatabase extends _$AppDatabase {
   // STAFF ATTENDANCE & ADVANCE (PESHGI) SETTLEMENT
   // ==========================================
 
-  /// Record Staff Daily Attendance
+  /// Record Staff Daily Attendance (supports optional date & same-day upsert)
   Future<void> recordStaffAttendance({
     required String businessId,
     required String staffId,
     required String status, // present (1.0), half_day (0.5), paid_leave (1.0), absent (0.0), leave (0.0)
     String? notes,
+    DateTime? date,
+    bool upsertSameDay = false,
   }) async {
     double units = 1.0;
     if (status == 'half_day') units = 0.5;
     if (status == 'absent' || status == 'leave') units = 0.0;
     if (status == 'paid_leave') units = 1.0;
+
+    final targetDate = date ?? DateTime.now();
+
+    if (upsertSameDay) {
+      final allForStaff = await (select(hotelStaffAttendance)
+            ..where((tbl) => tbl.businessId.equals(businessId) & tbl.staffId.equals(staffId)))
+          .get();
+      final matching = allForStaff
+          .where((a) =>
+              a.date.year == targetDate.year &&
+              a.date.month == targetDate.month &&
+              a.date.day == targetDate.day)
+          .toList();
+
+      if (matching.isNotEmpty) {
+        final primary = matching.first;
+        await (update(hotelStaffAttendance)..where((tbl) => tbl.id.equals(primary.id))).write(
+          HotelStaffAttendanceCompanion(
+            date: Value(targetDate),
+            status: Value(status),
+            units: Value(units),
+            notes: Value(notes),
+          ),
+        );
+        for (int i = 1; i < matching.length; i++) {
+          await (delete(hotelStaffAttendance)..where((tbl) => tbl.id.equals(matching[i].id))).go();
+        }
+        return;
+      }
+    }
 
     const uuid = Uuid();
     await into(hotelStaffAttendance).insert(
@@ -503,12 +551,54 @@ class AppDatabase extends _$AppDatabase {
         id: uuid.v4(),
         businessId: businessId,
         staffId: staffId,
-        date: DateTime.now(),
+        date: targetDate,
         status: Value(status),
         units: Value(units),
         notes: Value(notes),
       ),
     );
+  }
+
+  /// Auto-mark all active staff without an attendance entry on [date] as Present (1.0).
+  Future<int> markRemainingStaffPresentForDate({
+    required String businessId,
+    DateTime? date,
+  }) async {
+    final targetDate = date ?? DateTime.now();
+    final activeStaff = await (select(hotelStaffMembers)
+          ..where((tbl) => tbl.businessId.equals(businessId) & tbl.isActive.equals(true)))
+        .get();
+    final dayLogs = (await (select(hotelStaffAttendance)
+              ..where((tbl) => tbl.businessId.equals(businessId)))
+            .get())
+        .where((a) =>
+            a.date.year == targetDate.year &&
+            a.date.month == targetDate.month &&
+            a.date.day == targetDate.day);
+    final markedIds = dayLogs.map((a) => a.staffId).toSet();
+
+    const uuid = Uuid();
+    int added = 0;
+    await batch((b) {
+      for (final member in activeStaff) {
+        if (!markedIds.contains(member.id)) {
+          added++;
+          b.insert(
+            hotelStaffAttendance,
+            HotelStaffAttendanceCompanion.insert(
+              id: uuid.v4(),
+              businessId: businessId,
+              staffId: member.id,
+              date: targetDate,
+              status: const Value('present'),
+              units: const Value(1.0),
+              notes: const Value('auto_present'),
+            ),
+          );
+        }
+      }
+    });
+    return added;
   }
 
   /// Record Staff Advance Loan (*Peshgi*)
@@ -1190,6 +1280,33 @@ class AppDatabase extends _$AppDatabase {
         phone: Value(phone),
       ),
     );
+  }
+
+  /// Update an existing staff member's profile/wage
+  Future<void> updateStaffMember({
+    required String staffId,
+    required String name,
+    required String role,
+    required double wageRate,
+    String? phone,
+  }) async {
+    await (update(hotelStaffMembers)..where((tbl) => tbl.id.equals(staffId))).write(
+      HotelStaffMembersCompanion(
+        name: Value(name),
+        role: Value(role),
+        wageRate: Value(wageRate),
+        phone: Value(phone),
+      ),
+    );
+  }
+
+  /// Permanently delete a staff member along with attendance and advance records
+  Future<void> deleteStaffMember(String staffId) async {
+    await transaction(() async {
+      await (delete(hotelStaffAttendance)..where((tbl) => tbl.staffId.equals(staffId))).go();
+      await (delete(hotelStaffAdvances)..where((tbl) => tbl.staffId.equals(staffId))).go();
+      await (delete(hotelStaffMembers)..where((tbl) => tbl.id.equals(staffId))).go();
+    });
   }
 
   /// Add a raw material stock item

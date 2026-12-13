@@ -116,6 +116,29 @@ class MonthlyStatementReport {
   });
 }
 
+/// Synchronous salary breakdown summary per employee (attendance units + advances + net due)
+class StaffSalaryBreakdown {
+  final double totalDaysWorked;
+  final int presentDays;
+  final int halfDays;
+  final int paidLeaveDays;
+  final int absentDays;
+  final double grossEarned;
+  final double pendingPeshgi;
+  final double netPayable;
+
+  const StaffSalaryBreakdown({
+    required this.totalDaysWorked,
+    required this.presentDays,
+    required this.halfDays,
+    required this.paidLeaveDays,
+    required this.absentDays,
+    required this.grossEarned,
+    required this.pendingPeshgi,
+    required this.netPayable,
+  });
+}
+
 /// Dynamic Category definition for Kitchen Ingredients & Daily Cost Calculation
 class IngredientCategoryMeta {
   final String id;
@@ -207,6 +230,8 @@ class ChaiHotelProvider extends ChangeNotifier {
   StreamSubscription<List<HotelCustomerBillEntry>>? _billsSub;
   StreamSubscription<List<HotelCustomerBillItemEntry>>? _billItemsSub;
   StreamSubscription<List<HotelStaffEntry>>? _staffSub;
+  StreamSubscription<List<HotelStaffAttendanceEntry>>? _staffAttendanceSub;
+  StreamSubscription<List<HotelStaffAdvanceEntry>>? _staffAdvancesSub;
   StreamSubscription<List<RawMaterialEntry>>? _rawSub;
   StreamSubscription<List<StockAuditLogEntry>>? _auditSub;
   StreamSubscription<List<PriceHistoryEntry>>? _priceHistSub;
@@ -223,6 +248,9 @@ class ChaiHotelProvider extends ChangeNotifier {
   List<HotelCustomerBillEntry> _todayBills = [];
   List<HotelCustomerBillItemEntry> _allBillItems = [];
   List<HotelStaffEntry> _staff = [];
+  List<HotelStaffAttendanceEntry> _staffAttendance = [];
+  List<HotelStaffAdvanceEntry> _staffAdvances = [];
+  bool _autoPresentAttendanceEnabled = true;
   List<RawMaterialEntry> _rawMaterials = [];
   List<StockAuditLogEntry> _auditLogs = [];
   List<PriceHistoryEntry> _priceHistory = [];
@@ -314,6 +342,9 @@ class ChaiHotelProvider extends ChangeNotifier {
   List<OutsourcedRotiEntry> get rotiEntries => _rotiEntries;
   List<HotelCustomerBillEntry> get todayBills => _todayBills;
   List<HotelStaffEntry> get staff => _staff;
+  List<HotelStaffAttendanceEntry> get staffAttendance => _staffAttendance;
+  List<HotelStaffAdvanceEntry> get staffAdvances => _staffAdvances;
+  bool get autoPresentAttendanceEnabled => _autoPresentAttendanceEnabled;
   List<RawMaterialEntry> get rawMaterials => _rawMaterials;
   List<StockAuditLogEntry> get auditLogs => _auditLogs;
   List<PriceHistoryEntry> get priceHistory => _priceHistory;
@@ -603,6 +634,7 @@ class ChaiHotelProvider extends ChangeNotifier {
 
     _disposeSubscriptions();
     _loadRotiPreference(businessId);
+    _loadAutoPresentPreference(businessId);
     _loadCounterTally(businessId);
     _loadTotalTables(businessId);
     _loadRecipeSettings(businessId);
@@ -649,6 +681,16 @@ class ChaiHotelProvider extends ChangeNotifier {
 
     _staffSub = _db.watchHotelStaff(businessId).listen((staffList) {
       _staff = staffList;
+      notifyListeners();
+    });
+
+    _staffAttendanceSub = _db.watchStaffAttendance(businessId).listen((entries) {
+      _staffAttendance = entries;
+      notifyListeners();
+    });
+
+    _staffAdvancesSub = _db.watchStaffAdvances(businessId).listen((entries) {
+      _staffAdvances = entries;
       notifyListeners();
     });
 
@@ -731,6 +773,27 @@ class ChaiHotelProvider extends ChangeNotifier {
       try {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool('roti_enabled_${_businessId!}', enabled);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _loadAutoPresentPreference(String businessId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final val = prefs.getBool('staff_auto_present_$businessId') ?? true;
+      if (_isDisposed || _businessId != businessId) return;
+      _autoPresentAttendanceEnabled = val;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> setAutoPresentAttendanceEnabled(bool enabled) async {
+    _autoPresentAttendanceEnabled = enabled;
+    notifyListeners();
+    if (_businessId != null) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('staff_auto_present_${_businessId!}', enabled);
       } catch (_) {}
     }
   }
@@ -1366,6 +1429,27 @@ class ChaiHotelProvider extends ChangeNotifier {
     );
   }
 
+  Future<void> updateStaffMember({
+    required String staffId,
+    required String name,
+    required String role,
+    required double wageRate,
+    String? phone,
+  }) async {
+    await _db.updateStaffMember(
+      staffId: staffId,
+      name: name,
+      role: role,
+      wageRate: wageRate,
+      phone: phone,
+    );
+  }
+
+  Future<void> deleteStaffMember(String staffId) async {
+    await _db.deleteStaffMember(staffId);
+  }
+
+  /// Legacy append attendance API (preserved for compatibility)
   Future<void> recordStaffAttendance({
     required String staffId,
     required String status,
@@ -1377,6 +1461,109 @@ class ChaiHotelProvider extends ChangeNotifier {
       staffId: staffId,
       status: status,
       notes: notes,
+    );
+  }
+
+  /// Upsert attendance for a calendar date. When Absent-Only / Auto-Present mode
+  /// is enabled and an exception (absent/half_day/paid_leave/leave) is recorded,
+  /// all remaining unmarked active staff for that date are automatically marked Present.
+  Future<void> markDailyStaffAttendance({
+    required String staffId,
+    required String status,
+    DateTime? date,
+    String? notes,
+  }) async {
+    if (_businessId == null) return;
+    final targetDate = date ?? DateTime.now();
+    await _db.recordStaffAttendance(
+      businessId: _businessId!,
+      staffId: staffId,
+      status: status,
+      notes: notes,
+      date: targetDate,
+      upsertSameDay: true,
+    );
+    if (_autoPresentAttendanceEnabled &&
+        (status == 'absent' || status == 'leave' || status == 'half_day' || status == 'paid_leave')) {
+      await _db.markRemainingStaffPresentForDate(
+        businessId: _businessId!,
+        date: targetDate,
+      );
+    }
+  }
+
+  Future<int> markRemainingStaffPresent({DateTime? date}) async {
+    if (_businessId == null) return 0;
+    return _db.markRemainingStaffPresentForDate(
+      businessId: _businessId!,
+      date: date ?? DateTime.now(),
+    );
+  }
+
+  bool _sameCalendarDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  HotelStaffAttendanceEntry? staffAttendanceForDate(String staffId, DateTime date) {
+    for (final entry in _staffAttendance) {
+      if (entry.staffId == staffId && _sameCalendarDay(entry.date, date)) {
+        return entry;
+      }
+    }
+    return null;
+  }
+
+  HotelStaffAttendanceEntry? todayAttendanceFor(String staffId) =>
+      staffAttendanceForDate(staffId, DateTime.now());
+
+  bool isAttendanceMarkedForDate(String staffId, DateTime date) =>
+      staffAttendanceForDate(staffId, date) != null;
+
+  int markedStaffCountForDate(DateTime date) =>
+      _staff.where((s) => isAttendanceMarkedForDate(s.id, date)).length;
+
+  List<HotelStaffAttendanceEntry> attendanceHistoryForStaff(String staffId) =>
+      _staffAttendance.where((a) => a.staffId == staffId).toList();
+
+  List<HotelStaffAdvanceEntry> advancesForStaff(String staffId) =>
+      _staffAdvances.where((a) => a.staffId == staffId).toList();
+
+  StaffSalaryBreakdown salaryBreakdownFor(HotelStaffEntry member) {
+    final logs = attendanceHistoryForStaff(member.id);
+    double totalDays = 0.0;
+    int presentDays = 0;
+    int halfDays = 0;
+    int paidLeaveDays = 0;
+    int absentDays = 0;
+
+    for (final att in logs) {
+      totalDays += att.units;
+      if (att.status == 'present') {
+        presentDays++;
+      } else if (att.status == 'half_day') {
+        halfDays++;
+      } else if (att.status == 'paid_leave') {
+        paidLeaveDays++;
+      } else if (att.status == 'absent' || att.status == 'leave') {
+        absentDays++;
+      }
+    }
+
+    final pendingPeshgi = advancesForStaff(member.id)
+        .where((adv) => !adv.isDeducted)
+        .fold<double>(0.0, (sum, adv) => sum + adv.amount);
+
+    final grossEarned = totalDays * member.wageRate;
+    final netPayable = (grossEarned - pendingPeshgi).clamp(0.0, double.infinity);
+
+    return StaffSalaryBreakdown(
+      totalDaysWorked: totalDays,
+      presentDays: presentDays,
+      halfDays: halfDays,
+      paidLeaveDays: paidLeaveDays,
+      absentDays: absentDays,
+      grossEarned: grossEarned,
+      pendingPeshgi: pendingPeshgi,
+      netPayable: netPayable,
     );
   }
 
@@ -2255,6 +2442,8 @@ class ChaiHotelProvider extends ChangeNotifier {
     _billsSub?.cancel();
     _billItemsSub?.cancel();
     _staffSub?.cancel();
+    _staffAttendanceSub?.cancel();
+    _staffAdvancesSub?.cancel();
     _rawSub?.cancel();
     _auditSub?.cancel();
     _priceHistSub?.cancel();
