@@ -9,7 +9,7 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/services/voice_input_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
-import '../../multi_karobar/presentation/karobar_provider.dart';
+import '../../../../core/karobar/karobar_provider.dart';
 
 class _DraftShopConfig {
   String category;

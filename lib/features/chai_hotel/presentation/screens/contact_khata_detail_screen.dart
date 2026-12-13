@@ -12,7 +12,7 @@ import '../../../../core/services/voice_input_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme_provider.dart';
 import '../../../../core/typography/app_fonts.dart';
-import '../../../multi_karobar/presentation/karobar_provider.dart';
+import '../../../../core/karobar/karobar_provider.dart';
 import '../chai_hotel_provider.dart';
 import '../widgets/overdue_blink_badge.dart';
 

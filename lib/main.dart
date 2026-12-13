@@ -4,12 +4,14 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/adaptive/adaptive_navigation.dart';
 import 'core/database/app_database.dart';
+import 'core/karobar/karobar_provider.dart';
 import 'core/localization/app_language_provider.dart';
 import 'core/localization/app_strings.dart';
+import 'core/navigation/app_routes.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme_provider.dart';
-import 'features/multi_karobar/presentation/karobar_provider.dart';
 import 'features/multi_karobar/presentation/screens/general_karobar_screen.dart';
+import 'features/multi_karobar/presentation/screens/portfolio_dashboard_screen.dart';
 import 'features/chai_hotel/presentation/chai_hotel_provider.dart';
 import 'features/chai_hotel/presentation/screens/chai_hotel_screen.dart';
 import 'features/onboarding/presentation/splash_screen.dart';
@@ -21,6 +23,30 @@ void main() async {
 
   // Initialize Drift SQLite 100% Offline Core Database
   final database = AppDatabase();
+  final karobarProvider = KarobarProvider(database: database);
+  final chaiProvider = ChaiHotelProvider(database);
+
+  // Composition Root wiring (keeps all feature modules 100% decoupled)
+  karobarProvider.registerSyncModuleMetrics(
+    'CHAI',
+    (bizId) {
+      if (chaiProvider.businessId != bizId) return null;
+      final expenses = chaiProvider.todayExpensesTotal;
+      return BusinessLiveMetrics(
+        bookedRevenue: chaiProvider.todaySales,
+        bookedGrossProfit: chaiProvider.todayGrossProfit,
+        totalOpEx: expenses,
+        bookedNetProfit: chaiProvider.todayGrossProfit - expenses,
+        cashInDrawer: chaiProvider.todayCashSales - expenses,
+      );
+    },
+  );
+
+  AppRoutes.registerRoutes(
+    portfolioBuilder: (_) => const PortfolioDashboardScreen(),
+    shopSetupBuilder: (_, {bool isAdditionalShop = false}) =>
+        ShopSetupScreen(isAdditionalShop: isAdditionalShop),
+  );
 
   runApp(
     MultiProvider(
@@ -31,11 +57,11 @@ void main() async {
         ChangeNotifierProvider(
           create: (_) => AppLanguageProvider(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => KarobarProvider(database: database),
+        ChangeNotifierProvider.value(
+          value: karobarProvider,
         ),
-        ChangeNotifierProvider(
-          create: (_) => ChaiHotelProvider(database),
+        ChangeNotifierProvider.value(
+          value: chaiProvider,
         ),
       ],
       child: const BachatApp(),

@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/adaptive/adaptive_icons.dart';
-import '../../../../core/adaptive/adaptive_navigation.dart';
-import '../../../../core/adaptive/adaptive_platform.dart';
-import '../../../../core/localization/app_language_provider.dart';
-import '../../../../core/localization/app_strings.dart';
-import '../../../../core/localization/bilingual_translator.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_theme_provider.dart';
-import '../../../../core/typography/app_fonts.dart';
-import '../karobar_provider.dart';
-import '../screens/portfolio_dashboard_screen.dart';
+import '../adaptive/adaptive_icons.dart';
+import '../adaptive/adaptive_platform.dart';
+import '../karobar/karobar_provider.dart';
+import '../localization/app_language_provider.dart';
+import '../localization/app_strings.dart';
+import '../localization/bilingual_translator.dart';
+import '../navigation/app_routes.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme_provider.dart';
+import '../typography/app_fonts.dart';
 import 'karobar_switcher_modal.dart';
 import 'theme_picker_sheet.dart';
-import '../../../onboarding/presentation/shop_setup_screen.dart';
 
 /// Top Bar Karobar Switcher Header with Live Theme, Language Toggle, Portfolio Profit & Backup
 class KarobarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
@@ -77,7 +75,7 @@ class KarobarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
           icon: Icon(AdaptiveIcons.portfolio(context), color: Colors.white),
           onPressed: () {
             AdaptivePlatform.tapFeedback(context);
-            adaptivePush(context, const PortfolioDashboardScreen());
+            AppRoutes.openPortfolioDashboard(context);
           },
         ),
         IconButton(
@@ -117,7 +115,7 @@ class KarobarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
             tooltip: AppStrings.addNewShop(lang),
             onPressed: () {
               AdaptivePlatform.tapFeedback(context);
-              adaptivePush(context, const ShopSetupScreen(isAdditionalShop: true));
+              AppRoutes.openShopSetup(context, isAdditionalShop: true);
             },
           ),
           IconButton(
@@ -137,7 +135,7 @@ class KarobarHeaderBar extends StatelessWidget implements PreferredSizeWidget {
                   builder: (_) => const ThemePickerSheet(),
                 );
               } else if (value == 'add_shop') {
-                adaptivePush(context, const ShopSetupScreen(isAdditionalShop: true));
+                AppRoutes.openShopSetup(context, isAdditionalShop: true);
               } else if (value == 'backup') {
                 _runBackup(context, activeProvider, lang);
               }

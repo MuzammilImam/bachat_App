@@ -14,7 +14,8 @@ import 'package:bachat_app/core/services/voice_input_service.dart';
 import 'package:bachat_app/core/theme/app_colors.dart';
 import 'package:bachat_app/core/theme/app_theme_provider.dart';
 import 'package:bachat_app/core/typography/app_fonts.dart';
-import 'package:bachat_app/features/multi_karobar/presentation/karobar_provider.dart';
+import 'package:bachat_app/core/karobar/karobar_provider.dart';
+import 'package:bachat_app/core/navigation/app_routes.dart';
 import 'package:bachat_app/features/multi_karobar/presentation/screens/general_karobar_screen.dart';
 import 'package:bachat_app/features/multi_karobar/presentation/screens/portfolio_dashboard_screen.dart';
 import 'package:bachat_app/features/chai_hotel/presentation/chai_hotel_provider.dart';
@@ -44,6 +45,25 @@ void main() {
     langProvider = AppLanguageProvider();
     themeProvider = AppThemeProvider();
     chaiProvider = ChaiHotelProvider(db);
+    karobarProvider.registerSyncModuleMetrics(
+      'CHAI',
+      (bizId) {
+        if (chaiProvider.businessId != bizId) return null;
+        final expenses = chaiProvider.todayExpensesTotal;
+        return BusinessLiveMetrics(
+          bookedRevenue: chaiProvider.todaySales,
+          bookedGrossProfit: chaiProvider.todayGrossProfit,
+          totalOpEx: expenses,
+          bookedNetProfit: chaiProvider.todayGrossProfit - expenses,
+          cashInDrawer: chaiProvider.todayCashSales - expenses,
+        );
+      },
+    );
+    AppRoutes.registerRoutes(
+      portfolioBuilder: (_) => const PortfolioDashboardScreen(),
+      shopSetupBuilder: (_, {bool isAdditionalShop = false}) =>
+          ShopSetupScreen(isAdditionalShop: isAdditionalShop),
+    );
     await Future.delayed(const Duration(milliseconds: 30));
   });
 

@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/adaptive/adaptive_icons.dart';
-import '../../../../core/adaptive/adaptive_navigation.dart';
-import '../../../../core/adaptive/adaptive_platform.dart';
-import '../../../../core/localization/app_language_provider.dart';
-import '../../../../core/localization/app_strings.dart';
-import '../../../../core/localization/bilingual_translator.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/typography/app_fonts.dart';
-import '../karobar_provider.dart';
-import '../screens/portfolio_dashboard_screen.dart';
-import '../../../onboarding/presentation/shop_setup_screen.dart';
+import '../adaptive/adaptive_icons.dart';
+import '../adaptive/adaptive_platform.dart';
+import '../karobar/karobar_provider.dart';
+import '../localization/app_language_provider.dart';
+import '../localization/app_strings.dart';
+import '../localization/bilingual_translator.dart';
+import '../navigation/app_routes.dart';
+import '../theme/app_colors.dart';
+import '../typography/app_fonts.dart';
 
 /// Modal bottom sheet allowing owner to switch between multiple shops in 0.2s
+/// using central AppRoutes with zero direct feature imports.
 class KarobarSwitcherModal extends StatelessWidget {
   final KarobarProvider provider;
 
@@ -151,7 +150,7 @@ class KarobarSwitcherModal extends StatelessWidget {
             onTap: () {
               AdaptivePlatform.tapFeedback(context);
               Navigator.pop(context);
-              adaptivePush(context, const PortfolioDashboardScreen());
+              AppRoutes.openPortfolioDashboard(context);
             },
           ),
           ListTile(
@@ -171,7 +170,7 @@ class KarobarSwitcherModal extends StatelessWidget {
             onTap: () {
               AdaptivePlatform.tapFeedback(context);
               Navigator.pop(context);
-              adaptivePush(context, const ShopSetupScreen(isAdditionalShop: true));
+              AppRoutes.openShopSetup(context, isAdditionalShop: true);
             },
           ),
           const SizedBox(height: 12),

@@ -1,12 +1,37 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../../core/database/app_database.dart';
-import '../../../core/database/backup/scoped_storage_vault.dart';
+import '../database/app_database.dart';
+import '../database/backup/scoped_storage_vault.dart';
+
+/// Module-agnostic live daily KPI snapshot supplied by whichever active shop
+/// module is mounted (Chai Hotel, Pansari, Bookshop, etc.).
+class BusinessLiveMetrics {
+  final double bookedRevenue;
+  final double bookedGrossProfit;
+  final double totalOpEx;
+  final double bookedNetProfit;
+  final double realizedCashProfit;
+  final double cashInDrawer;
+
+  const BusinessLiveMetrics({
+    this.bookedRevenue = 0.0,
+    this.bookedGrossProfit = 0.0,
+    this.totalOpEx = 0.0,
+    this.bookedNetProfit = 0.0,
+    this.realizedCashProfit = 0.0,
+    this.cashInDrawer = 0.0,
+  });
+}
+
+typedef SyncModuleMetricsReader = BusinessLiveMetrics? Function(String businessId);
 
 /// ViewModel managing the active Karobar (Shop), multi-branch switching,
-/// and reactive isolated Profit & Loss (P&L) feeds.
+/// and reactive isolated Profit & Loss (P&L) feeds without importing any feature module.
 class KarobarProvider extends ChangeNotifier {
   final AppDatabase database;
+
+  // Registered per-module synchronous KPI readers (keyed by uppercase type prefix e.g. 'CHAI', 'GROCERY')
+  final Map<String, SyncModuleMetricsReader> _syncMetricsReaders = {};
 
   // Active selected business (Dukan)
   BusinessEntry? _activeBusiness;
@@ -48,15 +73,33 @@ class KarobarProvider extends ChangeNotifier {
     _init();
   }
 
+  /// Allows each independent feature module to plug its live dashboard KPIs into core
+  /// without creating cross-module imports.
+  void registerSyncModuleMetrics(
+    String businessTypePrefix,
+    SyncModuleMetricsReader reader,
+  ) {
+    _syncMetricsReaders[businessTypePrefix.toUpperCase()] = reader;
+  }
+
+  /// Reads synchronous live metrics for a business from any registered module provider.
+  BusinessLiveMetrics? readSyncModuleMetrics(BusinessEntry? biz) {
+    if (biz == null) return null;
+    final upper = biz.businessType.toUpperCase();
+    for (final entry in _syncMetricsReaders.entries) {
+      if (upper.contains(entry.key)) {
+        return entry.value(biz.id);
+      }
+    }
+    return null;
+  }
+
   Future<void> _init() async {
-    // Listen to reactive stream of businesses
     _businessesSub = database.watchActiveBusinesses().listen((businesses) {
       _portfolioBusinesses = businesses;
       if (_activeBusiness == null && businesses.isNotEmpty) {
-        // Select first shop by default
         selectBusiness(businesses.first);
       } else if (_activeBusiness != null) {
-        // Refresh active business
         final updated = businesses.where((b) => b.id == _activeBusiness!.id).firstOrNull;
         if (updated != null) {
           _activeBusiness = updated;
@@ -74,7 +117,6 @@ class KarobarProvider extends ChangeNotifier {
     _activeBusiness = business;
     notifyListeners();
 
-    // Re-bind isolated P&L stream for the new business (cancelling previous listener)
     _pnlSub?.cancel();
     final todayStr = DateTime.now().toIso8601String().substring(0, 10);
     _pnlSub = database.watchDailyPnl(business.id, todayStr).listen((pnl) {
@@ -94,7 +136,6 @@ class KarobarProvider extends ChangeNotifier {
     super.dispose();
   }
 
-  /// Refreshes cross-shop consolidated live reports and branch benchmarks
   Future<void> _refreshConsolidatedData(String dateStr) async {
     final live = await database.getLivePortfolioMetrics();
     if (_isDisposed) return;

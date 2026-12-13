@@ -264,7 +264,12 @@ class ChaiHotelProvider extends ChangeNotifier {
   HotelCustomerBillEntry? _targetOrder;
   final Map<String, OrderCartItem> _cart = {};
 
-  ChaiHotelProvider(this._db);
+  ChaiHotelProvider(this._db) {
+    _db.registerPortfolioContributor(
+      (type) => type.toUpperCase().contains('CHAI'),
+      _db.computeChaiLivePortfolioMetrics,
+    );
+  }
   bool _isDisposed = false;
 
   // Getters

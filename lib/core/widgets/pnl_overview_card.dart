@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/localization/app_language_provider.dart';
-import '../../../../core/localization/app_strings.dart';
-import '../../../../core/localization/bilingual_translator.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/typography/app_fonts.dart';
-import '../karobar_provider.dart';
-import '../../../chai_hotel/presentation/chai_hotel_provider.dart';
+import '../karobar/karobar_provider.dart';
+import '../localization/app_language_provider.dart';
+import '../localization/app_strings.dart';
+import '../localization/bilingual_translator.dart';
+import '../theme/app_colors.dart';
+import '../typography/app_fonts.dart';
 
-/// Displays active shop's live isolated Daily P&L metrics from SQLite
+/// Displays active shop's live isolated Daily P&L metrics cleanly without
+/// directly importing any business-specific module provider.
 class PnlOverviewCard extends StatelessWidget {
   final KarobarProvider? provider;
 
@@ -21,24 +21,25 @@ class PnlOverviewCard extends StatelessWidget {
     final lang = langProvider.currentLanguage;
     final pnl = activeProvider.activeDailyPnl;
     final activeBiz = activeProvider.activeBusiness;
+    final moduleLive = activeProvider.readSyncModuleMetrics(activeBiz);
 
-    final chaiProvider = context.watch<ChaiHotelProvider?>();
-    final isChaiHotel = activeBiz?.businessType.toUpperCase() == 'CHAI_HOTEL';
+    final double sales = moduleLive != null
+        ? moduleLive.bookedRevenue
+        : (activeProvider.activeLivePnl['bookedRevenue'] ?? pnl?.totalSales ?? 0.0);
 
-    final double sales = (isChaiHotel && chaiProvider != null)
-        ? chaiProvider.todaySales
-        : (pnl?.totalSales ?? 0.0);
+    final double expenses = moduleLive != null
+        ? moduleLive.totalOpEx
+        : (activeProvider.activeLivePnl['totalOpEx'] ??
+            ((pnl?.dailyExpenses ?? 0.0) +
+                (pnl?.rentReserve ?? 0.0) +
+                (pnl?.electricityReserve ?? 0.0)));
 
-    final double expenses = (isChaiHotel && chaiProvider != null)
-        ? chaiProvider.todayExpensesTotal
-        : ((pnl?.dailyExpenses ?? 0.0) + (pnl?.rentReserve ?? 0.0) + (pnl?.electricityReserve ?? 0.0));
+    final double netProfit = moduleLive != null
+        ? moduleLive.bookedNetProfit
+        : (activeProvider.activeLivePnl['bookedNetProfit'] ?? pnl?.netProfit ?? 0.0);
 
-    final double netProfit = (isChaiHotel && chaiProvider != null)
-        ? (chaiProvider.todayGrossProfit - expenses)
-        : (pnl?.netProfit ?? 0.0);
-
-    final double galla = (isChaiHotel && chaiProvider != null)
-        ? (chaiProvider.todayCashSales - expenses)
+    final double galla = moduleLive != null
+        ? moduleLive.cashInDrawer
         : (pnl?.closingGalla ?? 0.0);
 
     final marginPercent = sales > 0 ? (netProfit / sales * 100).toStringAsFixed(1) : '0.0';

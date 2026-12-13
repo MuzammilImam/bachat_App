@@ -8,9 +8,9 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/bilingual_translator.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/typography/app_fonts.dart';
-import '../karobar_provider.dart';
-import '../widgets/karobar_header_bar.dart';
-import '../widgets/pnl_overview_card.dart';
+import '../../../../core/karobar/karobar_provider.dart';
+import '../../../../core/widgets/karobar_header_bar.dart';
+import '../../../../core/widgets/pnl_overview_card.dart';
 
 /// Dynamic Master Multi-Karobar Portfolio Command Center (Live SQLite Rollup)
 class PortfolioDashboardScreen extends StatefulWidget {

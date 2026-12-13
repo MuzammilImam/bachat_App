@@ -17,6 +17,9 @@ import 'connection/connection.dart' as impl;
 
 part 'app_database.g.dart';
 
+typedef PortfolioMetricsMatcher = bool Function(String businessType);
+typedef PortfolioMetricsCalculator = Future<Map<String, double>> Function(String businessId);
+
 @DriftDatabase(tables: [
   Businesses,
   BusinessDailyPnl,
@@ -41,6 +44,18 @@ part 'app_database.g.dart';
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? e]) : super(e ?? impl.openConnection());
+
+  final List<({PortfolioMetricsMatcher matcher, PortfolioMetricsCalculator calculator})>
+      _portfolioContributors = [];
+
+  /// Allows each independent business module to register its live daily P&L calculator
+  /// without hardcoding feature queries in core `getLivePortfolioMetrics`.
+  void registerPortfolioContributor(
+    PortfolioMetricsMatcher matcher,
+    PortfolioMetricsCalculator calculator,
+  ) {
+    _portfolioContributors.add((matcher: matcher, calculator: calculator));
+  }
 
   @override
   int get schemaVersion => 1;
@@ -1696,17 +1711,13 @@ class AppDatabase extends _$AppDatabase {
 
   Future<Map<String, dynamic>> getLivePortfolioMetrics() async {
     final now = DateTime.now();
-    bool isToday(DateTime dt) =>
-        dt.year == now.year && dt.month == now.month && dt.day == now.day;
+    final dateStr = now.toIso8601String().substring(0, 10);
 
     final allBusinesses =
         await (select(businesses)..where((tbl) => tbl.isActive.equals(true))).get();
-    final allBills =
-        (await select(hotelCustomerBills).get()).where((b) => isToday(b.createdAt));
-    final allRotis =
-        (await select(outsourcedRotiLedger).get()).where((r) => isToday(r.date));
-    final allExps =
-        (await select(hotelOperatingExpenses).get()).where((e) => isToday(e.date));
+    final todaySnapshots =
+        await (select(businessDailyPnl)..where((tbl) => tbl.date.equals(dateStr))).get();
+    final snapshotByBiz = {for (final s in todaySnapshots) s.businessId: s};
 
     double totalSales = 0.0;
     double totalGrossProfit = 0.0;
@@ -1716,52 +1727,35 @@ class AppDatabase extends _$AppDatabase {
     final List<Map<String, dynamic>> branchSummaries = [];
 
     for (final biz in allBusinesses) {
-      double bookedRevenue = 0.0;
-      double directCosts = 0.0;
-      double realizedRevenue = 0.0;
-      double realizedDirectCosts = 0.0;
-
-      for (final b in allBills) {
-        if (b.businessId != biz.id || b.paymentStatus == 'open_tab') continue;
-        bookedRevenue += b.netAmount;
-        directCosts += b.totalCost;
-        if (b.paymentStatus != 'unpaid_udhaar') {
-          realizedRevenue += b.netAmount;
-          realizedDirectCosts += b.totalCost;
+      Map<String, double>? contributed;
+      for (final entry in _portfolioContributors) {
+        if (entry.matcher(biz.businessType)) {
+          contributed = await entry.calculator(biz.id);
+          break;
         }
       }
 
-      double rotiCost = 0.0;
-      double rotiCashPaid = 0.0;
-      for (final r in allRotis) {
-        if (r.businessId != biz.id) continue;
-        rotiCost += r.totalPayable;
-        if (r.isPaid) rotiCashPaid += r.totalPayable;
-      }
+      final snap = snapshotByBiz[biz.id];
+      final sales = contributed?['sales'] ?? snap?.totalSales ?? 0.0;
+      final gross = contributed?['grossProfit'] ?? snap?.grossProfit ?? 0.0;
+      final expenses = contributed?['expenses'] ??
+          ((snap?.dailyExpenses ?? 0.0) +
+              (snap?.rentReserve ?? 0.0) +
+              (snap?.electricityReserve ?? 0.0));
+      final net = contributed?['netProfit'] ?? snap?.netProfit ?? (gross - expenses);
+      final realized = contributed?['realizedCashProfit'] ?? net;
 
-      double totalOpEx = 0.0;
-      double cashOpEx = 0.0;
-      for (final e in allExps) {
-        if (e.businessId != biz.id) continue;
-        totalOpEx += e.amount;
-        if (e.paymentMode == 'cash') cashOpEx += e.amount;
-      }
-
-      final gross = bookedRevenue - (directCosts + rotiCost);
-      final net = gross - totalOpEx;
-      final realized = (realizedRevenue - realizedDirectCosts) - (rotiCashPaid + cashOpEx);
-
-      totalSales += bookedRevenue;
+      totalSales += sales;
       totalGrossProfit += gross;
-      totalExpenses += totalOpEx;
+      totalExpenses += expenses;
       totalNetProfit += net;
       totalRealizedCash += realized;
 
       branchSummaries.add({
         'business': biz,
-        'sales': bookedRevenue,
+        'sales': sales,
         'grossProfit': gross,
-        'expenses': totalOpEx,
+        'expenses': expenses,
         'netProfit': net,
         'realizedCashProfit': realized,
       });
@@ -1774,6 +1768,67 @@ class AppDatabase extends _$AppDatabase {
       'totalNetProfit': totalNetProfit,
       'totalRealizedCash': totalRealizedCash,
       'branches': branchSummaries,
+    };
+  }
+
+  /// Live daily P&L calculator registered by `ChaiHotelProvider`.
+  Future<Map<String, double>> computeChaiLivePortfolioMetrics(String businessId) async {
+    final now = DateTime.now();
+    bool isToday(DateTime dt) =>
+        dt.year == now.year && dt.month == now.month && dt.day == now.day;
+
+    final bills = (await (select(hotelCustomerBills)
+              ..where((tbl) => tbl.businessId.equals(businessId)))
+            .get())
+        .where((b) => isToday(b.createdAt));
+    final rotis = (await (select(outsourcedRotiLedger)
+              ..where((tbl) => tbl.businessId.equals(businessId)))
+            .get())
+        .where((r) => isToday(r.date));
+    final exps = (await (select(hotelOperatingExpenses)
+              ..where((tbl) => tbl.businessId.equals(businessId)))
+            .get())
+        .where((e) => isToday(e.date));
+
+    double bookedRevenue = 0.0;
+    double directCosts = 0.0;
+    double realizedRevenue = 0.0;
+    double realizedDirectCosts = 0.0;
+
+    for (final b in bills) {
+      if (b.paymentStatus == 'open_tab') continue;
+      bookedRevenue += b.netAmount;
+      directCosts += b.totalCost;
+      if (b.paymentStatus != 'unpaid_udhaar') {
+        realizedRevenue += b.netAmount;
+        realizedDirectCosts += b.totalCost;
+      }
+    }
+
+    double rotiCost = 0.0;
+    double rotiCashPaid = 0.0;
+    for (final r in rotis) {
+      rotiCost += r.totalPayable;
+      if (r.isPaid) rotiCashPaid += r.totalPayable;
+    }
+
+    double totalOpEx = 0.0;
+    double cashOpEx = 0.0;
+    for (final e in exps) {
+      totalOpEx += e.amount;
+      if (e.paymentMode == 'cash') cashOpEx += e.amount;
+    }
+
+    final gross = bookedRevenue - (directCosts + rotiCost);
+    final net = gross - totalOpEx;
+    final realized = (realizedRevenue - realizedDirectCosts) - (rotiCashPaid + cashOpEx);
+
+    return {
+      'sales': bookedRevenue,
+      'grossProfit': gross,
+      'expenses': totalOpEx,
+      'netProfit': net,
+      'realizedCashProfit': realized,
     };
   }
 

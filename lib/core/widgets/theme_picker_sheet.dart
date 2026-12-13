@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/adaptive/adaptive_icons.dart';
-import '../../../../core/adaptive/adaptive_platform.dart';
-import '../../../../core/localization/app_language_provider.dart';
-import '../../../../core/localization/app_strings.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_theme_provider.dart';
-import '../../../../core/typography/app_fonts.dart';
+import '../adaptive/adaptive_icons.dart';
+import '../adaptive/adaptive_platform.dart';
+import '../localization/app_language_provider.dart';
+import '../localization/app_strings.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme_provider.dart';
+import '../typography/app_fonts.dart';
 
-/// Live App Theme & Color Switcher Bottom Sheet
+/// Live App Theme & Color Switcher Bottom Sheet (Core Shared Widget)
 class ThemePickerSheet extends StatelessWidget {
   const ThemePickerSheet({super.key});
 
